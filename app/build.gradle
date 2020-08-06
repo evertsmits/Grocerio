@@ -38,4 +38,5 @@ dependencies {
     testImplementation 'junit:junit:4.12'
     implementation Deps.hilt
     kapt Deps.hiltAndroidCompiler
+    implementation Deps.timber
 }
