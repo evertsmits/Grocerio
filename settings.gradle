@@ -1,4 +1,5 @@
 include ':domain'
 include ':data'
+include ':app'
 include ':presentation'
 rootProject.name = "Blackhawk"
