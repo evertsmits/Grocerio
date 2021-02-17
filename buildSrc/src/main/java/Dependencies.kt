@@ -1,5 +1,5 @@
 object Versions {
-    const val kotlinVersion = "1.3.72"
+    const val kotlinVersion = "1.4.30"
     const val gradleVersion = "4.0.1"
     const val hiltVersion = "2.28-alpha"
     const val timberVersion = "4.7.1"
@@ -9,6 +9,10 @@ object Versions {
     const val mockkVersion = "1.10.0"
     const val mockkAndroidVersion = "1.9.3"
     const val epoxyVersion = "3.11.0"
+    const val coreKtx = "1.3.2"
+    const val appCompat = "1.1.0"
+    const val androidxTestExtJUnit = "1.1.2"
+    const val jUnit = "4.13.1"
 }
 
 object Projects {
@@ -28,4 +32,9 @@ object Deps {
     const val mockkAndroid = "io.mockk:mockk-android:${Versions.mockkAndroidVersion}"
     const val epoxy = "com.airbnb.android:epoxy:${Versions.epoxyVersion}"
     const val epoxyAnnotationProcessor = "com.airbnb.android:epoxy-processor:${Versions.epoxyVersion}"
+    const val kotlinStdLib = "org.jetbrains.kotlin:kotlin-stdlib:${Versions.kotlinVersion}"
+    const val coreKtx = "androidx.core:core-ktx:${Versions.coreKtx}"
+    const val appCompat = "androidx.appcompat:appcompat:${Versions.appCompat}"
+    const val androidxTestExtJUnit = "androidx.test.ext:junit:${Versions.androidxTestExtJUnit}"
+    const val jUnit = "junit:junit:${Versions.jUnit}"
 }
