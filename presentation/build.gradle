@@ -35,5 +35,7 @@ dependencies {
     implementation Deps.kotlinStdLib
     implementation Deps.coreKtx
     implementation Deps.appCompat
+    implementation Deps.androidXNavigationUi
+    implementation Deps.androidXNavigationFragment
     testImplementation Deps.jUnit
 }

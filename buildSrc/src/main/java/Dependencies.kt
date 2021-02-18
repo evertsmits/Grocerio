@@ -13,6 +13,7 @@ object Versions {
     const val appCompat = "1.1.0"
     const val androidxTestExtJUnit = "1.1.2"
     const val jUnit = "4.13.1"
+    const val androidxNavigation = "2.3.3"
 }
 
 object Projects {
@@ -37,4 +38,6 @@ object Deps {
     const val appCompat = "androidx.appcompat:appcompat:${Versions.appCompat}"
     const val androidxTestExtJUnit = "androidx.test.ext:junit:${Versions.androidxTestExtJUnit}"
     const val jUnit = "junit:junit:${Versions.jUnit}"
+    const val androidXNavigationUi = "androidx.navigation:navigation-ui-ktx:${Versions.androidxNavigation}"
+    const val androidXNavigationFragment = "androidx.navigation:navigation-fragment-ktx:${Versions.androidxNavigation}"
 }
