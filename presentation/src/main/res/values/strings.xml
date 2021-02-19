@@ -1,3 +1,7 @@
 <resources>
+    <!-- app info -->
     <string name="app_name">Blackhawk</string>
+
+    <!-- splash screen -->
+    <string name="subtitle">A sample app for learning purposes</string>
 </resources>

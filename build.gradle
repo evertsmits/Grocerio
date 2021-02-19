@@ -8,6 +8,7 @@ buildscript {
     dependencies {
         classpath Projects.gradle
         classpath Projects.kotlinGradlePlugin
+        classpath Projects.androidXNavigationSafeArgs
         classpath Projects.hilt
     }
 }
