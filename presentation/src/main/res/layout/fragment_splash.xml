@@ -21,6 +21,8 @@
         android:id="@+id/subtitle"
         style="@style/SplashFragmentSubTitle"
         android:layout_width="0dp"
+        android:paddingStart="@dimen/normal"
+        android:paddingEnd="@dimen/normal"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/subtitle"
