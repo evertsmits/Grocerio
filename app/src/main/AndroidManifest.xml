@@ -7,7 +7,7 @@
         android:supportsRtl="true">
         <activity
             android:name="com.example.blackhawk.app.main.MainActivity"
-            android:theme="@style/AppTheme.Launcher">
+            android:theme="@style/AppTheme">
             <nav-graph android:value="@navigation/main" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

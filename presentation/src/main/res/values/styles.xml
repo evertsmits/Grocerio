@@ -7,11 +7,6 @@
         <item name="colorAccent">@color/colorAccent</item>
     </style>
 
-    <style name="AppTheme.Launcher">
-        <item name="android:windowTranslucentStatus">true</item>
-        <item name="android:windowTranslucentNavigation">true</item>
-    </style>
-
     <style name="SplashFragmentTitle">
         <item name="android:textColor">@color/splashTitle</item>
         <item name="android:fontFamily">@font/montserratblack</item>
