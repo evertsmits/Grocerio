@@ -6,7 +6,6 @@ import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.presentation.R
-import dagger.hilt.android.AndroidEntryPoint
 
 /**
  * @author e.smits
@@ -14,7 +13,6 @@ import dagger.hilt.android.AndroidEntryPoint
  * @since 19-02-2021
  */
 
-@AndroidEntryPoint
 class SplashFragment : Fragment(R.layout.fragment_splash) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

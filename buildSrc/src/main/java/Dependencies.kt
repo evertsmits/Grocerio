@@ -1,7 +1,5 @@
 object Versions {
-    const val kotlinVersion = "1.4.30"
-    const val gradleVersion = "4.0.1"
-    const val hiltVersion = "2.32-alpha"
+    const val kotlinVersion = "1.5.0"
     const val timberVersion = "4.7.1"
     const val materialVersion = "1.1.0"
     const val recyclerviewVersion = "1.1.0"
@@ -16,16 +14,7 @@ object Versions {
     const val androidxNavigation = "2.3.3"
 }
 
-object Projects {
-    const val gradle = "com.android.tools.build:gradle:${Versions.gradleVersion}"
-    const val kotlinGradlePlugin = "org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlinVersion}"
-    const val hilt = "com.google.dagger:hilt-android-gradle-plugin:${Versions.hiltVersion}"
-    const val androidXNavigationSafeArgs = "androidx.navigation:navigation-safe-args-gradle-plugin:${Versions.androidxNavigation}"
-}
-
 object Deps {
-    const val hilt = "com.google.dagger:hilt-android:${Versions.hiltVersion}"
-    const val hiltAndroidCompiler = "com.google.dagger:hilt-compiler:${Versions.hiltVersion}"
     const val timber = "com.jakewharton.timber:timber:${Versions.timberVersion}"
     const val materialDesign = "com.google.android.material:material:${Versions.materialVersion}"
     const val recyclerView = "androidx.recyclerview:recyclerview:${Versions.recyclerviewVersion}"
@@ -37,7 +26,6 @@ object Deps {
     const val kotlinStdLib = "org.jetbrains.kotlin:kotlin-stdlib:${Versions.kotlinVersion}"
     const val coreKtx = "androidx.core:core-ktx:${Versions.coreKtx}"
     const val appCompat = "androidx.appcompat:appcompat:${Versions.appCompat}"
-    const val androidxTestExtJUnit = "androidx.test.ext:junit:${Versions.androidxTestExtJUnit}"
     const val jUnit = "junit:junit:${Versions.jUnit}"
     const val androidXNavigationUi = "androidx.navigation:navigation-ui-ktx:${Versions.androidxNavigation}"
     const val androidXNavigationFragment = "androidx.navigation:navigation-fragment-ktx:${Versions.androidxNavigation}"

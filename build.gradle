@@ -1,27 +1,52 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
-    ext.kotlin_version = '1.4.30'
-    ext.kotlin_version = "1.3.72"
+    ext {
+        kotlinVersion = "1.5.0"
+        gradleVersion = '7.1.0-alpha01'
+        androidxNavigation = "2.3.5"
+        compileSdkVersion = 28
+        targetSdkVersion = 30
+        minSdkVersion = 23
+        appVersionName = "1.0"
+        appVersionCode = 1
+    }
     repositories {
         google()
-        jcenter()
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
     }
     dependencies {
-        classpath Projects.gradle
-        classpath Projects.kotlinGradlePlugin
-        classpath Projects.androidXNavigationSafeArgs
-        classpath Projects.hilt
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath "com.android.tools.build:gradle:${rootProject.ext.gradleVersion}"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${rootProject.ext.kotlinVersion}"
+        classpath "androidx.navigation:navigation-safe-args-gradle-plugin:${rootProject.ext.androidxNavigation}"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${rootProject.ext.kotlinVersion}"
     }
+}
+
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version '1.5.0-RC'
 }
 
 allprojects {
     repositories {
         google()
-        jcenter()
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
     }
 }
 
-task clean(type: Delete) {
-    delete rootProject.buildDir
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
+}
+compileKotlin {
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+}
+compileTestKotlin {
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
 }
