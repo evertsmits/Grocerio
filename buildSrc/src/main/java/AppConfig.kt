@@ -1,0 +1,12 @@
+/**
+ * @author e.smits
+ * @version 1
+ * @since 26-10-2021
+ */
+object AppConfig {
+    const val compileSdkVersion = 31
+    const val targetSdkVersion = 31
+    const val minSdkVersion = 23
+    const val appVersionName = "1.0"
+    const val appVersionCode = 1
+}

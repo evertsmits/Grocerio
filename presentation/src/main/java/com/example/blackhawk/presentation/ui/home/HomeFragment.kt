@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester.Companion.createRefs
 import androidx.compose.ui.graphics.Color
@@ -30,6 +31,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
@@ -41,6 +43,7 @@ import androidx.fragment.app.viewModels
 import com.example.presentation.R
 import com.google.accompanist.coil.rememberCoilPainter
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 /**
  * @author e.smits
@@ -376,6 +379,7 @@ class HomeFragment : Fragment() {
                 }
             }
             )
+
 
     @Composable
     fun ImageListItem(index: Int) {
