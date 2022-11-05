@@ -1,9 +1,9 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
     ext {
-        kotlinVersion = "1.4.32"
-        gradleVersion = '7.1.0-alpha01'
-        androidxNavigation = "2.3.5"
+        kotlinVersion = '1.6.21'
+        gradleVersion = '7.3.1'
+        androidxNavigation = '2.4.1'
         kotlinCompilerExtensionVersion = "1.0.0-beta07"
         composeVersion = "1.0.0-beta07"
         compileSdkVersion = 28
