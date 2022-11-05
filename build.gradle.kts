@@ -11,7 +11,6 @@ buildscript {
         classpath("com.android.tools.build:gradle:${Versions.gradleVersion}")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlinVersion}")
         classpath("androidx.navigation:navigation-safe-args-gradle-plugin:${Versions.androidxNavigation}")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlinVersion}")
     }
 }
 

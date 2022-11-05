@@ -4,9 +4,9 @@
  * @since 26-10-2021
  */
 object AppConfig {
-    const val compileSdkVersion = 31
-    const val targetSdkVersion = 31
-    const val minSdkVersion = 23
+    const val compileSdkVersion = 33
+    const val targetSdkVersion = 33
+    const val minSdkVersion = 26
     const val appVersionName = "1.0"
     const val appVersionCode = 1
 }

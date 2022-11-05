@@ -9,6 +9,7 @@
         android:supportsRtl="true">
         <activity
             android:name="com.example.blackhawk.app.main.MainActivity"
+            android:exported="true"
             android:theme="@style/AppTheme">
             <nav-graph android:value="@navigation/main" />
             <intent-filter>

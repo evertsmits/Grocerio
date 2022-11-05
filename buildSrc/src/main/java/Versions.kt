@@ -4,9 +4,8 @@
  * @since 26-10-2021
  */
 object Versions {
-    const val kotlinVersion = "1.5.31"
-    const val gradleVersion = "7.1.0-alpha01"
+    const val kotlinVersion = "1.7.20"
+    const val gradleVersion = "7.3.1"
     const val androidxNavigation = "2.3.5"
-    const val kotlinCompilerExtensionVersion = "1.0.0-beta07"
-    const val composeVersion = "1.0.4"
+    const val composeVersion = "1.3.2"
 }
