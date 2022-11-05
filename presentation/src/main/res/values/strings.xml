@@ -4,4 +4,7 @@
 
     <!-- splash screen -->
     <string name="subtitle">A sample app for learning purposes</string>
+
+    <!-- Snackbar messages -->
+    <string name="snackbar_message_test">This is a test message</string>
 </resources>

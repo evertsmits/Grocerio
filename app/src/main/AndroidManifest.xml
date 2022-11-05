@@ -7,18 +7,5 @@
         android:name=".app.App"
         android:allowBackup="true"
         android:supportsRtl="true">
-        <activity
-            android:name="com.example.blackhawk.app.main.MainActivity"
-            android:exported="true"
-            android:theme="@style/AppTheme">
-            <nav-graph android:value="@navigation/main" />
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
     </application>
 </manifest>
