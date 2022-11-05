@@ -7,4 +7,8 @@
 
     <!-- Snackbar messages -->
     <string name="snackbar_message_test">This is a test message</string>
+    <string name="snackbar_message_test_action_label">Ok</string>
+
+    <!-- Buttons -->
+    <string name="show_snackbar">Toon snackbar</string>
 </resources>

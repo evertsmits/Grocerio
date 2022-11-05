@@ -3,6 +3,7 @@ package com.example.blackhawk.presentation.ui.home
 import android.content.res.Resources
 import androidx.lifecycle.ViewModel
 import com.example.blackhawk.presentation.ui.base.viewmodel.BaseViewModel
+import com.example.blackhawk.presentation.ui.home.model.HomePageDisplayModel
 import com.example.blackhawk.presentation.ui.home.model.PokemonDisplayModel
 import com.example.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,31 +18,34 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val resources: Resources
-) : BaseViewModel<List<PokemonDisplayModel>, HomeViewModel.Event>() {
+) : BaseViewModel<HomePageDisplayModel, HomeViewModel.Event>() {
 
     init {
         emitSomeMockData()
     }
 
-    fun sendSnackbarEvent() {
+    private fun sendSnackbarEvent() {
         sendEvent(Event.Inform.Snackbar(message = resources.getString(R.string.snackbar_message_test)))
     }
     private fun emitSomeMockData() {
         updateScreenState(
             ScreenState.Success(
-                listOf(
-                    PokemonDisplayModel(
-                        name = "Pickachu"
+                HomePageDisplayModel(
+                    list = listOf(
+                        PokemonDisplayModel(
+                            name = "Pickachu"
+                        ),
+                        PokemonDisplayModel(
+                            name = "Balbasaur"
+                        ),
+                        PokemonDisplayModel(
+                            name = "Charmander"
+                        ),
+                        PokemonDisplayModel(
+                            name = "Squirtle"
+                        )
                     ),
-                    PokemonDisplayModel(
-                        name = "Balbasaur"
-                    ),
-                    PokemonDisplayModel(
-                        name = "Charmander"
-                    ),
-                    PokemonDisplayModel(
-                        name = "Squirtle"
-                    )
+                    showSnackbarCallback = ::sendSnackbarEvent
                 )
             )
         )
