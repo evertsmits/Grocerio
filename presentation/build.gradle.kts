@@ -20,6 +20,15 @@ android {
     kotlinOptions {
         jvmTarget = "1.8"
     }
+
+    buildTypes {
+        debug {
+
+        }
+        release {
+            consumerProguardFiles("proguard-rules.pro")
+        }
+    }
 }
 
 dependencies {

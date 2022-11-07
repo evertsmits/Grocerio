@@ -10,7 +10,7 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:name="com.example.blackhawk.presentation.ui.main.MainActivity"
+            android:name="com.egsdevelopment.blackhawk.presentation.ui.main.MainActivity"
             android:exported="true"
             android:theme="@style/AppTheme">
             <intent-filter>

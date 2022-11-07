@@ -1,7 +1,3 @@
-plugins {
-    id("com.google.dagger.hilt.android") version "2.44" apply false
-}
-
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
     repositories {
@@ -12,9 +8,10 @@ buildscript {
         }
     }
     dependencies {
-        classpath("com.android.tools.build:gradle:${Versions.gradleVersion}")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlinVersion}")
-        classpath("androidx.navigation:navigation-safe-args-gradle-plugin:${Versions.androidxNavigation}")
+        classpath(Projects.gradle)
+        classpath(Projects.kotlinGradle)
+        classpath(Projects.navigationSafeArgs)
+        classpath(Projects.daggerHilt)
     }
 }
 
