@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import com.egsdevelopment.blackhawk.presentation.ui.app.App
-import com.example.presentation.R
+import com.egsdevelopment.presentation.R
 import dagger.hilt.android.AndroidEntryPoint
 
 /**

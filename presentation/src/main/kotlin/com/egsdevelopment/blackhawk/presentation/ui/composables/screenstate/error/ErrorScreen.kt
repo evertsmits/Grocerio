@@ -9,7 +9,8 @@ import androidx.compose.ui.tooling.preview.Preview
 @Composable
 fun ErrorScreen() {
     Box(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier
+            .fillMaxSize()
     ) {
 
     }

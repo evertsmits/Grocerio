@@ -9,7 +9,7 @@ plugins {
 
 android {
     defaultConfig {
-        applicationId = "com.example.blackhawk"
+        applicationId = "com.egsdevelopment.blackhawk"
         minSdk = AppConfig.minSdkVersion
         compileSdk = AppConfig.compileSdkVersion
         targetSdk = AppConfig.targetSdkVersion
@@ -41,6 +41,8 @@ android {
 
 dependencies {
     implementation(project(":presentation"))
+    implementation(project(":domain"))
+    implementation(project(":data"))
     implementation("org.jetbrains.kotlin:kotlin-stdlib:${Versions.kotlinVersion}")
     implementation("androidx.core:core-ktx:1.6.0")
     implementation("androidx.appcompat:appcompat:1.3.1")

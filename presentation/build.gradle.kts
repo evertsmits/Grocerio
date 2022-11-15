@@ -9,6 +9,7 @@ plugins {
 android {
     defaultConfig {
         compileSdk = AppConfig.compileSdkVersion
+        minSdk = AppConfig.minSdkVersion
     }
     buildFeatures {
         compose = true
@@ -32,6 +33,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":domain"))
     implementation("com.jakewharton.timber:timber:5.0.1")
     implementation("org.jetbrains.kotlin:kotlin-stdlib:${Versions.kotlinVersion}")
     implementation("androidx.core:core-ktx:1.6.0")
@@ -58,8 +60,8 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.5.3")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.6.0-alpha03")
     //hilt
-    implementation("com.google.dagger:hilt-android:2.44")
-    kapt("com.google.dagger:hilt-android-compiler:2.44")
+    implementation(Dependencies.daggerHilt)
+    kapt(Dependencies.daggerHiltCompiler)
 }
 
 kapt {

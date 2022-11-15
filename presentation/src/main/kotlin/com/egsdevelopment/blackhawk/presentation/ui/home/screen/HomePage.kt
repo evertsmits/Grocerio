@@ -22,7 +22,7 @@ import androidx.lifecycle.compose.ExperimentalLifecycleComposeApi
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.egsdevelopment.blackhawk.presentation.ui.composables.screenstate.handler.ScreenStateHandler
 import com.egsdevelopment.blackhawk.presentation.ui.home.HomeViewModel
-import com.example.presentation.R
+import com.egsdevelopment.presentation.R
 
 @OptIn(ExperimentalLifecycleComposeApi::class)
 @Composable

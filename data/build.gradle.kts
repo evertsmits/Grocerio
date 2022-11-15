@@ -8,6 +8,7 @@ plugins {
 android {
     defaultConfig {
         compileSdk = AppConfig.compileSdkVersion
+        minSdk = AppConfig.minSdkVersion
     }
     buildTypes {
         debug {
@@ -36,7 +37,6 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:${Versions.okHttpVersion}")
     //dagger hilt
     implementation("com.google.dagger:hilt-android:${Versions.daggerHilt}")
-    implementation("com.google.dagger:hilt-core:${Versions.daggerHilt}")
     kapt("com.google.dagger:hilt-android-compiler:${Versions.daggerHilt}")
     //Timber
     implementation("com.jakewharton.timber:timber:5.0.1")
@@ -45,4 +45,8 @@ dependencies {
 }
 repositories {
     mavenCentral()
+}
+
+kapt {
+    correctErrorTypes = true
 }

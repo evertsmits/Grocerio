@@ -1,2 +1,2 @@
-include(":domain", ":data", ":app", ":presentation")
+include(":app", ":presentation", ":domain", ":data")
 rootProject.name = "Blackhawk"

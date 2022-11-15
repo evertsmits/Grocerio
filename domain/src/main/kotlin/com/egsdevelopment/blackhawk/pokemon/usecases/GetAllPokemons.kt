@@ -5,10 +5,10 @@ import com.egsdevelopment.blackhawk.pokemon.repository.PokemonRepository
 import javax.inject.Inject
 
 class GetAllPokemons @Inject constructor(
-    private val respository: PokemonRepository
+    private val repository: PokemonRepository
 ) {
 
     suspend operator fun invoke(): Result<List<Pokemon>> {
-        return respository.fetchAllPokemons()
+        return repository.fetchAllPokemons()
     }
 }

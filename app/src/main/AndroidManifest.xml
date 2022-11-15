@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.blackhawk">
+    package="com.egsdevelopment.blackhawk">
 
     <uses-permission android:name="android.permission.INTERNET" />
 
