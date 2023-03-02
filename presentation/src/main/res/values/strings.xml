@@ -1,14 +1,14 @@
 <resources>
     <!-- app info -->
-    <string name="app_name">Blackhawk</string>
+    <string name="app_name">Grocerio</string>
 
     <!-- splash screen -->
-    <string name="subtitle">A sample app for learning purposes</string>
+    <string name="subtitle">Generate a random list of dishes for the coming x days!</string>
 
     <!-- Snackbar messages -->
     <string name="snackbar_message_test">This is a test message</string>
     <string name="snackbar_message_test_action_label">Ok</string>
 
     <!-- Buttons -->
-    <string name="show_snackbar">Toon snackbar</string>
+    <string name="show_snackbar">Show snackbar</string>
 </resources>

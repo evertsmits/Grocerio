@@ -9,7 +9,7 @@ plugins {
 
 android {
     defaultConfig {
-        applicationId = "com.egsdevelopment.blackhawk"
+        applicationId = "com.egsdevelopment.grocerio"
         minSdk = AppConfig.minSdkVersion
         compileSdk = AppConfig.compileSdkVersion
         targetSdk = AppConfig.targetSdkVersion

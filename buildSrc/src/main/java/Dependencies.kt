@@ -13,6 +13,7 @@ object Versions {
     const val okHttpVersion = "4.10.0"
     const val coroutinesVersion = "1.6.4"
     const val daggerHilt = "2.44"
+    const val roomVersion = "2.5.0"
 }
 
 object Projects {

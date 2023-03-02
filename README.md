@@ -1,2 +1,3 @@
-# BlackHawk
-Android template project voor het maken van android apps op basis van dit template. Dit project zal voortdurend updates krijgen om zo de meest recente technologie van android te benuttigen. Dit dient ook als sandbox voor het leren van nieuwe zaken in android Dit zal voornamelijk op een aparte dev branch gebeuren als de template in standaard vorm afgerond is. 
+# Grocerio
+Android app with which you can easily generate a random shopping list for x number of days from a pool
+of pre-loaded dishes from a local database.

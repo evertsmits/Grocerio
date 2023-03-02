@@ -42,6 +42,11 @@ dependencies {
     implementation("com.jakewharton.timber:timber:5.0.1")
     //Androidx annotation
     implementation("androidx.annotation:annotation:1.5.0")
+    //Room
+    implementation("androidx.room:room-runtime:${Versions.roomVersion}")
+    annotationProcessor("androidx.room:room-compiler:${Versions.roomVersion}")
+    kapt("androidx.room:room-compiler:${Versions.roomVersion}")
+    implementation("androidx.room:room-ktx:$${Versions.roomVersion}")
 }
 repositories {
     mavenCentral()

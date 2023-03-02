@@ -1,24 +1,8 @@
-Project blackhawk
+Project grocerio
 
-Android template project voor het maken van android apps op basis van dit template. Dit project zal voortdurend updates krijgen om zo de meest recente technologie van android te benuttigen. Dit dient ook als sandbox voor het leren van nieuwe zaken in android Dit zal voornamelijk op een aparte dev branch gebeuren als de template in standaard vorm afgerond is. 
+Requirements V0.1:
+- Local DB gevuld met gerechten
+- Mogelijkheid om een aantal dagen in te voeren voor hoeveel dagen je wilt genereren
+- Mogelijkheid om de gerechten om te zetten naar ingredienten
 
-Checklist voor het template
-
-Item				|				Status
-------------------------------------------
-Single activity							X
-Dagger									X
-Coroutines / Kotlin flow				X
-Clean architecture						X
-Viewmodels								X
-Result class							X
-Spotless								X
-Unit tests								X
-Presentation layer						X
-Domain layer							X
-Data layer								X
-Connectie naar API						X
-Room implementatie						X
-Dagger inject op verschillende scopes	X
-Navigation androidx						X
 
