@@ -46,7 +46,7 @@ dependencies {
     implementation("androidx.room:room-runtime:${Versions.roomVersion}")
     annotationProcessor("androidx.room:room-compiler:${Versions.roomVersion}")
     kapt("androidx.room:room-compiler:${Versions.roomVersion}")
-    implementation("androidx.room:room-ktx:$${Versions.roomVersion}")
+    implementation("androidx.room:room-ktx:${Versions.roomVersion}")
 }
 repositories {
     mavenCentral()

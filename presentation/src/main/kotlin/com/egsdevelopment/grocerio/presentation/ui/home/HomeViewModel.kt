@@ -2,6 +2,7 @@ package com.egsdevelopment.grocerio.presentation.ui.home
 
 import android.content.res.Resources
 import androidx.lifecycle.viewModelScope
+import com.egsdevelopment.grocerio.dishwithingredients.usecases.FetchAllDishesWithIngredients
 import com.egsdevelopment.grocerio.pokemon.usecases.GetAllPokemons
 import com.egsdevelopment.grocerio.presentation.ui.base.viewmodel.BaseViewModel
 import com.egsdevelopment.grocerio.presentation.ui.home.mapper.PokemonDisplayModelMapper
@@ -21,15 +22,31 @@ import javax.inject.Inject
 class HomeViewModel @Inject constructor(
     private val resources: Resources,
     private val getAllPokemons: GetAllPokemons,
+    private val fetchAllDishesWithIngredients: FetchAllDishesWithIngredients,
     private val pokemonDisplayModelMapper: PokemonDisplayModelMapper
 ) : BaseViewModel<HomePageDisplayModel, HomeViewModel.Event>() {
 
     init {
-        fetchData()
+        fetchDBData()
     }
 
     private fun sendSnackbarEvent() {
         sendEvent(Event.Inform.Snackbar(message = resources.getString(R.string.snackbar_message_test)))
+    }
+
+    private fun fetchDBData() {
+        viewModelScope.launch {
+            updateScreenState(
+                ScreenState.Loading
+            )
+            fetchAllDishesWithIngredients()
+                .onSuccess {
+                    val retrievedStuff = it
+                }
+                .onFailure {
+                    val exception = it
+                }
+        }
     }
     private fun fetchData() {
         viewModelScope.launch {

@@ -1,6 +1,7 @@
-package com.egsdevelopment.grocerio.database.usecases
+package com.egsdevelopment.grocerio.dish.usecases.database
 
 import com.egsdevelopment.grocerio.database.managers.DatabaseManager
+import com.egsdevelopment.grocerio.dish.models.Dish
 import javax.inject.Inject
 
 /**
@@ -9,10 +10,10 @@ import javax.inject.Inject
  * @since 01-03-2023
  */
 class FetchAllDishes @Inject constructor(
-    private val databaseManager: DatabaseManager
+    private val databaseManager: DatabaseManager<Dish>
 ) {
 
-    operator fun invoke(): Result<String> {
+    suspend operator fun invoke(): Result<List<Dish>> {
         return databaseManager.fetchAllData()
     }
 }

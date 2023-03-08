@@ -7,11 +7,11 @@ package com.egsdevelopment.grocerio.database.managers
  * This contract is used for defining a database manager.
  * A database manager should provide the means to store/fetch data from a database
  */
-interface DatabaseManager {
+interface DatabaseManager<T> {
 
-    suspend fun preload(): Result<Unit>
+    suspend fun fetchAllData(): Result<List<T>>
 
-    suspend fun <T> fetchAllData(): Result<T>
+    suspend fun fetchForId(id: Int): Result<T>
 
-    suspend fun <T> storeAllData(): Result<Unit>
+    suspend fun storeAllData(list: List<T>): Result<Unit>
 }

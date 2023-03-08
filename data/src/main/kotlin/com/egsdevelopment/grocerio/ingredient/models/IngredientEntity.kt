@@ -1,4 +1,4 @@
-package com.egsdevelopment.grocerio.ingredients.models
+package com.egsdevelopment.grocerio.ingredient.models
 
 /**
  * @author e.smits
