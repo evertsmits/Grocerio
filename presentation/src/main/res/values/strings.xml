@@ -6,9 +6,14 @@
     <string name="subtitle">Generate a random list of dishes for the coming x days!</string>
 
     <!-- Snackbar messages -->
-    <string name="snackbar_message_test">This is a test message</string>
-    <string name="snackbar_message_test_action_label">Ok</string>
+    <string name="snackbar_message_copied_dishes">Ingredients copied to clipboard!</string>
+    <string name="snackbar_message_copied_dishes_action_label">Ok</string>
+    <string name="copy">Copy ingredients</string>
 
     <!-- Buttons -->
     <string name="show_snackbar">Show snackbar</string>
+    <string name="generate_1_day">Generate 1 day</string>
+    <string name="generate_3_days">Generate 3 days</string>
+    <string name="generate_4_days">Generate 4 days</string>
+    <string name="generate_10_days">Generate 10 days</string>
 </resources>

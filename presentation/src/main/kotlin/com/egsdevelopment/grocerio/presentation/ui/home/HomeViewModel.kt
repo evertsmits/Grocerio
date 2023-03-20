@@ -1,16 +1,23 @@
 package com.egsdevelopment.grocerio.presentation.ui.home
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.res.Resources
+import androidx.core.content.ContextCompat.getSystemService
 import androidx.lifecycle.viewModelScope
 import com.egsdevelopment.grocerio.dishwithingredients.usecases.FetchAllDishesWithIngredients
-import com.egsdevelopment.grocerio.pokemon.usecases.GetAllPokemons
 import com.egsdevelopment.grocerio.presentation.ui.base.viewmodel.BaseViewModel
-import com.egsdevelopment.grocerio.presentation.ui.home.mapper.PokemonDisplayModelMapper
+import com.egsdevelopment.grocerio.presentation.ui.home.formatter.IngredientsClipboardFormatter
+import com.egsdevelopment.grocerio.presentation.ui.home.mapper.DishWithIngredientsDisplayModelMapper
+import com.egsdevelopment.grocerio.presentation.ui.home.model.DishWithIngredientsDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.home.model.HomePageDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.home.model.IngredientDisplayModel
 import com.egsdevelopment.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+
 
 /**
  * @author e.smits
@@ -21,17 +28,70 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val resources: Resources,
-    private val getAllPokemons: GetAllPokemons,
+    private val context: Context,
     private val fetchAllDishesWithIngredients: FetchAllDishesWithIngredients,
-    private val pokemonDisplayModelMapper: PokemonDisplayModelMapper
+    private val dishWithIngredientsDisplayModelMapper: DishWithIngredientsDisplayModelMapper,
+    private val ingredientsClipboardFormatter: IngredientsClipboardFormatter
 ) : BaseViewModel<HomePageDisplayModel, HomeViewModel.Event>() {
+
+    private var fetchedList = listOf<DishWithIngredientsDisplayModel>()
 
     init {
         fetchDBData()
     }
 
-    private fun sendSnackbarEvent() {
-        sendEvent(Event.Inform.Snackbar(message = resources.getString(R.string.snackbar_message_test)))
+    private fun sendSnackbarEvent(message: String, label: String) {
+        sendEvent(
+            Event.Inform.Snackbar(
+                message = message,
+                label = label
+            )
+        )
+    }
+
+    private fun generateDishesForAmountOfDays(amount: Int) {
+        if (screenState.value is ScreenState.Success) {
+            val randomDishes = fetchedList.asSequence().shuffled().take(amount).toList()
+            updateScreenState(
+                ScreenState.Success(
+                    HomePageDisplayModel(
+                        randomDishes,
+                        generateDishesForAmountOfDays = ::generateDishesForAmountOfDays,
+                        copyDishes = ::copyDishes
+                    )
+                )
+            )
+        }
+    }
+
+    private fun copyDishes() {
+        val currentState = screenState.value
+        if (currentState is ScreenState.Success) {
+            val clipboard = getSystemService(context, ClipboardManager::class.java) as ClipboardManager
+            val clipData = ClipData.newPlainText(
+                "ingredienten",
+                ingredientsClipboardFormatter.formatListOfIngredients(
+                    convertDishesWithIngredientsToListOfIngredients(currentState.viewData.list)
+                )
+            )
+            clipboard.setPrimaryClip(clipData)
+            if (android.os.Build.VERSION.SDK_INT <= android.os.Build.VERSION_CODES.S_V2) {
+                sendSnackbarEvent(
+                    message = resources.getString(R.string.snackbar_message_copied_dishes),
+                    label = resources.getString(R.string.snackbar_message_copied_dishes_action_label)
+                )
+            }
+        }
+    }
+
+    private fun convertDishesWithIngredientsToListOfIngredients(
+        dishesWithIngredients: List<DishWithIngredientsDisplayModel>
+    ): List<IngredientDisplayModel> {
+        return dishesWithIngredients.flatMap { dishWithIngredients ->
+            dishWithIngredients.ingredients.map { ingredient ->
+                ingredient
+            }
+        }
     }
 
     private fun fetchDBData() {
@@ -40,45 +100,33 @@ class HomeViewModel @Inject constructor(
                 ScreenState.Loading
             )
             fetchAllDishesWithIngredients()
-                .onSuccess {
-                    val retrievedStuff = it
+                .onSuccess { domain ->
+                    fetchedList = dishWithIngredientsDisplayModelMapper.map(
+                        domain = domain
+                    )
+                    updateScreenState(
+                        ScreenState.Success(
+                            HomePageDisplayModel(
+                                fetchedList,
+                                generateDishesForAmountOfDays = ::generateDishesForAmountOfDays,
+                                copyDishes = ::copyDishes
+                            )
+                        )
+                    )
                 }
                 .onFailure {
                     val exception = it
                 }
         }
     }
-    private fun fetchData() {
-        viewModelScope.launch {
-            updateScreenState(
-                ScreenState.Loading
-            )
-            getAllPokemons()
-                .onSuccess { domainData ->
-                    updateScreenState(
-                        ScreenState.Success(
-                            HomePageDisplayModel(
-                                list = pokemonDisplayModelMapper.map(domainData),
-                                showSnackbarCallback = ::sendSnackbarEvent
-                            )
-                        )
-                    )
-                }
-                .onFailure { throwable ->
-                    updateScreenState(
-                        ScreenState.Error(
-                            throwable = throwable
-                        )
-                    )
-                }
-        }
-    }
 
     sealed class Event {
 
-        sealed class Inform: Event() {
-            data class Snackbar(val message: String): Inform()
+        sealed class Inform : Event() {
+            data class Snackbar(
+                val message: String,
+                val label: String
+            ) : Inform()
         }
     }
-
 }
