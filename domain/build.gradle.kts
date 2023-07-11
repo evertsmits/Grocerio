@@ -7,10 +7,16 @@ dependencies {
 
     //hilt
     kapt(Dependencies.daggerHiltCompiler)
-    implementation("com.google.dagger:dagger:${Versions.daggerHilt}")
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:${Versions.kotlinVersion}")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4")
-    testImplementation("junit:junit:4.13.2")
+    implementation(Dependencies.dagger)
+
+    //kotlin
+    implementation(Dependencies.kotlinStdlib)
+
+    //coroutines
+    implementation(Dependencies.coroutinesCore)
+
+    //testing
+    testImplementation(Dependencies.junit)
 }
 repositories {
     mavenCentral()
