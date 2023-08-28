@@ -12,6 +12,15 @@ kotlin {
 //define android specific build options here
 
 android {
+    signingConfigs {
+        create("release") {
+            storePassword = "SnowBall888!"
+            keyAlias = "grocerio-release"
+            keyPassword = "SnowBall888!"
+            storeFile =
+                file("/Users/evertsmits/Documents/egsdevelopment/Android/keystores/grocerio-release")
+        }
+    }
     namespace = "com.egsdevelopment.grocerio.app"
 
     defaultConfig {
@@ -36,6 +45,7 @@ android {
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 

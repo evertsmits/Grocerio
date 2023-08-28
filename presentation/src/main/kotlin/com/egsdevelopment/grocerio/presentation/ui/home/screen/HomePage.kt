@@ -1,10 +1,7 @@
 package com.egsdevelopment.grocerio.presentation.ui.home.screen
 
-import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.core.Spring.DampingRatioLowBouncy
 import androidx.compose.animation.core.Spring.DampingRatioMediumBouncy
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
@@ -12,9 +9,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
@@ -33,7 +35,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.dish.DishListItem
-import com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.handler.ScreenStateHandler
+import com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.screen.ScreenWithState
 import com.egsdevelopment.grocerio.presentation.ui.home.HomeViewModel
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -44,8 +46,8 @@ fun HomePage(
     val snackbarHostState = remember { SnackbarHostState() }
     val state by viewModel.screenState.collectAsStateWithLifecycle()
     val rowScrollState = rememberScrollState()
-    ScreenStateHandler(
-        screenState = state
+    ScreenWithState(
+        state = state,
     ) { viewData ->
         LaunchedEffect(true) {
             viewModel.events.collect { event ->

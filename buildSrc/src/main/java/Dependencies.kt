@@ -24,7 +24,7 @@ object Versions {
     const val lifecycleViewModelCompose = "2.5.1"
     const val accompanist = "0.10.0"
     const val hiltNavigationCompose = "1.1.0-alpha01"
-    const val navigationCompose = "2.5.3"
+    const val navigationCompose = "2.7.1"
     const val lifecycleRuntimeCompose = "2.6.1"
     const val annotation = "1.7.0-alpha02"
 }
