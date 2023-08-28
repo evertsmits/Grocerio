@@ -2,15 +2,14 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     `kotlin-dsl`
-    kotlin("jvm") version "1.5.31"
 }
 
 repositories {
-    jcenter()
     mavenCentral()
+    google()
 }
 dependencies {
-    implementation(kotlin("stdlib-jdk8"))
+    implementation(kotlin("stdlib"))
 }
 val compileKotlin: KotlinCompile by tasks
 compileKotlin.kotlinOptions {

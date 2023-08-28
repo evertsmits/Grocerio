@@ -3,8 +3,8 @@ package com.egsdevelopment.grocerio.presentation.ui.main
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
+import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.app.App
-import com.egsdevelopment.presentation.R
 import dagger.hilt.android.AndroidEntryPoint
 
 /**

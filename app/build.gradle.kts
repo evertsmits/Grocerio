@@ -5,9 +5,15 @@ plugins {
     id("com.google.dagger.hilt.android")
 }
 
+kotlin {
+    jvmToolchain(17)
+}
+
 //define android specific build options here
 
 android {
+    namespace = "com.egsdevelopment.grocerio.app"
+
     defaultConfig {
         applicationId = "com.egsdevelopment.grocerio"
         minSdk = AppConfig.minSdkVersion

@@ -5,7 +5,12 @@ plugins {
     id("dagger.hilt.android.plugin")
 }
 
+kotlin {
+    jvmToolchain(17)
+}
+
 android {
+    namespace = "com.egsdevelopment.grocerio.data"
     defaultConfig {
         compileSdk = AppConfig.compileSdkVersion
         minSdk = AppConfig.minSdkVersion

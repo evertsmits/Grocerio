@@ -7,13 +7,13 @@ import android.content.res.Resources
 import androidx.core.content.ContextCompat.getSystemService
 import androidx.lifecycle.viewModelScope
 import com.egsdevelopment.grocerio.dishwithingredients.usecases.FetchAllDishesWithIngredients
+import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.base.viewmodel.BaseViewModel
 import com.egsdevelopment.grocerio.presentation.ui.home.formatter.IngredientsClipboardFormatter
 import com.egsdevelopment.grocerio.presentation.ui.home.mapper.DishWithIngredientsDisplayModelMapper
 import com.egsdevelopment.grocerio.presentation.ui.home.model.DishWithIngredientsDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.home.model.HomePageDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.home.model.IngredientDisplayModel
-import com.egsdevelopment.presentation.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject

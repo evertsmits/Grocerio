@@ -30,14 +30,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.ExperimentalLifecycleComposeApi
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.dish.DishListItem
 import com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.handler.ScreenStateHandler
 import com.egsdevelopment.grocerio.presentation.ui.home.HomeViewModel
-import com.egsdevelopment.presentation.R
 
-@OptIn(ExperimentalLifecycleComposeApi::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun HomePage(
     viewModel: HomeViewModel = hiltViewModel()

@@ -4,16 +4,16 @@
  * @since 26-10-2021
  */
 object Versions {
-    const val kotlinVersion = "1.7.20"
-    const val gradleVersion = "7.4.2"
-    const val composeVersion = "1.4.8"
+    const val kotlinVersion = "1.9.0"
+    const val gradleVersion = "8.3.0-alpha01"
+    const val composeVersion = "1.5.2"
     const val composeBom = "2023.06.01"
     const val retrofitVersion = "2.9.0"
     const val moshiVersion = "1.13.0"
     const val okHttpVersion = "4.10.0"
     const val coroutinesVersion = "1.6.4"
-    const val daggerHilt = "2.44"
-    const val roomVersion = "2.5.0"
+    const val daggerHilt = "2.47"
+    const val roomVersion = "2.6.0-beta01"
     const val activityCompose = "1.8.0-alpha06"
     const val timberVersion = "5.0.1"
     const val coreKtx = "1.12.0-alpha05"
@@ -64,7 +64,6 @@ object Dependencies {
 
     //kotlin
     const val kotlinStdlib = "org.jetbrains.kotlin:kotlin-stdlib:${Versions.kotlinVersion}"
-    const val kotlinStdlibJDK7 = "org.jetbrains.kotlin:kotlin-stdlib-jdk7:${Versions.kotlinVersion}"
 
     //android framework
     const val coreKtx = "androidx.core:core-ktx:${Versions.coreKtx}"

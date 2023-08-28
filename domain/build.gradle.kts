@@ -3,6 +3,10 @@ plugins {
     kotlin("kapt")
 }
 
+kotlin {
+    jvmToolchain(17)
+}
+
 dependencies {
 
     //hilt

@@ -6,7 +6,12 @@ plugins {
     id("com.google.dagger.hilt.android")
 }
 
+kotlin {
+    jvmToolchain(17)
+}
+
 android {
+    namespace = "com.egsdevelopment.grocerio.presentation"
     defaultConfig {
         compileSdk = AppConfig.compileSdkVersion
         minSdk = AppConfig.minSdkVersion
@@ -19,7 +24,7 @@ android {
     }
 
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = "17"
     }
 
     buildTypes {
@@ -39,7 +44,6 @@ dependencies {
 
     //kotlin
     implementation(Dependencies.kotlinStdlib)
-    implementation(Dependencies.kotlinStdlibJDK7)
 
     //android framework
     implementation(Dependencies.coreKtx)
