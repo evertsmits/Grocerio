@@ -34,15 +34,19 @@ android {
 }
 
 dependencies {
+    //project
     implementation(project(":domain"))
-    //android framework
+
+    //kotlin
     implementation(Dependencies.kotlinStdlib)
+    implementation(Dependencies.kotlinStdlibJDK7)
+
+    //android framework
     implementation(Dependencies.coreKtx)
     implementation(Dependencies.constraintLayout)
     implementation(Dependencies.appCompat)
     implementation(Dependencies.navigationUi)
     implementation(Dependencies.navigationFragment)
-    implementation(Dependencies.kotlinStdlibJDK7)
 
     //timber
     implementation(Dependencies.timber)

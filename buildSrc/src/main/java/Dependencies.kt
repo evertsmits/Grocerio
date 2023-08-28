@@ -6,7 +6,7 @@
 object Versions {
     const val kotlinVersion = "1.7.20"
     const val gradleVersion = "7.4.2"
-    const val composeVersion = "1.3.2"
+    const val composeVersion = "1.4.8"
     const val composeBom = "2023.06.01"
     const val retrofitVersion = "2.9.0"
     const val moshiVersion = "1.13.0"
@@ -16,17 +16,17 @@ object Versions {
     const val roomVersion = "2.5.0"
     const val activityCompose = "1.8.0-alpha06"
     const val timberVersion = "5.0.1"
-    const val coreKtx = "1.8.0"
-    const val constraintLayout = "2.1.4"
+    const val coreKtx = "1.12.0-alpha05"
+    const val constraintLayout = "2.2.0-alpha10"
     const val appCompat = "1.7.0-alpha02"
     const val navigation = "2.7.0-beta02"
     const val junit = "4.13.2"
     const val lifecycleViewModelCompose = "2.5.1"
     const val accompanist = "0.10.0"
-    const val hiltNavigationCompose = "1.0.0"
+    const val hiltNavigationCompose = "1.1.0-alpha01"
     const val navigationCompose = "2.5.3"
     const val lifecycleRuntimeCompose = "2.6.1"
-    const val annotation = "1.5.0"
+    const val annotation = "1.7.0-alpha02"
 }
 
 object Projects {
