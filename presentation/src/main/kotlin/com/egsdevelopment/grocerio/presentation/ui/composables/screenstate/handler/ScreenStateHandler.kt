@@ -1,7 +1,7 @@
 package com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.handler
 
 import androidx.compose.runtime.Composable
-import com.egsdevelopment.grocerio.presentation.ui.base.viewmodel.BaseViewModel
+import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.base.BaseViewModel
 import com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.error.ErrorScreen
 import com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.loading.LoadingScreen
 

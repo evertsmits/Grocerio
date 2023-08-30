@@ -9,7 +9,7 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:name="com.egsdevelopment.grocerio.presentation.ui.main.MainActivity"
+            android:name="com.egsdevelopment.grocerio.presentation.ui.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/AppTheme">

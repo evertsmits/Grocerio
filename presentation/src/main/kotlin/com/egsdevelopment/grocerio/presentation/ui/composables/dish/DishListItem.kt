@@ -13,8 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.egsdevelopment.grocerio.presentation.ui.home.model.DishWithIngredientsDisplayModel
-import com.egsdevelopment.grocerio.presentation.ui.home.model.IngredientDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.screens.home.model.DishWithIngredientsDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.screens.home.model.IngredientDisplayModel
 
 /**
  * @author e.smits
