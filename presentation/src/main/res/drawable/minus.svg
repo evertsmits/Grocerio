@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 1500 1500" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
-    <rect id="Artboard1" x="0" y="0" width="1500" height="1500" style="fill:none;"/>
-    <g id="Artboard11" serif:id="Artboard1">
-        <path d="M144.854,648.305C144.854,639.468 152.017,632.305 160.854,632.305C293.306,632.305 1206.69,632.305 1339.15,632.305C1347.98,632.305 1355.15,639.468 1355.15,648.305C1355.15,691.258 1355.15,808.742 1355.15,851.695C1355.15,860.532 1347.98,867.695 1339.15,867.695C1206.69,867.695 293.306,867.695 160.854,867.695C152.017,867.695 144.854,860.532 144.854,851.695C144.854,808.742 144.854,691.258 144.854,648.305Z" style="fill:white;"/>
-    </g>
-</svg>

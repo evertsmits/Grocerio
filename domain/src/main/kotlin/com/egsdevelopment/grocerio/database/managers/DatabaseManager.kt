@@ -14,4 +14,6 @@ interface DatabaseManager<T> {
     suspend fun fetchForId(id: Int): Result<T>
 
     suspend fun storeAllData(list: List<T>): Result<Unit>
+
+    suspend fun updateWithId(id: Int, data: T): Result<Unit>
 }

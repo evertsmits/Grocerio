@@ -38,42 +38,42 @@ private val dosisBold = FontFamily(
 internal val grocerioTypography = TypographyDefinition(
     h1 = TextStyle(
         fontFamily = robotoBold,
-        fontSize = 14.sp,
-        fontWeight = FontWeight.Bold
+        fontSize = 18.sp,
+        fontWeight = FontWeight.Bold,
     ),
     h2 = TextStyle(
         fontFamily = dosisBold,
-        fontSize = 12.sp,
+        fontSize = 16.sp,
         fontWeight = FontWeight.Bold
     ),
     button = TextStyle(
         fontFamily = robotoMedium,
-        fontSize = 12.sp,
+        fontSize = 16.sp,
         fontWeight = FontWeight.Medium
     ),
     buttonSmall = TextStyle(
         fontFamily = robotoMedium,
-        fontSize = 8.sp,
+        fontSize = 12.sp,
         fontWeight = FontWeight.Medium
     ),
     chip = TextStyle(
         fontFamily = dosisRegular,
-        fontSize = 12.sp,
+        fontSize = 16.sp,
         fontWeight = FontWeight.Normal
     ),
     regular = TextStyle(
         fontFamily = montserratRegular,
-        fontSize = 12.sp,
+        fontSize = 16.sp,
         fontWeight = FontWeight.Normal
     ),
     regularBold = TextStyle(
         fontFamily = montserratBold,
-        fontSize = 12.sp,
+        fontSize = 16.sp,
         fontWeight = FontWeight.Bold
     ),
     small = TextStyle(
         fontFamily = dosisRegular,
-        fontSize = 10.sp,
+        fontSize = 14.sp,
         fontWeight = FontWeight.Normal
     )
 )

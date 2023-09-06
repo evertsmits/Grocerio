@@ -9,5 +9,6 @@ data class DishDBEntity(
     @PrimaryKey(autoGenerate = true) val dishId: Int = 0,
     @ColumnInfo("name") val name: String,
     @ColumnInfo("description") val description: String?,
-    @ColumnInfo("url") val url: String?
+    @ColumnInfo("url") val url: String?,
+    @ColumnInfo("isSelected") val isSelected: Int?
 )

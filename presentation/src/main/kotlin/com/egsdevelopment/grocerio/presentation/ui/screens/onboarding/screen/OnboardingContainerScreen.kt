@@ -1,11 +1,86 @@
 package com.egsdevelopment.grocerio.presentation.ui.screens.onboarding.screen
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import com.egsdevelopment.grocerio.presentation.ui.composables.circleindicator.CircleIndicator
 import com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.screen.Screen
+import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
+import com.egsdevelopment.grocerio.presentation.ui.screens.onboarding.screen.pages.OnboardingIntroductionPage
+import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun OnboardingContainerScreen() {
-    Screen {
-        HorizontalPager
+    val pageCount = 3
+    val pagerState = rememberPagerState(pageCount = { pageCount })
+    val scope = rememberCoroutineScope()
+    val background by animateColorAsState(
+        targetValue = determineBackgroundColor(
+            page = pagerState.currentPage
+        ),
+        animationSpec = tween(350, easing = LinearOutSlowInEasing),
+        label = "onboarding_background_animation_label"
+    )
+    Screen(modifier = Modifier.background(background)) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            HorizontalPager(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .weight(.9f)
+                    .padding(
+                        top = GrocerioTheme.dimensions.size_64,
+                        start = GrocerioTheme.dimensions.size_32,
+                        end = GrocerioTheme.dimensions.size_32,
+                        bottom = GrocerioTheme.dimensions.size_24
+                    ), state = pagerState
+            ) { pageIndex ->
+                when (pageIndex) {
+                    0 -> OnboardingIntroductionPage(onButtonClick = {
+                        scope.launch {
+                            pagerState.animateScrollToPage(page = 1)
+                        }
+                    })
+
+                    1 -> OnboardingIntroductionPage(onButtonClick = {
+                        scope.launch {
+                            pagerState.animateScrollToPage(page = 2)
+                        }
+                    })
+
+                    2 -> OnboardingIntroductionPage(onButtonClick = {})
+                }
+            }
+            CircleIndicator(amountOfIndicators = pageCount, chosenIndicatorIndex = pagerState.currentPage)
+            Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_24))
+        }
+    }
+}
+
+@Composable
+fun determineBackgroundColor(
+    page: Int
+): Color {
+    return when (page) {
+        0 -> GrocerioTheme.colors.onboardingPage1Background
+        1 -> GrocerioTheme.colors.onboardingPage2Background
+        2 -> GrocerioTheme.colors.onboardingPage3Background
+        else -> GrocerioTheme.colors.onboardingPage1Background
     }
 }

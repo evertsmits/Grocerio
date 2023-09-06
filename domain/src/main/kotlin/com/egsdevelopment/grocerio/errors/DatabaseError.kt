@@ -8,6 +8,10 @@ data class SelectAllDishesError(
     override var message: String
 ) : DataBaseError(message)
 
+data class UpdateForIdDishError(
+    override var message: String
+) : DataBaseError(message)
+
 data class SelectForIdDishError(
     override var message: String
 ) : DataBaseError(message)

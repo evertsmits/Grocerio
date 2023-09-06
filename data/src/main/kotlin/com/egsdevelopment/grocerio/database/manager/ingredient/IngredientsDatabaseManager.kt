@@ -53,6 +53,11 @@ class IngredientsDatabaseManager @Inject constructor(
         }
     }
 
+    override suspend fun updateWithId(id: Int, data: Ingredient): Result<Unit> {
+        //no-op
+        return Result.success(Unit)
+    }
+
     override suspend fun storeAllData(list: List<Ingredient>): Result<Unit> {
         return try {
             val mapped = ingredientDBMapper.mapDomainList(list).getOrThrow()

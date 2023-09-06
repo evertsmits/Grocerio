@@ -46,6 +46,11 @@ class DishWithIngredientsDatabaseManager @Inject constructor(
         }
     }
 
+    override suspend fun updateWithId(id: Int, data: DishWithIngredients): Result<Unit> {
+        //no-op
+        return Result.success(Unit)
+    }
+
     override suspend fun storeAllData(list: List<DishWithIngredients>): Result<Unit> {
         //no-op
         return Result.success(Unit)

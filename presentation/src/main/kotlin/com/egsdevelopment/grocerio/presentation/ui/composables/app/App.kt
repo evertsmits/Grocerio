@@ -1,24 +1,31 @@
 package com.egsdevelopment.grocerio.presentation.ui.composables.app
 
 import androidx.compose.runtime.Composable
-import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
-import com.egsdevelopment.grocerio.presentation.ui.designsystem.animation.scaleIntoContainer
 import com.egsdevelopment.grocerio.presentation.ui.navigation.homeGraph
+import com.egsdevelopment.grocerio.presentation.ui.navigation.onboardingGraph
 import com.egsdevelopment.grocerio.presentation.ui.navigation.splashGraph
 
 private const val ROUTE_SPLASH = "splash"
 private const val ROUTE_HOME = "home"
+private const val ROUTE_ONBOARDING = "onboarding"
 
 @Composable
 fun App() {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = ROUTE_SPLASH) {
         splashGraph(
-            onNavToHome = { navController.navigate(route = ROUTE_HOME) },
+            onNavToHome = { navController.navigate(route = ROUTE_ONBOARDING) },
             route = ROUTE_SPLASH
         )
-        homeGraph(navController = navController, route = ROUTE_HOME)
+        onboardingGraph(
+            navController = navController,
+            route = ROUTE_ONBOARDING
+        )
+        homeGraph(
+            navController = navController,
+            route = ROUTE_HOME
+        )
     }
 }
