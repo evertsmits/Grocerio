@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.app.App
+import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
@@ -23,7 +24,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setTheme(R.style.AppTheme)
         setContent {
-            App()
+            GrocerioTheme {
+                App()
+            }
         }
     }
 }

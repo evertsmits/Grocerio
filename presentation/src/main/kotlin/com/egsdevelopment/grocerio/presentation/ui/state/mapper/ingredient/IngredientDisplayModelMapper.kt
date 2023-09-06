@@ -1,7 +1,7 @@
-package com.egsdevelopment.grocerio.presentation.ui.screens.home.mapper
+package com.egsdevelopment.grocerio.presentation.ui.state.mapper.ingredient
 
 import com.egsdevelopment.grocerio.ingredient.models.Ingredient
-import com.egsdevelopment.grocerio.presentation.ui.screens.home.model.IngredientDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient.IngredientDisplayModel
 import javax.inject.Inject
 
 /**

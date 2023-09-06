@@ -1,4 +1,6 @@
-package com.egsdevelopment.grocerio.presentation.ui.screens.home.model
+package com.egsdevelopment.grocerio.presentation.ui.state.model.dish
+
+import com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient.IngredientDisplayModel
 
 /**
  * @author e.smits

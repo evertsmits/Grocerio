@@ -5,11 +5,13 @@ import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.model.Colo
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.Black
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.BrightOrange
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.BrightOrange90
+import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.DarkSplashBrush
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.FadedBlack
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.Gray
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.LightBrown
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.LightBrown25
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.LightBrown90
+import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.LightSplashBrush
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.Skin
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.Skin90
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.White
@@ -41,7 +43,8 @@ internal val grocerioLightColors = ColorsDefinition(
     onboardingDotUnselected = Skin,
     onboardingDotSelected = BrightOrange,
     backButtonBackground = LightBrown,
-    clearSearchTermBackground = Skin
+    clearSearchTermBackground = Skin,
+    splashBackground = LightSplashBrush
 )
 
 internal val grocerioDarkColors = ColorsDefinition(
@@ -69,5 +72,6 @@ internal val grocerioDarkColors = ColorsDefinition(
     onboardingDotUnselected = Skin,
     onboardingDotSelected = BrightOrange,
     backButtonBackground = LightBrown,
-    clearSearchTermBackground = Skin
+    clearSearchTermBackground = Skin,
+    splashBackground = DarkSplashBrush
 )

@@ -1,4 +1,4 @@
-package com.egsdevelopment.grocerio.presentation.ui.screens.home.model
+package com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient
 
 /**
  * @author e.smits

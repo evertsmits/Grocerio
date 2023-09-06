@@ -1,5 +1,6 @@
 package com.egsdevelopment.grocerio.presentation.ui.designsystem.color.model
 
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 /**
@@ -31,5 +32,6 @@ data class ColorsDefinition(
     val onboardingDotUnselected: Color,
     val onboardingDotSelected: Color,
     val backButtonBackground: Color,
-    val clearSearchTermBackground: Color
+    val clearSearchTermBackground: Color,
+    val splashBackground: Brush
 )

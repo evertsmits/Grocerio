@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1368 815" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1,0,0,1,-74,-317)">
+        <rect id="Artboard1" x="0" y="0" width="1500" height="1500" style="fill:none;"/>
+        <g id="Artboard11" serif:id="Artboard1">
+            <g id="Empty-plate" serif:id="Empty plate">
+                <g id="Plate" transform="matrix(6.97634,0,0,6.97634,-1035.94,-106.127)">
+                    <g transform="matrix(2.27962,0,0,0.796758,-337.026,57.7591)">
+                        <circle cx="260.142" cy="81.53" r="39.72" style="fill:rgb(255,229,190);"/>
+                    </g>
+                    <g transform="matrix(1.13981,0,0,0.398379,-40.513,90.2389)">
+                        <circle cx="260.142" cy="81.53" r="39.72" style="fill:rgb(245,220,181);"/>
+                    </g>
+                </g>
+                <g id="Knife" transform="matrix(0.921375,-3.43862,3.43862,0.921375,-337.424,1556.73)">
+                    <path d="M347.454,405.193L353.933,405.107L350.596,253.016C345.431,250.525 340.317,262.417 339.293,283.084L340.637,316.922C344.492,318.635 344.811,320.728 344.682,329.394L347.454,405.193Z" style="fill:url(#_Linear1);"/>
+                </g>
+                <g id="Fork" transform="matrix(1.03738,3.87157,-3.87157,1.03738,1354.64,-942.262)">
+                    <path d="M323.016,405.71C323.065,406.389 328.376,406.451 328.368,405.775C328.195,391.809 325.984,321.958 325.984,321.958C326.76,317.206 329.397,315.605 331.107,312.796C331.876,311.533 331.924,306.648 331.842,302.521C331.842,302.521 329.025,277.937 328.243,273.231C328.137,272.587 327.375,272.862 327.375,274.589C327.376,276.315 329.484,301.93 329.487,302.075C329.511,303.228 327.928,303.158 327.839,302.022C327.839,302.022 325.177,277.587 324.466,273.015C324.365,272.37 323.467,272.791 323.664,274.153C323.762,274.834 325.418,302.068 325.418,302.068C325.027,303.329 323.597,303.252 323.71,301.762C323.71,301.762 321.747,277.603 321.191,273.074C321.122,272.505 320.349,272.641 320.376,274.589C320.403,276.536 321.155,301.504 321.155,301.504C320.959,303.139 319.436,303.605 319.436,301.509L318.028,273.08C317.136,273.036 317.343,273.021 317.183,273.899C317.024,274.776 317.029,309.733 317.029,309.733C317.029,309.733 317.634,313.147 319.423,315.388C321.212,317.628 322.316,319.534 322.287,320.334C322.257,321.134 321.991,391.471 323.016,405.71Z" style="fill:url(#_Linear2);"/>
+                </g>
+                <g id="Crumbles">
+                    <g transform="matrix(0.393949,0,0,0.317173,408.443,615.223)">
+                        <circle cx="591.326" cy="722.65" r="27.35" style="fill:rgb(106,64,0);"/>
+                    </g>
+                    <g transform="matrix(0.393949,0,0,0.317173,549.236,586.696)">
+                        <circle cx="591.326" cy="722.65" r="27.35" style="fill:rgb(106,64,0);"/>
+                    </g>
+                    <g transform="matrix(0.393949,0,0,0.317173,429.103,486.547)">
+                        <circle cx="591.326" cy="722.65" r="27.35" style="fill:rgb(106,64,0);"/>
+                    </g>
+                    <g transform="matrix(0.240334,0,0,0.193495,435.833,645.576)">
+                        <circle cx="591.326" cy="722.65" r="27.35" style="fill:rgb(106,64,0);"/>
+                    </g>
+                    <g transform="matrix(0.457091,0,0,0.368009,467.209,624.646)">
+                        <circle cx="591.326" cy="722.65" r="27.35" style="fill:rgb(106,64,0);"/>
+                    </g>
+                    <g transform="matrix(0.393949,0,0,0.317173,439.314,552.381)">
+                        <circle cx="591.326" cy="722.65" r="27.35" style="fill:rgb(106,64,0);"/>
+                    </g>
+                    <g transform="matrix(0.872271,0,0,0.436135,222.191,517.759)">
+                        <circle cx="847.882" cy="695.952" r="12.352" style="fill:rgb(106,64,0);"/>
+                    </g>
+                    <g transform="matrix(0.53809,0,0,0.433222,420.275,482.632)">
+                        <circle cx="798.38" cy="629.377" r="12.216" style="fill:rgb(106,64,0);"/>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+    <defs>
+        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-6.99841,0.406842,-0.406842,-6.99841,352.35,341.515)"><stop offset="0" style="stop-color:rgb(186,186,186);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(84,84,84);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(4.80241,-0.277973,0.277973,4.80241,321.953,352.198)"><stop offset="0" style="stop-color:rgb(186,186,186);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(84,84,84);stop-opacity:1"/></linearGradient>
+    </defs>
+</svg>

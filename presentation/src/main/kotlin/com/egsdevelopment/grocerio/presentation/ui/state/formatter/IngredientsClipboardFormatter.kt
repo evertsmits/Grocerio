@@ -1,6 +1,6 @@
-package com.egsdevelopment.grocerio.presentation.ui.screens.home.formatter
+package com.egsdevelopment.grocerio.presentation.ui.state.formatter
 
-import com.egsdevelopment.grocerio.presentation.ui.screens.home.model.IngredientDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient.IngredientDisplayModel
 import javax.inject.Inject
 
 /**

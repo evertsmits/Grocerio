@@ -7,7 +7,7 @@ import androidx.navigation.navigation
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.animation.ScaleTransitionDirection
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.animation.scaleIntoContainer
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.animation.scaleOutOfContainer
-import com.egsdevelopment.grocerio.presentation.ui.screens.home.screen.HomePage
+import com.egsdevelopment.grocerio.presentation.ui.screens.home.screen.HomeScreen
 
 private const val ROUTE_HOME_PAGE = "home_page"
 
@@ -34,7 +34,7 @@ fun NavGraphBuilder.homeGraph(
                 scaleOutOfContainer()
             }
         ) {
-            HomePage()
+            HomeScreen()
         }
     }
 }

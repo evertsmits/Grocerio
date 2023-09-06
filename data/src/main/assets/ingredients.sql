@@ -1,1 +1,0 @@
-INSERT INTO Ingredient (name) VALUES ("sla");

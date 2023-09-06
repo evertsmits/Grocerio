@@ -1,4 +1,4 @@
-package com.egsdevelopment.grocerio.presentation.ui.screens.home
+package com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.home
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -9,11 +9,11 @@ import androidx.lifecycle.viewModelScope
 import com.egsdevelopment.grocerio.dishwithingredients.usecases.FetchAllDishesWithIngredients
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.base.BaseViewModel
-import com.egsdevelopment.grocerio.presentation.ui.screens.home.formatter.IngredientsClipboardFormatter
-import com.egsdevelopment.grocerio.presentation.ui.screens.home.mapper.DishWithIngredientsDisplayModelMapper
-import com.egsdevelopment.grocerio.presentation.ui.screens.home.model.DishWithIngredientsDisplayModel
-import com.egsdevelopment.grocerio.presentation.ui.screens.home.model.HomePageDisplayModel
-import com.egsdevelopment.grocerio.presentation.ui.screens.home.model.IngredientDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.formatter.IngredientsClipboardFormatter
+import com.egsdevelopment.grocerio.presentation.ui.state.mapper.dish.DishWithIngredientsDisplayModelMapper
+import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishWithIngredientsDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient.IngredientDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.home.viewdata.HomePageDisplayModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject

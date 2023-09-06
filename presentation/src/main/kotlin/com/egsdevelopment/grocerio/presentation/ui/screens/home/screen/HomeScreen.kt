@@ -9,14 +9,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
@@ -36,11 +31,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.dish.DishListItem
 import com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.screen.ScreenWithState
-import com.egsdevelopment.grocerio.presentation.ui.screens.home.HomeViewModel
+import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.home.HomeViewModel
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun HomePage(
+fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
