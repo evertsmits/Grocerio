@@ -5,6 +5,22 @@
     <!-- splash screen -->
     <string name="subtitle">Generate a random list of dishes for the coming x days!</string>
 
+    <!-- onboarding screen -->
+    <string name="onboarding_page_1_title">GROCERIO</string>
+    <string name="onboarding_page_1_subtitle">Welcome to GROCERIO\n\n
+    Do you lack inspiration for what to eat today?\n\n
+    With this app, you can generate a list of dishes for as many days as you like!</string>
+
+    <string name="onboarding_page_2_title">CHOOSE YOUR DISHES</string>
+    <string name="onboarding_page_2_subtitle">
+        Choose \'manage dishes\' In order to choose dishes you like. You can always adjust this under \'manage dishes\' from the overview page!
+    </string>
+
+    <string name="onboarding_page_3_title">GENERATING A DISH LIST</string>
+    <string name="onboarding_page_3_subtitle">
+        Pick a quantity of dishes and press generate! Dishes are selected from the recipe database which you set up in the previous step.\n
+    </string>
+
     <!-- Snackbar messages -->
     <string name="snackbar_message_copied_dishes">Ingredients copied to clipboard!</string>
     <string name="snackbar_message_copied_dishes_action_label">Ok</string>
@@ -16,4 +32,12 @@
     <string name="generate_3_days">Generate 3 days</string>
     <string name="generate_4_days">Generate 4 days</string>
     <string name="generate_10_days">Generate 10 days</string>
+    <string name="onboarding_next_button">NEXT</string>
+    <string name="onboarding_finish_button">OVERVIEW</string>
+    <string name="onboarding_manage_dishes_button">MANAGE DISHES</string>
+
+    <!-- content descriptions -->
+    <string name="cd_onboarding_page_1_icon">App icon as an introduction to the app on this first onboarding page</string>
+    <string name="cd_onboarding_page_2_icon">Choose dishes icon on the second page of the onboarding flow depicting the UI for picking a dish.</string>
+    <string name="cd_onboarding_page_3_icon">Generate dishes icon on the third page of the onboarding flow depicting the ability to choose an amount of dishes.</string>
 </resources>

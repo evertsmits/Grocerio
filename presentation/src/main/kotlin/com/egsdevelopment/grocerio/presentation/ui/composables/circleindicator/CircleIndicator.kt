@@ -23,11 +23,12 @@ import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTh
  */
 @Composable
 fun CircleIndicator(
+    modifier: Modifier = Modifier,
     amountOfIndicators: Int,
     chosenIndicatorIndex: Int
 ) {
     Row(
-        modifier = Modifier.wrapContentHeight()
+        modifier =modifier
     ) {
         for (i in 0..<amountOfIndicators) {
             val background by animateColorAsState(

@@ -27,5 +27,6 @@ data class Dimension (
     val size_96: Dp = 96.dp,
     val size_110: Dp = 110.dp,
     val size_128: Dp = 128.dp,
+    val size_155: Dp = 155.dp,
     val size_164: Dp = 164.dp
 )
