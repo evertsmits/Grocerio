@@ -13,7 +13,7 @@ data class ColorsDefinition(
     val copyIngredientsButton: Color,
     val manageDishesButton: Color,
     val textRegular: Color,
-    val textRegularOnBright: Color,
+    val textRegularOnLight: Color,
     val dishBackground: Color,
     val buttonDisabledColor: Color,
     val dishLockedBackground: Color,
@@ -26,6 +26,7 @@ data class ColorsDefinition(
     val dishBackgroundSelected: Color,
     val dishBackgroundUnselected: Color,
     val dishAmountSelectorBackground: Color,
+    val dishAmountButtonBackground: Color,
     val onboardingPage1Background: Color,
     val onboardingPage2Background: Color,
     val onboardingPage3Background: Color,
@@ -33,5 +34,6 @@ data class ColorsDefinition(
     val onboardingDotSelected: Color,
     val backButtonBackground: Color,
     val clearSearchTermBackground: Color,
-    val splashBackground: Brush
+    val splashBackground: Brush,
+    val dishListBottomGradient: Brush
 )

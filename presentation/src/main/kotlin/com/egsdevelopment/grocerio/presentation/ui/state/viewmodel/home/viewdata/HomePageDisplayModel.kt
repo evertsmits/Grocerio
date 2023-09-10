@@ -4,6 +4,9 @@ import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishWithIngr
 
 data class HomePageDisplayModel(
     val list: List<DishWithIngredientsDisplayModel>,
-    val generateDishesForAmountOfDays: (Int) -> Unit,
+    val generateDishes: () -> Unit,
+    val onIncreaseAmount: () -> Unit,
+    val onDescreaseAmount: () -> Unit,
+    val amountOfDishes: Int,
     val copyDishes: () -> Unit
 )

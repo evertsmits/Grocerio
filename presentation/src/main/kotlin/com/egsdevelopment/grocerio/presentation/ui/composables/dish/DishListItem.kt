@@ -6,12 +6,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
 import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishWithIngredientsDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient.IngredientDisplayModel
 
@@ -28,19 +30,25 @@ fun DishListItem(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(Color(0x441144dd))
+            .clip(RoundedCornerShape(GrocerioTheme.dimensions.size_16))
+            .background(GrocerioTheme.colors.dishBackground)
             .padding(16.dp)
     ) {
         Text(
             text = model.dishName,
-            color = Color(0xff1144dd)
+            style = GrocerioTheme.typography.dosisBold,
+            color = GrocerioTheme.colors.textRegular
         )
-        model.ingredients.forEach { ingredientDisplayModel ->
-            Text(
-                text = ingredientDisplayModel.name,
-                color = Color(0xff3f3f3f)
-            )
+        val ingredientsText = StringBuilder()
+        model.ingredients.forEachIndexed { index, ingredientDisplayModel ->
+            ingredientsText.append(ingredientDisplayModel.name + if (index != model.ingredients.lastIndex) ", " else "")
         }
+        Text(
+            text = ingredientsText.toString(),
+            style = GrocerioTheme.typography.dosisRegular,
+            color = GrocerioTheme.colors.textRegular,
+            softWrap = true
+        )
         Spacer(modifier = Modifier.height(16.dp))
     }
 }
@@ -56,7 +64,13 @@ fun preview() {
                 IngredientDisplayModel(0, "kip"),
                 IngredientDisplayModel(0, "bulgur"),
                 IngredientDisplayModel(0, "ui"),
-            )
+                IngredientDisplayModel(0, "uitestest"),
+                IngredientDisplayModel(0, "uitestest"),
+                IngredientDisplayModel(0, "uitestest"),
+                IngredientDisplayModel(0, "uitestest"),
+                IngredientDisplayModel(0, "uitestest"),
+
+                )
         )
     )
 }

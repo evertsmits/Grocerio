@@ -8,7 +8,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -22,14 +21,16 @@ import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.circleindicator.CircleIndicator
 import com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.screen.Screen
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
-import com.egsdevelopment.grocerio.presentation.ui.screens.onboarding.screen.pages.OnboardingPage
-import com.egsdevelopment.grocerio.presentation.ui.state.model.onboarding.OnboardingButtonDisplayModel
-import com.egsdevelopment.grocerio.presentation.ui.state.model.onboarding.OnboardingButtonRowDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.screens.onboarding.screen.page.OnboardingPage
+import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonsDisplayModel
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun OnboardingContainerScreen() {
+fun OnboardingContainerScreen(
+    onNavToNext: () -> Unit
+) {
     val pageCount = 3
     val pagerState = rememberPagerState(pageCount = { pageCount })
     val scope = rememberCoroutineScope()
@@ -45,14 +46,8 @@ fun OnboardingContainerScreen() {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             HorizontalPager(
-                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
-                    .weight(.9f)
-                    .padding(
-                        top = GrocerioTheme.dimensions.size_110,
-                        bottom = GrocerioTheme.dimensions.size_24
-                    )
-                , state = pagerState
+                    .weight(.9f), state = pagerState
 
             ) { pageIndex ->
                 when (pageIndex) {
@@ -62,11 +57,13 @@ fun OnboardingContainerScreen() {
                         iconContentDescription = R.string.cd_onboarding_page_1_icon,
                         icon = R.drawable.ic_app_icon,
                         iconWidth = GrocerioTheme.dimensions.size_82,
-                        iconHeight = GrocerioTheme.dimensions.size_110,
-                        onboardingButtonRowDisplayModel = OnboardingButtonRowDisplayModel(
+                        buttonsDisplayModel = ButtonsDisplayModel(
                             buttonList = listOf(
-                                OnboardingButtonDisplayModel(
-                                    text = R.string.onboarding_next_button,
+                                ButtonDisplayModel(
+                                    backgroundColor = GrocerioTheme.colors.onboardingNextButton,
+                                    textRes = R.string.onboarding_next_button,
+                                    textStyle = GrocerioTheme.typography.button,
+                                    horizontalPadding = GrocerioTheme.dimensions.size_48,
                                     onClick = {
                                         scope.launch {
                                             pagerState.animateScrollToPage(page = 1)
@@ -83,19 +80,24 @@ fun OnboardingContainerScreen() {
                         iconContentDescription = R.string.cd_onboarding_page_2_icon,
                         icon = R.drawable.ic_choose_dishes,
                         iconWidth = GrocerioTheme.dimensions.size_110,
-                        iconHeight = GrocerioTheme.dimensions.size_110,
-                        onboardingButtonRowDisplayModel = OnboardingButtonRowDisplayModel(
+                        buttonsDisplayModel = ButtonsDisplayModel(
                             buttonList = listOf(
-                                OnboardingButtonDisplayModel(
-                                    text = R.string.onboarding_manage_dishes_button,
+                                ButtonDisplayModel(
+                                    backgroundColor = GrocerioTheme.colors.onboardingNextButton,
+                                    textRes = R.string.onboarding_manage_dishes_button,
+                                    textStyle = GrocerioTheme.typography.button,
+                                    horizontalPadding = GrocerioTheme.dimensions.size_48,
                                     onClick = {
                                         scope.launch {
                                             //todo go to manage dishes
                                         }
                                     }
                                 ),
-                                OnboardingButtonDisplayModel(
-                                    text = R.string.onboarding_next_button,
+                                ButtonDisplayModel(
+                                    backgroundColor = GrocerioTheme.colors.onboardingNextButton,
+                                    textRes = R.string.onboarding_next_button,
+                                    textStyle = GrocerioTheme.typography.button,
+                                    horizontalPadding = GrocerioTheme.dimensions.size_48,
                                     onClick = {
                                         scope.launch {
                                             pagerState.animateScrollToPage(page = 2)
@@ -111,15 +113,17 @@ fun OnboardingContainerScreen() {
                         subtitle = R.string.onboarding_page_3_subtitle,
                         iconContentDescription = R.string.cd_onboarding_page_3_icon,
                         iconWidth = GrocerioTheme.dimensions.size_110,
-                        iconHeight = GrocerioTheme.dimensions.size_110,
                         icon = R.drawable.ic_plus_minus,
-                        onboardingButtonRowDisplayModel = OnboardingButtonRowDisplayModel(
+                        buttonsDisplayModel = ButtonsDisplayModel(
                             buttonList = listOf(
-                                OnboardingButtonDisplayModel(
-                                    text = R.string.onboarding_finish_button,
+                                ButtonDisplayModel(
+                                    backgroundColor = GrocerioTheme.colors.onboardingNextButton,
+                                    textRes = R.string.onboarding_finish_button,
+                                    textStyle = GrocerioTheme.typography.button,
+                                    horizontalPadding = GrocerioTheme.dimensions.size_48,
                                     onClick = {
                                         scope.launch {
-                                            //todo nav to overview
+                                            onNavToNext()
                                         }
                                     }
                                 )
@@ -128,12 +132,13 @@ fun OnboardingContainerScreen() {
                     )
                 }
             }
+            Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_16))
             CircleIndicator(
-                modifier =  Modifier.wrapContentHeight(),
+                modifier = Modifier.wrapContentHeight(),
                 amountOfIndicators = pageCount,
                 chosenIndicatorIndex = pagerState.currentPage
             )
-            Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_24))
+            Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_16))
         }
     }
 }

@@ -11,6 +11,10 @@ import com.egsdevelopment.grocerio.presentation.ui.designsystem.typography.model
 
 internal val LocalTypography = staticCompositionLocalOf { grocerioTypography }
 
+private val robotoRegular = FontFamily(
+    Font(resId = R.font.robotoregular)
+)
+
 private val robotoMedium = FontFamily(
     Font(resId = R.font.robotomedium)
 )
@@ -36,6 +40,11 @@ private val dosisBold = FontFamily(
 )
 
 internal val grocerioTypography = TypographyDefinition(
+    bigRoboto = TextStyle(
+        fontFamily = robotoRegular,
+        fontSize = 18.sp,
+        fontWeight = FontWeight.Bold,
+    ),
     h1 = TextStyle(
         fontFamily = robotoBold,
         fontSize = 18.sp,
@@ -60,6 +69,21 @@ internal val grocerioTypography = TypographyDefinition(
         fontFamily = dosisRegular,
         fontSize = 16.sp,
         fontWeight = FontWeight.Normal
+    ),
+    montserratRegular = TextStyle(
+        fontFamily = montserratRegular,
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Normal
+    ),
+    dosisRegular = TextStyle(
+        fontFamily = dosisRegular,
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Normal
+    ),
+    dosisBold = TextStyle(
+        fontFamily = dosisBold,
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Bold
     ),
     regular = TextStyle(
         fontFamily = montserratRegular,

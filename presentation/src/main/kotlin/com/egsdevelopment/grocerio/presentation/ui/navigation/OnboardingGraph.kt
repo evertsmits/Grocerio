@@ -9,6 +9,7 @@ import com.egsdevelopment.grocerio.presentation.ui.screens.onboarding.screen.Onb
 private const val ROUTE_ONBOARDING_CONTAINER_SCREEN = "onboarding_container_screen"
 
 fun NavGraphBuilder.onboardingGraph(
+    onNavToNext: () -> Unit,
     navController: NavController,
     route: String
 ) {
@@ -19,7 +20,9 @@ fun NavGraphBuilder.onboardingGraph(
         composable(
             route = ROUTE_ONBOARDING_CONTAINER_SCREEN
         ) {
-            OnboardingContainerScreen()
+            OnboardingContainerScreen(
+                onNavToNext = onNavToNext
+            )
         }
     }
 }

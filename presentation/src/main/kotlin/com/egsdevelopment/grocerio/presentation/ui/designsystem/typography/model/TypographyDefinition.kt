@@ -3,11 +3,15 @@ package com.egsdevelopment.grocerio.presentation.ui.designsystem.typography.mode
 import androidx.compose.ui.text.TextStyle
 
 data class TypographyDefinition(
+    val bigRoboto: TextStyle,
     val h1: TextStyle,
     val h2: TextStyle,
     val button: TextStyle,
     val buttonSmall: TextStyle,
     val chip: TextStyle,
+    val montserratRegular: TextStyle,
+    val dosisRegular: TextStyle,
+    val dosisBold: TextStyle,
     val regular: TextStyle,
     val regularBold: TextStyle,
     val small: TextStyle
@@ -30,6 +34,7 @@ data class TypographyDefinition(
  * Roboto/medium/12
  * Roboto/Medium/8
  * Montserrat/regular/12
+ * Montserrat/medium/12
  * Montserrat/Bold/12
  * Dosis/Regular/12
  * Dosis/Bold/12

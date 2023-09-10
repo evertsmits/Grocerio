@@ -16,10 +16,11 @@ fun App() {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = ROUTE_SPLASH) {
         splashGraph(
-            onNavToHome = { navController.navigate(route = ROUTE_ONBOARDING) },
+            onNavToNext = { navController.navigate(route = ROUTE_ONBOARDING) },
             route = ROUTE_SPLASH
         )
         onboardingGraph(
+            onNavToNext = { navController.navigate(route = ROUTE_HOME) },
             navController = navController,
             route = ROUTE_ONBOARDING
         )

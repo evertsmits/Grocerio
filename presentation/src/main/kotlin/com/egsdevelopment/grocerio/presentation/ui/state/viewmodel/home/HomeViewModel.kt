@@ -49,18 +49,62 @@ class HomeViewModel @Inject constructor(
         )
     }
 
-    private fun generateDishesForAmountOfDays(amount: Int) {
-        if (screenState.value is ScreenState.Success) {
-            val randomDishes = fetchedList.asSequence().shuffled().take(amount).toList()
+    private fun generateDishes() {
+        val currentState = screenState.value
+        if (currentState is ScreenState.Success) {
+            val randomDishes = fetchedList.asSequence().shuffled().take(currentState.viewData.amountOfDishes).toList()
             updateScreenState(
                 ScreenState.Success(
                     HomePageDisplayModel(
                         randomDishes,
-                        generateDishesForAmountOfDays = ::generateDishesForAmountOfDays,
+                        generateDishes = ::generateDishes,
+                        onIncreaseAmount = ::increaseAmount,
+                        onDescreaseAmount = ::decreaseAmount,
+                        amountOfDishes = currentState.viewData.amountOfDishes,
                         copyDishes = ::copyDishes
                     )
                 )
             )
+        }
+    }
+
+    private fun increaseAmount() {
+        val currentState = screenState.value
+        if (currentState is ScreenState.Success) {
+            val newAmountOfDishes = currentState.viewData.amountOfDishes + 1
+            updateScreenState(
+                ScreenState.Success(
+                    HomePageDisplayModel(
+                        currentState.viewData.list,
+                        generateDishes = ::generateDishes,
+                        onIncreaseAmount = ::increaseAmount,
+                        onDescreaseAmount = ::decreaseAmount,
+                        amountOfDishes = newAmountOfDishes,
+                        copyDishes = ::copyDishes
+                    )
+                )
+            )
+        }
+    }
+
+    private fun decreaseAmount() {
+        val currentState = screenState.value
+        if (currentState is ScreenState.Success) {
+            if (currentState.viewData.amountOfDishes != 0) {
+                val newAmountOfDishes = currentState.viewData.amountOfDishes - 1
+                updateScreenState(
+                    ScreenState.Success(
+                        HomePageDisplayModel(
+                            currentState.viewData.list,
+                            generateDishes = ::generateDishes,
+                            onIncreaseAmount = ::increaseAmount,
+                            onDescreaseAmount = ::decreaseAmount,
+                            amountOfDishes = newAmountOfDishes,
+                            copyDishes = ::copyDishes
+                        )
+                    )
+                )
+            }
         }
     }
 
@@ -107,9 +151,12 @@ class HomeViewModel @Inject constructor(
                     updateScreenState(
                         ScreenState.Success(
                             HomePageDisplayModel(
-                                fetchedList,
-                                generateDishesForAmountOfDays = ::generateDishesForAmountOfDays,
-                                copyDishes = ::copyDishes
+                                emptyList(),
+                                generateDishes = ::generateDishes,
+                                onIncreaseAmount = ::increaseAmount,
+                                onDescreaseAmount = ::decreaseAmount,
+                                amountOfDishes = 0,
+                                copyDishes = ::copyDishes,
                             )
                         )
                     )

@@ -14,6 +14,7 @@ data class Dimension (
     val size_8: Dp = 8.dp,
     val size_10: Dp = 10.dp,
     val size_12: Dp = 12.dp,
+    val size_14: Dp = 14.dp,
     val size_16: Dp = 16.dp,
     val size_18: Dp = 18.dp,
     val size_20: Dp = 20.dp,
@@ -27,6 +28,9 @@ data class Dimension (
     val size_96: Dp = 96.dp,
     val size_110: Dp = 110.dp,
     val size_128: Dp = 128.dp,
+    val size_150: Dp = 150.dp,
     val size_155: Dp = 155.dp,
-    val size_164: Dp = 164.dp
+    val size_164: Dp = 164.dp,
+    val size_199: Dp = 199.dp,
+    val size_200: Dp = 200.dp
 )

@@ -5,12 +5,14 @@ import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.model.Colo
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.Black
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.BrightOrange
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.BrightOrange90
+import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.DarkDishListBrush
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.DarkSplashBrush
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.FadedBlack
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.Gray
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.LightBrown
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.LightBrown25
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.LightBrown90
+import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.LightDishListBrush
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.LightSplashBrush
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.Skin
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.color.palette.Skin90
@@ -24,7 +26,7 @@ internal val grocerioLightColors = ColorsDefinition(
     copyIngredientsButton = Skin,
     manageDishesButton = LightBrown,
     textRegular = White,
-    textRegularOnBright = Black,
+    textRegularOnLight = Black,
     dishBackground = BrightOrange,
     buttonDisabledColor = Gray,
     dishLockedBackground = Gray,
@@ -37,6 +39,7 @@ internal val grocerioLightColors = ColorsDefinition(
     dishBackgroundSelected = BrightOrange,
     dishBackgroundUnselected = Skin,
     dishAmountSelectorBackground = BrightOrange,
+    dishAmountButtonBackground = Skin,
     onboardingPage1Background = BrightOrange90,
     onboardingPage2Background = Skin90,
     onboardingPage3Background = LightBrown90,
@@ -44,7 +47,8 @@ internal val grocerioLightColors = ColorsDefinition(
     onboardingDotSelected = BrightOrange,
     backButtonBackground = LightBrown,
     clearSearchTermBackground = Skin,
-    splashBackground = LightSplashBrush
+    splashBackground = LightSplashBrush,
+    dishListBottomGradient = LightDishListBrush
 )
 
 internal val grocerioDarkColors = ColorsDefinition(
@@ -53,7 +57,7 @@ internal val grocerioDarkColors = ColorsDefinition(
     copyIngredientsButton = LightBrown25,
     manageDishesButton = LightBrown,
     textRegular = White,
-    textRegularOnBright = White,
+    textRegularOnLight = White,
     dishBackground = BrightOrange,
     buttonDisabledColor = Gray,
     dishLockedBackground = Gray,
@@ -66,6 +70,7 @@ internal val grocerioDarkColors = ColorsDefinition(
     dishBackgroundSelected = BrightOrange,
     dishBackgroundUnselected = Skin,
     dishAmountSelectorBackground = BrightOrange,
+    dishAmountButtonBackground = Skin,
     onboardingPage1Background = FadedBlack,
     onboardingPage2Background = FadedBlack,
     onboardingPage3Background = FadedBlack,
@@ -73,5 +78,6 @@ internal val grocerioDarkColors = ColorsDefinition(
     onboardingDotSelected = BrightOrange,
     backButtonBackground = LightBrown,
     clearSearchTermBackground = Skin,
-    splashBackground = DarkSplashBrush
+    splashBackground = DarkSplashBrush,
+    dishListBottomGradient = DarkDishListBrush
 )

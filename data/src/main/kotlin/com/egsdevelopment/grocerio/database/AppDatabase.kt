@@ -9,7 +9,7 @@ import com.egsdevelopment.grocerio.database.models.crossrefs.DishIngredientCross
 import com.egsdevelopment.grocerio.database.models.dish.DishDBEntity
 import com.egsdevelopment.grocerio.database.models.ingredient.IngredientDBEntity
 
-@Database(entities = [IngredientDBEntity::class, DishDBEntity::class, DishIngredientCrossRefDBEntity::class], version = 1)
+@Database(entities = [IngredientDBEntity::class, DishDBEntity::class, DishIngredientCrossRefDBEntity::class], version = 2)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun ingredientDao(): IngredientDao
 

@@ -1,11 +1,10 @@
-package com.egsdevelopment.grocerio.presentation.ui.screens.onboarding.screen.pages
+package com.egsdevelopment.grocerio.presentation.ui.screens.onboarding.screen.page
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,10 +20,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import com.egsdevelopment.grocerio.presentation.ui.composables.button.GrocerioButton
-import com.egsdevelopment.grocerio.presentation.ui.composables.text.TextH1
-import com.egsdevelopment.grocerio.presentation.ui.composables.text.TextRegular
+import com.egsdevelopment.grocerio.presentation.ui.composables.info.TitleSubtitleCombined
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
-import com.egsdevelopment.grocerio.presentation.ui.state.model.onboarding.OnboardingButtonRowDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonsDisplayModel
 
 @Composable
 fun OnboardingPage(
@@ -33,8 +31,7 @@ fun OnboardingPage(
     @StringRes iconContentDescription: Int,
     @DrawableRes icon: Int,
     iconWidth: Dp,
-    iconHeight: Dp,
-    onboardingButtonRowDisplayModel: OnboardingButtonRowDisplayModel
+    buttonsDisplayModel: ButtonsDisplayModel
 ) {
 
     Column(
@@ -42,11 +39,12 @@ fun OnboardingPage(
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(
                 horizontal = GrocerioTheme.dimensions.size_32
-            )
+            ),
     ) {
+        Spacer(modifier = Modifier.weight(1f))
         Column(
             modifier = Modifier
-                .weight(1f)
+                .height(GrocerioTheme.dimensions.size_110)
                 .fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
@@ -54,35 +52,30 @@ fun OnboardingPage(
             Image(
                 modifier = Modifier
                     .width(iconWidth)
-                    .height(iconHeight),
+                    .height(GrocerioTheme.dimensions.size_110),
                 painter = painterResource(id = icon),
                 contentDescription = stringResource(id = iconContentDescription),
             )
         }
-        Column(
+        Spacer(modifier = Modifier.weight(1f))
+        TitleSubtitleCombined(
             modifier = Modifier
-                .weight(1f)
                 .fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Top
-        ) {
-            TextH1(textId = title)
-            Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_48))
-            TextRegular(textId = subtitle)
-        }
+            title = title,
+            subtitle = subtitle
+        )
+        Spacer(modifier = Modifier.weight(1f))
         Column(
             modifier = Modifier
-                .weight(1f)
                 .fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Bottom
         ) {
-            onboardingButtonRowDisplayModel.buttonList.forEachIndexed { index, onboardingButtonDisplayModel ->
+            buttonsDisplayModel.buttonList.forEachIndexed { index, buttonDisplayModel ->
                 GrocerioButton(
-                    text = onboardingButtonDisplayModel.text,
-                    onClick = onboardingButtonDisplayModel.onClick
+                    buttonDisplayModel
                 )
-                if (index != onboardingButtonRowDisplayModel.buttonList.lastIndex) {
+                if (index != buttonsDisplayModel.buttonList.lastIndex) {
                     Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_16))
                 }
             }
