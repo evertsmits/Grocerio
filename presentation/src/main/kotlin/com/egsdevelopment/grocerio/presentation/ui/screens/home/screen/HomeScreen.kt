@@ -166,6 +166,8 @@ private fun DishesList(
                                 dampingRatio = DampingRatioMediumBouncy
                             )
                         ),
+                    onLockDish = viewData.onLockDish,
+                    onUnlockDish = viewData.onUnlockDish,
                     model = viewData.list[position]
                 )
                 Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_16))

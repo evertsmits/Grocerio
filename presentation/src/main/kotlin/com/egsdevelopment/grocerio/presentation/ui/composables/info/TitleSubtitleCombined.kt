@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import com.egsdevelopment.grocerio.presentation.ui.composables.text.TextH1
 import com.egsdevelopment.grocerio.presentation.ui.composables.text.TextRegular
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
@@ -25,6 +26,9 @@ fun TitleSubtitleCombined(
     ) {
         TextH1(textId = title)
         Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_48))
-        TextRegular(textId = subtitle)
+        TextRegular(
+            textId = subtitle,
+            align = TextAlign.Center
+        )
     }
 }

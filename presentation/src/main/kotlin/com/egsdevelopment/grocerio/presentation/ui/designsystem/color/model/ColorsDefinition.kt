@@ -16,6 +16,7 @@ data class ColorsDefinition(
     val textRegularOnLight: Color,
     val dishBackground: Color,
     val buttonDisabledColor: Color,
+    val dishUnlockedBackground: Color,
     val dishLockedBackground: Color,
     val backIconTint: Color,
     val lockIconTint: Color,

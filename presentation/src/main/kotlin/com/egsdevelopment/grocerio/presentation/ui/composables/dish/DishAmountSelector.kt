@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.amountpicker.AmountPicker
@@ -36,7 +37,8 @@ fun DishAmountSelector(
     ) {
         TextRegular(
             textStyle = GrocerioTheme.typography.montserratRegular,
-            textId = R.string.dish_amount_segment_title
+            textId = R.string.dish_amount_segment_title,
+            align = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_16))
         AmountPicker(

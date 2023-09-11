@@ -11,10 +11,11 @@ import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTh
 @Composable
 fun TextRegular(
     @StringRes textId: Int,
-    textStyle: TextStyle = GrocerioTheme.typography.regular
+    textStyle: TextStyle = GrocerioTheme.typography.regular,
+    align: TextAlign
 ) {
     Text(
-        textAlign = TextAlign.Center,
+        textAlign = align,
         text = stringResource(id = textId),
         style = textStyle,
         color = GrocerioTheme.colors.textRegular
@@ -24,10 +25,11 @@ fun TextRegular(
 @Composable
 fun TextRegular(
     text: String,
-    textStyle: TextStyle = GrocerioTheme.typography.regular
+    textStyle: TextStyle = GrocerioTheme.typography.regular,
+    align: TextAlign
 ) {
     Text(
-        textAlign = TextAlign.Center,
+        textAlign = align,
         text = text,
         style = textStyle,
         color = GrocerioTheme.colors.textRegular

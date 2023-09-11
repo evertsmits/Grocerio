@@ -8,11 +8,11 @@ import androidx.core.content.ContextCompat.getSystemService
 import androidx.lifecycle.viewModelScope
 import com.egsdevelopment.grocerio.dishwithingredients.usecases.FetchAllDishesWithIngredients
 import com.egsdevelopment.grocerio.presentation.R
-import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.base.BaseViewModel
 import com.egsdevelopment.grocerio.presentation.ui.state.formatter.IngredientsClipboardFormatter
 import com.egsdevelopment.grocerio.presentation.ui.state.mapper.dish.DishWithIngredientsDisplayModelMapper
 import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishWithIngredientsDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient.IngredientDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.base.BaseViewModel
 import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.home.viewdata.HomePageDisplayModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -34,7 +34,7 @@ class HomeViewModel @Inject constructor(
     private val ingredientsClipboardFormatter: IngredientsClipboardFormatter
 ) : BaseViewModel<HomePageDisplayModel, HomeViewModel.Event>() {
 
-    private var fetchedList = listOf<DishWithIngredientsDisplayModel>()
+    private var dishesList = listOf<DishWithIngredientsDisplayModel>()
 
     init {
         fetchDBData()
@@ -52,7 +52,8 @@ class HomeViewModel @Inject constructor(
     private fun generateDishes() {
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
-            val randomDishes = fetchedList.asSequence().shuffled().take(currentState.viewData.amountOfDishes).toList()
+            val randomDishes =
+                dishesList.asSequence().shuffled().take(currentState.viewData.amountOfDishes).toList()
             updateScreenState(
                 ScreenState.Success(
                     HomePageDisplayModel(
@@ -60,6 +61,8 @@ class HomeViewModel @Inject constructor(
                         generateDishes = ::generateDishes,
                         onIncreaseAmount = ::increaseAmount,
                         onDescreaseAmount = ::decreaseAmount,
+                        onLockDish = ::lockDish,
+                        onUnlockDish = ::unlockDish,
                         amountOfDishes = currentState.viewData.amountOfDishes,
                         copyDishes = ::copyDishes
                     )
@@ -79,6 +82,8 @@ class HomeViewModel @Inject constructor(
                         generateDishes = ::generateDishes,
                         onIncreaseAmount = ::increaseAmount,
                         onDescreaseAmount = ::decreaseAmount,
+                        onLockDish = ::lockDish,
+                        onUnlockDish = ::unlockDish,
                         amountOfDishes = newAmountOfDishes,
                         copyDishes = ::copyDishes
                     )
@@ -99,6 +104,8 @@ class HomeViewModel @Inject constructor(
                             generateDishes = ::generateDishes,
                             onIncreaseAmount = ::increaseAmount,
                             onDescreaseAmount = ::decreaseAmount,
+                            onLockDish = ::lockDish,
+                            onUnlockDish = ::unlockDish,
                             amountOfDishes = newAmountOfDishes,
                             copyDishes = ::copyDishes
                         )
@@ -106,6 +113,12 @@ class HomeViewModel @Inject constructor(
                 )
             }
         }
+    }
+
+    private fun lockDish(dishWithIngredientsDisplayModel: DishWithIngredientsDisplayModel) {
+    }
+
+    private fun unlockDish(dishWithIngredientsDisplayModel: DishWithIngredientsDisplayModel) {
     }
 
     private fun copyDishes() {
@@ -145,7 +158,7 @@ class HomeViewModel @Inject constructor(
             )
             fetchAllDishesWithIngredients()
                 .onSuccess { domain ->
-                    fetchedList = dishWithIngredientsDisplayModelMapper.map(
+                    dishesList = dishWithIngredientsDisplayModelMapper.map(
                         domain = domain
                     )
                     updateScreenState(
@@ -155,6 +168,8 @@ class HomeViewModel @Inject constructor(
                                 generateDishes = ::generateDishes,
                                 onIncreaseAmount = ::increaseAmount,
                                 onDescreaseAmount = ::decreaseAmount,
+                                onLockDish = ::lockDish,
+                                onUnlockDish = ::unlockDish,
                                 amountOfDishes = 0,
                                 copyDishes = ::copyDishes,
                             )

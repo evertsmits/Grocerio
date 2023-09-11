@@ -10,5 +10,6 @@ import com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient.Ingred
 data class DishWithIngredientsDisplayModel(
     val dishId: Int,
     val dishName: String,
-    val ingredients: List<IngredientDisplayModel>
+    val ingredients: List<IngredientDisplayModel>,
+    val isLocked: Boolean
 )
