@@ -28,6 +28,8 @@ data class ColorsDefinition(
     val dishBackgroundUnselected: Color,
     val dishAmountSelectorBackground: Color,
     val dishAmountButtonBackground: Color,
+    val generateButtonBackground: Color,
+    val generateButtonDisabledBackground: Color,
     val onboardingPage1Background: Color,
     val onboardingPage2Background: Color,
     val onboardingPage3Background: Color,

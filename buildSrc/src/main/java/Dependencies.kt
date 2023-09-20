@@ -5,14 +5,14 @@
  */
 object Versions {
     const val kotlinVersion = "1.9.0"
-    const val gradleVersion = "8.3.0-alpha03"
+    const val gradleVersion = "8.3.0-alpha04"
     const val composeVersion = "1.5.2"
     const val composeBom = "2023.09.00"
     const val retrofitVersion = "2.9.0"
     const val moshiVersion = "1.13.0"
     const val okHttpVersion = "4.10.0"
     const val coroutinesVersion = "1.6.4"
-    const val daggerHilt = "2.47"
+    const val daggerHilt = "2.48"
     const val roomVersion = "2.6.0-beta01"
     const val activityCompose = "1.8.0-alpha06"
     const val timberVersion = "5.0.1"
@@ -22,9 +22,9 @@ object Versions {
     const val navigation = "2.7.0-beta02"
     const val junit = "4.13.2"
     const val lifecycleViewModelCompose = "2.5.1"
-    const val accompanist = "0.10.0"
+    const val accompanist = "0.15.0"
     const val hiltNavigationCompose = "1.1.0-alpha01"
-    const val navigationCompose = "2.7.1"
+    const val navigationCompose = "2.7.2"
     const val lifecycleRuntimeCompose = "2.6.1"
     const val annotation = "1.7.0-alpha02"
 }

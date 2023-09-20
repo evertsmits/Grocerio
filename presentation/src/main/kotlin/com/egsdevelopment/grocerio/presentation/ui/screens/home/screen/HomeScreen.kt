@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -26,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -119,6 +121,9 @@ fun HomeScreen(
                         .fillMaxWidth(),
                     viewData = viewData
                 )
+                SnackbarHost(
+                    hostState = snackbarHostState
+                )
             }
         }
     }
@@ -166,27 +171,36 @@ private fun DishesList(
                                 dampingRatio = DampingRatioMediumBouncy
                             )
                         ),
-                    onLockDish = viewData.onLockDish,
-                    onUnlockDish = viewData.onUnlockDish,
+                    onLockDish = {
+                        viewData.onLockDish(it, position)
+                    },
+                    onUnlockDish = {
+                        viewData.onUnlockDish(it.dishId)
+                    },
                     model = viewData.list[position]
                 )
                 Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_16))
             }
         }
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.BottomCenter
-        ) {
-            Box(
-                modifier = Modifier
-                    .height(GrocerioTheme.dimensions.size_16)
-                    .fillMaxWidth()
-                    .background(GrocerioTheme.colors.dishListBottomGradient)
-            )
-        }
+        ListBottomGradient(GrocerioTheme.colors.dishListBottomGradient)
     }
+}
 
-
+@Composable
+fun ListBottomGradient(
+    gradient: Brush
+) {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.BottomCenter
+    ) {
+        Box(
+            modifier = Modifier
+                .height(GrocerioTheme.dimensions.size_16)
+                .fillMaxWidth()
+                .background(gradient)
+        )
+    }
 }
 
 @Composable
@@ -199,13 +213,15 @@ private fun ManageList(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_12))
         OptionsRow(viewData = viewData)
         Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_12))
         DishAmountSelector(
             amount = viewData.amountOfDishes.toString(),
             onDecreaseAmount = viewData.onDescreaseAmount,
             onIncreaseAmount = viewData.onIncreaseAmount,
-            onGenerateClick = viewData.generateDishes
+            onGenerateClick = viewData.generateDishes,
+            isGenerateButtonLocked = viewData.isGenerateLocked
         )
     }
 }

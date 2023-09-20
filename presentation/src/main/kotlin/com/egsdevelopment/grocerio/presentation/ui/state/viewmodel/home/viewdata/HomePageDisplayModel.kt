@@ -7,8 +7,9 @@ data class HomePageDisplayModel(
     val generateDishes: () -> Unit,
     val onIncreaseAmount: () -> Unit,
     val onDescreaseAmount: () -> Unit,
-    val onLockDish: (DishWithIngredientsDisplayModel) -> Unit,
-    val onUnlockDish: (DishWithIngredientsDisplayModel) -> Unit,
+    val onLockDish: (DishWithIngredientsDisplayModel, Int) -> Unit,
+    val onUnlockDish: (Int) -> Unit,
     val amountOfDishes: Int,
-    val copyDishes: () -> Unit
+    val copyDishes: () -> Unit,
+    val isGenerateLocked: Boolean
 )

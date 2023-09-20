@@ -31,7 +31,7 @@ fun CircleIconButton(
 ) {
     Box(
         modifier = Modifier
-            .size(GrocerioTheme.dimensions.size_24)
+            .size(GrocerioTheme.dimensions.size_48)
             .background(
                 color = backgroundColor,
                 shape = CircleShape
@@ -57,8 +57,8 @@ fun CircleIconButton(
 fun CircleIconButtonPreview() {
     CircleIconButton(
         icon = R.drawable.ic_minus,
-        iconHeight = GrocerioTheme.dimensions.size_4,
-        iconWidth = GrocerioTheme.dimensions.size_16,
+        iconHeight = GrocerioTheme.dimensions.size_8,
+        iconWidth = GrocerioTheme.dimensions.size_20,
         backgroundColor = GrocerioTheme.colors.dishAmountButtonBackground,
         {}
     )

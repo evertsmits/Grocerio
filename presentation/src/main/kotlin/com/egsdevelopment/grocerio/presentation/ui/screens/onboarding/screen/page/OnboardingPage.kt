@@ -73,7 +73,8 @@ fun OnboardingPage(
         ) {
             buttonsDisplayModel.buttonList.forEachIndexed { index, buttonDisplayModel ->
                 GrocerioButton(
-                    buttonDisplayModel
+                    model = buttonDisplayModel,
+                    enabled = true
                 )
                 if (index != buttonsDisplayModel.buttonList.lastIndex) {
                     Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_16))

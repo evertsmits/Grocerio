@@ -4,18 +4,14 @@ plugins {
     `kotlin-dsl`
 }
 
+kotlin {
+    jvmToolchain(18)
+}
+
 repositories {
     mavenCentral()
     google()
 }
 dependencies {
     implementation(kotlin("stdlib"))
-}
-val compileKotlin: KotlinCompile by tasks
-compileKotlin.kotlinOptions {
-    jvmTarget = "18"
-}
-val compileTestKotlin: KotlinCompile by tasks
-compileTestKotlin.kotlinOptions {
-    jvmTarget = "18"
 }

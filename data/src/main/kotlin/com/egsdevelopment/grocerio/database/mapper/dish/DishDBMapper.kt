@@ -3,6 +3,7 @@ package com.egsdevelopment.grocerio.database.mapper.dish
 import com.egsdevelopment.grocerio.database.formatter.IntToBooleanFormatter
 import com.egsdevelopment.grocerio.database.models.dish.DishDBEntity
 import com.egsdevelopment.grocerio.dish.models.Dish
+import com.egsdevelopment.grocerio.dish.models.LockedDishEntry
 import javax.inject.Inject
 
 class DishDBMapper @Inject constructor(
@@ -21,7 +22,7 @@ class DishDBMapper @Inject constructor(
             name = entity.name,
             description = entity.description,
             url = entity.url,
-            isSelected = intToBooleanFormatter.convertIntToBoolean(entity.isSelected)
+            isSelected = intToBooleanFormatter.convertIntToBoolean(entity.isSelected),
         )
     }
 

@@ -23,10 +23,6 @@ android {
         kotlinCompilerExtensionVersion = Versions.composeVersion
     }
 
-    kotlinOptions {
-        jvmTarget = "18"
-    }
-
     buildTypes {
         debug {
 

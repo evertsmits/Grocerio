@@ -16,16 +16,21 @@ import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonDisp
 
 @Composable
 fun GrocerioButton(
+    modifier: Modifier = Modifier,
+    enabled: Boolean,
     model: ButtonDisplayModel
 ) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .background(
                 color = model.backgroundColor,
                 shape = CircleShape
             )
             .clip(CircleShape)
-            .clickable(onClick = model.onClick)
+            .clickable(
+                enabled = enabled,
+                onClick = model.onClick
+            )
             .padding(
                 vertical = GrocerioTheme.dimensions.size_10,
                 horizontal = model.horizontalPadding

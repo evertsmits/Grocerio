@@ -6,6 +6,10 @@ import android.content.Context
 import android.content.res.Resources
 import androidx.core.content.ContextCompat.getSystemService
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.egsdevelopment.grocerio.dish.usecases.lockeddishes.GetLockedDishes
+import com.egsdevelopment.grocerio.dish.usecases.lockeddishes.LockDish
+import com.egsdevelopment.grocerio.dish.usecases.lockeddishes.UnlockDish
 import com.egsdevelopment.grocerio.dishwithingredients.usecases.FetchAllDishesWithIngredients
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.state.formatter.IngredientsClipboardFormatter
@@ -31,16 +35,20 @@ class HomeViewModel @Inject constructor(
     private val context: Context,
     private val fetchAllDishesWithIngredients: FetchAllDishesWithIngredients,
     private val dishWithIngredientsDisplayModelMapper: DishWithIngredientsDisplayModelMapper,
-    private val ingredientsClipboardFormatter: IngredientsClipboardFormatter
+    private val ingredientsClipboardFormatter: IngredientsClipboardFormatter,
+    private val getLockedDishes: GetLockedDishes,
+    private val lockDish: LockDish,
+    private val unlockDish: UnlockDish
 ) : BaseViewModel<HomePageDisplayModel, HomeViewModel.Event>() {
 
     private var dishesList = listOf<DishWithIngredientsDisplayModel>()
+    private var shouldShowLockedDishSnackbar = true
 
     init {
         fetchDBData()
     }
 
-    private fun sendSnackbarEvent(message: String, label: String) {
+    private fun sendSnackbarEvent(message: String, label: String?) {
         sendEvent(
             Event.Inform.Snackbar(
                 message = message,
@@ -52,23 +60,78 @@ class HomeViewModel @Inject constructor(
     private fun generateDishes() {
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
-            val randomDishes =
-                dishesList.asSequence().shuffled().take(currentState.viewData.amountOfDishes).toList()
+            val pickedDishes = dishesList
+                .asSequence()
+                .shuffled()
+                .filter { dish ->
+                    getLockedDishes().find { lockedDishEntry -> lockedDishEntry.dishId == dish.dishId } == null
+                }
+                .take(currentState.viewData.amountOfDishes)
+                .toList()
             updateScreenState(
                 ScreenState.Success(
-                    HomePageDisplayModel(
-                        randomDishes,
-                        generateDishes = ::generateDishes,
-                        onIncreaseAmount = ::increaseAmount,
-                        onDescreaseAmount = ::decreaseAmount,
-                        onLockDish = ::lockDish,
-                        onUnlockDish = ::unlockDish,
-                        amountOfDishes = currentState.viewData.amountOfDishes,
-                        copyDishes = ::copyDishes
+                    currentState.viewData.copy(list = matchDishesWithLockedDishes(pickedDishes))
+                )
+            )
+        }
+    }
+
+    private fun matchDishesWithLockedDishes(
+        pickedDishes: List<DishWithIngredientsDisplayModel>
+    ): List<DishWithIngredientsDisplayModel> {
+        val mutablePickedDishes = pickedDishes.toMutableList()
+        val currentlyLockedDishes = getLockedDishes()
+        viewModelScope.launch {
+            currentlyLockedDishes.forEach { lockedDishEntry ->
+                dishesList.find { it.dishId == lockedDishEntry.dishId }?.let { matchedDish ->
+                    if (lockedDishEntry.positionInDishList >= mutablePickedDishes.size) {
+                        mutablePickedDishes[mutablePickedDishes.lastIndex] =
+                            matchedDish.copy(isLocked = true)
+                        unlockDish(lockedDishEntry.dishId)
+                        lockDish(lockedDishEntry.dishId, mutablePickedDishes.lastIndex)
+                    } else {
+                        mutablePickedDishes[lockedDishEntry.positionInDishList] =
+                            matchedDish.copy(isLocked = true)
+                    }
+
+                }
+            }
+        }
+        return mutablePickedDishes
+    }
+
+    private fun onLockDish(dish: DishWithIngredientsDisplayModel, position: Int) {
+        viewModelScope.launch {
+            lockDish(dish.dishId, position)
+                .onSuccess {
+                    refreshDishesUI()
+                }
+        }
+        checkIfGenerateButtonShouldBeLocked()
+    }
+
+    private fun refreshDishesUI() {
+        val currentState = screenState.value
+        if (currentState is ScreenState.Success) {
+            updateScreenState(
+                ScreenState.Success(
+                    currentState.viewData.copy(
+                        list = matchDishesWithLockedDishes(currentState.viewData.list.map { it.copy(isLocked = false)})
                     )
                 )
             )
         }
+    }
+
+    private fun onUnlockDish(dishId: Int) {
+        shouldShowLockedDishSnackbar = true
+        viewModelScope.launch {
+            unlockDish(dishId)
+                .onSuccess {
+                    refreshDishesUI()
+                }
+        }
+        checkIfGenerateButtonShouldBeLocked()
     }
 
     private fun increaseAmount() {
@@ -77,15 +140,21 @@ class HomeViewModel @Inject constructor(
             val newAmountOfDishes = currentState.viewData.amountOfDishes + 1
             updateScreenState(
                 ScreenState.Success(
-                    HomePageDisplayModel(
-                        currentState.viewData.list,
-                        generateDishes = ::generateDishes,
-                        onIncreaseAmount = ::increaseAmount,
-                        onDescreaseAmount = ::decreaseAmount,
-                        onLockDish = ::lockDish,
-                        onUnlockDish = ::unlockDish,
-                        amountOfDishes = newAmountOfDishes,
-                        copyDishes = ::copyDishes
+                    currentState.viewData.copy(amountOfDishes = newAmountOfDishes)
+                )
+            )
+            checkIfGenerateButtonShouldBeLocked()
+        }
+    }
+
+    private fun checkIfGenerateButtonShouldBeLocked() {
+        val currentState = screenState.value
+        if (currentState is ScreenState.Success) {
+            val lockedDishesSize = getLockedDishes().size
+            updateScreenState(
+                ScreenState.Success(
+                    currentState.viewData.copy(
+                        isGenerateLocked = lockedDishesSize > 0 && lockedDishesSize == currentState.viewData.amountOfDishes
                     )
                 )
             )
@@ -97,28 +166,24 @@ class HomeViewModel @Inject constructor(
         if (currentState is ScreenState.Success) {
             if (currentState.viewData.amountOfDishes != 0) {
                 val newAmountOfDishes = currentState.viewData.amountOfDishes - 1
-                updateScreenState(
-                    ScreenState.Success(
-                        HomePageDisplayModel(
-                            currentState.viewData.list,
-                            generateDishes = ::generateDishes,
-                            onIncreaseAmount = ::increaseAmount,
-                            onDescreaseAmount = ::decreaseAmount,
-                            onLockDish = ::lockDish,
-                            onUnlockDish = ::unlockDish,
-                            amountOfDishes = newAmountOfDishes,
-                            copyDishes = ::copyDishes
+                val lockedDishesSize = getLockedDishes().size
+                if (lockedDishesSize != 0 && newAmountOfDishes <= lockedDishesSize) {
+                    if (shouldShowLockedDishSnackbar) {
+                        sendSnackbarEvent(
+                            message = resources.getString(R.string.snackbar_message_too_many_locked_dishes),
+                            label = null
+                        )
+                        shouldShowLockedDishSnackbar = false
+                    }
+                } else {
+                    updateScreenState(
+                        ScreenState.Success(
+                            currentState.viewData.copy(amountOfDishes = newAmountOfDishes)
                         )
                     )
-                )
+                }
             }
         }
-    }
-
-    private fun lockDish(dishWithIngredientsDisplayModel: DishWithIngredientsDisplayModel) {
-    }
-
-    private fun unlockDish(dishWithIngredientsDisplayModel: DishWithIngredientsDisplayModel) {
     }
 
     private fun copyDishes() {
@@ -168,10 +233,11 @@ class HomeViewModel @Inject constructor(
                                 generateDishes = ::generateDishes,
                                 onIncreaseAmount = ::increaseAmount,
                                 onDescreaseAmount = ::decreaseAmount,
-                                onLockDish = ::lockDish,
-                                onUnlockDish = ::unlockDish,
+                                onLockDish = ::onLockDish,
+                                onUnlockDish = ::onUnlockDish,
                                 amountOfDishes = 0,
                                 copyDishes = ::copyDishes,
+                                isGenerateLocked = false
                             )
                         )
                     )
@@ -187,7 +253,7 @@ class HomeViewModel @Inject constructor(
         sealed class Inform : Event() {
             data class Snackbar(
                 val message: String,
-                val label: String
+                val label: String?
             ) : Inform()
         }
     }

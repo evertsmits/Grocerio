@@ -35,6 +35,7 @@
     <string name="snackbar_message_copied_dishes">Ingredients copied to clipboard!</string>
     <string name="snackbar_message_copied_dishes_action_label">Ok</string>
     <string name="copy">Copy ingredients</string>
+    <string name="snackbar_message_too_many_locked_dishes">Decrease locked dishes!</string>
 
     <!-- Buttons -->
     <string name="show_snackbar">Show snackbar</string>
