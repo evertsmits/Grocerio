@@ -8,3 +8,6 @@ captures/
 *.iml
 QaBuilds
 ajcore.*
+app/release/output-metadata.json
+
+app/release/app-release.apk
