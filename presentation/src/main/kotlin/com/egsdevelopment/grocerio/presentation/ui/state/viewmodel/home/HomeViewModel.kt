@@ -6,9 +6,9 @@ import android.content.Context
 import android.content.res.Resources
 import androidx.core.content.ContextCompat.getSystemService
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.egsdevelopment.grocerio.dish.usecases.lockeddishes.GetLockedDishes
 import com.egsdevelopment.grocerio.dish.usecases.lockeddishes.LockDish
+import com.egsdevelopment.grocerio.dish.usecases.lockeddishes.OffsetPositions
 import com.egsdevelopment.grocerio.dish.usecases.lockeddishes.UnlockDish
 import com.egsdevelopment.grocerio.dishwithingredients.usecases.FetchAllDishesWithIngredients
 import com.egsdevelopment.grocerio.presentation.R
@@ -38,11 +38,13 @@ class HomeViewModel @Inject constructor(
     private val ingredientsClipboardFormatter: IngredientsClipboardFormatter,
     private val getLockedDishes: GetLockedDishes,
     private val lockDish: LockDish,
-    private val unlockDish: UnlockDish
+    private val unlockDish: UnlockDish,
+    private val offsetPositions: OffsetPositions
 ) : BaseViewModel<HomePageDisplayModel, HomeViewModel.Event>() {
 
     private var dishesList = listOf<DishWithIngredientsDisplayModel>()
     private var shouldShowLockedDishSnackbar = true
+    private var previousAmountOfGeneratedDishes = 0
 
     init {
         fetchDBData()
@@ -60,6 +62,10 @@ class HomeViewModel @Inject constructor(
     private fun generateDishes() {
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
+            if (previousAmountOfGeneratedDishes > currentState.viewData.amountOfDishes) {
+                offsetPositions(currentState.viewData.amountOfDishes - previousAmountOfGeneratedDishes)
+            }
+            previousAmountOfGeneratedDishes = currentState.viewData.amountOfDishes
             val pickedDishes = dishesList
                 .asSequence()
                 .shuffled()
@@ -80,29 +86,18 @@ class HomeViewModel @Inject constructor(
         pickedDishes: List<DishWithIngredientsDisplayModel>
     ): List<DishWithIngredientsDisplayModel> {
         val mutablePickedDishes = pickedDishes.toMutableList()
-        val currentlyLockedDishes = getLockedDishes()
-        viewModelScope.launch {
-            currentlyLockedDishes.forEach { lockedDishEntry ->
-                dishesList.find { it.dishId == lockedDishEntry.dishId }?.let { matchedDish ->
-                    if (lockedDishEntry.positionInDishList >= mutablePickedDishes.size) {
-                        mutablePickedDishes[mutablePickedDishes.lastIndex] =
-                            matchedDish.copy(isLocked = true)
-                        unlockDish(lockedDishEntry.dishId)
-                        lockDish(lockedDishEntry.dishId, mutablePickedDishes.lastIndex)
-                    } else {
-                        mutablePickedDishes[lockedDishEntry.positionInDishList] =
-                            matchedDish.copy(isLocked = true)
-                    }
-
-                }
+        val currentlyLockedDishes = getLockedDishes().toMutableList()
+        currentlyLockedDishes.forEach { lockedDishEntry ->
+            dishesList.find { it.dishId == lockedDishEntry.dishId }?.let { matchedDish ->
+                mutablePickedDishes[lockedDishEntry.index] = matchedDish.copy(isLocked = true)
             }
         }
         return mutablePickedDishes
     }
 
-    private fun onLockDish(dish: DishWithIngredientsDisplayModel, position: Int) {
+    private fun onLockDish(dish: DishWithIngredientsDisplayModel, index: Int) {
         viewModelScope.launch {
-            lockDish(dish.dishId, position)
+            lockDish(dish.dishId, index)
                 .onSuccess {
                     refreshDishesUI()
                 }

@@ -163,7 +163,7 @@ private fun DishesList(
 ) {
     Box(modifier = modifier) {
         LazyColumn {
-            items(viewData.list.size) { position ->
+            items(viewData.list.size) { index ->
                 DishListItem(
                     modifier = Modifier
                         .animateItemPlacement(
@@ -172,12 +172,12 @@ private fun DishesList(
                             )
                         ),
                     onLockDish = {
-                        viewData.onLockDish(it, position)
+                        viewData.onLockDish(it, index)
                     },
                     onUnlockDish = {
                         viewData.onUnlockDish(it.dishId)
                     },
-                    model = viewData.list[position]
+                    model = viewData.list[index]
                 )
                 Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_16))
             }
