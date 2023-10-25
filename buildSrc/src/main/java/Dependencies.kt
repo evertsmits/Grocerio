@@ -5,7 +5,7 @@
  */
 object Versions {
     const val kotlinVersion = "1.9.0"
-    const val gradleVersion = "8.3.0-alpha09"
+    const val gradleVersion = "8.3.0-alpha10"
     const val composeVersion = "1.5.2"
     const val composeBom = "2023.09.00"
     const val retrofitVersion = "2.9.0"

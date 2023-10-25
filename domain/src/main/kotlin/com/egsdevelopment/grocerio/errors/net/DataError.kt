@@ -1,4 +1,4 @@
-package com.egsdevelopment.grocerio.errors
+package com.egsdevelopment.grocerio.errors.net
 
 sealed class DataError(
     override var message: String

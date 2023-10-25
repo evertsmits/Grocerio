@@ -5,5 +5,6 @@ data class Dish(
     val name: String,
     val description: String?,
     val url: String?,
-    val isSelected: Boolean
+    val isSelected: Boolean,
+    val isLocked: Boolean
 )

@@ -2,17 +2,11 @@ package com.egsdevelopment.grocerio.database.manager.ingredient
 
 import android.database.sqlite.SQLiteException
 import com.egsdevelopment.grocerio.database.AppDatabase
-import com.egsdevelopment.grocerio.database.dao.dish.DishDao
-import com.egsdevelopment.grocerio.database.dao.ingredient.IngredientDao
-import com.egsdevelopment.grocerio.database.manager.dish.DishDatabaseManager
-import com.egsdevelopment.grocerio.database.manager.dishwithingredients.DishWithIngredientsDatabaseManager
 import com.egsdevelopment.grocerio.database.managers.DatabaseManager
 import com.egsdevelopment.grocerio.database.mapper.ingredient.IngredientDBMapper
-import com.egsdevelopment.grocerio.errors.InsertAllDishesError
-import com.egsdevelopment.grocerio.errors.InsertAllIngredientsError
-import com.egsdevelopment.grocerio.errors.SelectAllDishesError
-import com.egsdevelopment.grocerio.errors.SelectAllIngredientsError
-import com.egsdevelopment.grocerio.errors.SelectForIdIngredientError
+import com.egsdevelopment.grocerio.errors.database.InsertAllIngredientsError
+import com.egsdevelopment.grocerio.errors.database.SelectAllIngredientsError
+import com.egsdevelopment.grocerio.errors.database.SelectForIdIngredientError
 import com.egsdevelopment.grocerio.helper.ExceptionMesssageFactory
 import com.egsdevelopment.grocerio.ingredient.models.Ingredient
 import javax.inject.Inject

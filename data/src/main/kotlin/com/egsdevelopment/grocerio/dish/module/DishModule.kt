@@ -1,7 +1,8 @@
 package com.egsdevelopment.grocerio.dish.module
 
-import com.egsdevelopment.grocerio.dish.keeper.LockedDishKeeper
-import com.egsdevelopment.grocerio.dish.keeper.LockedDishesKeeper
+import com.egsdevelopment.grocerio.dish.fetcher.DishesFetcher
+import com.egsdevelopment.grocerio.dish.manager.DishesManager
+import com.egsdevelopment.grocerio.dish.manager.DishesManagerImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -14,5 +15,5 @@ class DishModule {
 
     @Provides
     @Singleton
-    fun provideLockedDishKeeper(keeper: LockedDishesKeeper): LockedDishKeeper = keeper
+    fun provideDishesManager(manager: DishesManagerImpl): DishesManager = manager
 }

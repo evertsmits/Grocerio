@@ -1,6 +1,6 @@
 package com.egsdevelopment.grocerio.dish.models
 
-data class LockedDishEntry(
+data class DishEntry(
     val dishId: Int,
-    val index: Int
+    val isLocked: Boolean
 )

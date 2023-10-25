@@ -6,11 +6,12 @@ import android.content.Context
 import android.content.res.Resources
 import androidx.core.content.ContextCompat.getSystemService
 import androidx.lifecycle.viewModelScope
-import com.egsdevelopment.grocerio.dish.usecases.lockeddishes.GetLockedDishes
-import com.egsdevelopment.grocerio.dish.usecases.lockeddishes.LockDish
-import com.egsdevelopment.grocerio.dish.usecases.lockeddishes.OffsetPositions
-import com.egsdevelopment.grocerio.dish.usecases.lockeddishes.UnlockDish
-import com.egsdevelopment.grocerio.dishwithingredients.usecases.FetchAllDishesWithIngredients
+import com.egsdevelopment.grocerio.dish.models.DishesGenerateOptions
+import com.egsdevelopment.grocerio.dish.usecases.dishes.FetchDishesFromDB
+import com.egsdevelopment.grocerio.dish.usecases.dishes.GenerateDishes
+import com.egsdevelopment.grocerio.dish.usecases.dishes.GetCurrentDishes
+import com.egsdevelopment.grocerio.dish.usecases.dishes.LockDish
+import com.egsdevelopment.grocerio.dish.usecases.dishes.UnlockDish
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.state.formatter.IngredientsClipboardFormatter
 import com.egsdevelopment.grocerio.presentation.ui.state.mapper.dish.DishWithIngredientsDisplayModelMapper
@@ -33,18 +34,16 @@ import javax.inject.Inject
 class HomeViewModel @Inject constructor(
     private val resources: Resources,
     private val context: Context,
-    private val fetchAllDishesWithIngredients: FetchAllDishesWithIngredients,
     private val dishWithIngredientsDisplayModelMapper: DishWithIngredientsDisplayModelMapper,
     private val ingredientsClipboardFormatter: IngredientsClipboardFormatter,
-    private val getLockedDishes: GetLockedDishes,
+    private val getCurrentDishes: GetCurrentDishes,
     private val lockDish: LockDish,
     private val unlockDish: UnlockDish,
-    private val offsetPositions: OffsetPositions
+    private val fetchDishesFromDB: FetchDishesFromDB,
+    private val generateDishes: GenerateDishes
 ) : BaseViewModel<HomePageDisplayModel, HomeViewModel.Event>() {
 
-    private var dishesList = listOf<DishWithIngredientsDisplayModel>()
     private var shouldShowLockedDishSnackbar = true
-    private var previousAmountOfGeneratedDishes = 0
 
     init {
         fetchDBData()
@@ -59,45 +58,17 @@ class HomeViewModel @Inject constructor(
         )
     }
 
-    private fun generateDishes() {
+    private fun goGenerateDishes() {
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
-            if (previousAmountOfGeneratedDishes > currentState.viewData.amountOfDishes) {
-                offsetPositions(currentState.viewData.amountOfDishes - previousAmountOfGeneratedDishes)
-            }
-            previousAmountOfGeneratedDishes = currentState.viewData.amountOfDishes
-            val pickedDishes = dishesList
-                .asSequence()
-                .shuffled()
-                .filter { dish ->
-                    getLockedDishes().find { lockedDishEntry -> lockedDishEntry.dishId == dish.dishId } == null
-                }
-                .take(currentState.viewData.amountOfDishes)
-                .toList()
-            updateScreenState(
-                ScreenState.Success(
-                    currentState.viewData.copy(list = matchDishesWithLockedDishes(pickedDishes))
-                )
-            )
+            generateDishes(DishesGenerateOptions(amountOfDishes = currentState.viewData.amountOfDishes))
+            refreshDishesUI()
         }
-    }
-
-    private fun matchDishesWithLockedDishes(
-        pickedDishes: List<DishWithIngredientsDisplayModel>
-    ): List<DishWithIngredientsDisplayModel> {
-        val mutablePickedDishes = pickedDishes.toMutableList()
-        val currentlyLockedDishes = getLockedDishes().toMutableList()
-        currentlyLockedDishes.forEach { lockedDishEntry ->
-            dishesList.find { it.dishId == lockedDishEntry.dishId }?.let { matchedDish ->
-                mutablePickedDishes[lockedDishEntry.index] = matchedDish.copy(isLocked = true)
-            }
-        }
-        return mutablePickedDishes
     }
 
     private fun onLockDish(dish: DishWithIngredientsDisplayModel, index: Int) {
         viewModelScope.launch {
-            lockDish(dish.dishId, index)
+            lockDish(dish.dishId)
                 .onSuccess {
                     refreshDishesUI()
                 }
@@ -108,11 +79,11 @@ class HomeViewModel @Inject constructor(
     private fun refreshDishesUI() {
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
+            val refreshedDishes = getCurrentDishes()
+            val mappedDishes = dishWithIngredientsDisplayModelMapper.map(refreshedDishes)
             updateScreenState(
                 ScreenState.Success(
-                    currentState.viewData.copy(
-                        list = matchDishesWithLockedDishes(currentState.viewData.list.map { it.copy(isLocked = false)})
-                    )
+                    currentState.viewData.copy(list = mappedDishes)
                 )
             )
         }
@@ -145,7 +116,7 @@ class HomeViewModel @Inject constructor(
     private fun checkIfGenerateButtonShouldBeLocked() {
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
-            val lockedDishesSize = getLockedDishes().size
+            val lockedDishesSize = getCurrentDishes().filter { it.dish.isLocked }.size
             updateScreenState(
                 ScreenState.Success(
                     currentState.viewData.copy(
@@ -161,7 +132,7 @@ class HomeViewModel @Inject constructor(
         if (currentState is ScreenState.Success) {
             if (currentState.viewData.amountOfDishes != 0) {
                 val newAmountOfDishes = currentState.viewData.amountOfDishes - 1
-                val lockedDishesSize = getLockedDishes().size
+                val lockedDishesSize = getCurrentDishes().filter { it.dish.isLocked }.size
                 if (lockedDishesSize != 0 && newAmountOfDishes <= lockedDishesSize) {
                     if (shouldShowLockedDishSnackbar) {
                         sendSnackbarEvent(
@@ -216,16 +187,13 @@ class HomeViewModel @Inject constructor(
             updateScreenState(
                 ScreenState.Loading
             )
-            fetchAllDishesWithIngredients()
-                .onSuccess { domain ->
-                    dishesList = dishWithIngredientsDisplayModelMapper.map(
-                        domain = domain
-                    )
+            fetchDishesFromDB()
+                .onSuccess {
                     updateScreenState(
                         ScreenState.Success(
                             HomePageDisplayModel(
                                 emptyList(),
-                                generateDishes = ::generateDishes,
+                                generateDishes = ::goGenerateDishes,
                                 onIncreaseAmount = ::increaseAmount,
                                 onDescreaseAmount = ::decreaseAmount,
                                 onLockDish = ::onLockDish,

@@ -1,4 +1,4 @@
-package com.egsdevelopment.grocerio.errors
+package com.egsdevelopment.grocerio.errors.database
 
 sealed class DataBaseError(
     override var message: String

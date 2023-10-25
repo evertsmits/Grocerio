@@ -17,7 +17,7 @@ class DishWithIngredientsDisplayModelMapper @Inject constructor(
                 ingredients = ingredientDisplayModelMapper.mapDomainList(
                     domain = dishWithIngredients.ingredients
                 ),
-                isLocked = false
+                isLocked = dishWithIngredients.dish.isLocked
             )
         }
     }

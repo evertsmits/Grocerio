@@ -4,12 +4,11 @@ import android.database.sqlite.SQLiteException
 import com.egsdevelopment.grocerio.database.AppDatabase
 import com.egsdevelopment.grocerio.database.managers.DatabaseManager
 import com.egsdevelopment.grocerio.database.mapper.dish.DishDBMapper
-import com.egsdevelopment.grocerio.dish.keeper.LockedDishesKeeper
 import com.egsdevelopment.grocerio.dish.models.Dish
-import com.egsdevelopment.grocerio.errors.InsertAllDishesError
-import com.egsdevelopment.grocerio.errors.SelectAllDishesError
-import com.egsdevelopment.grocerio.errors.SelectForIdDishError
-import com.egsdevelopment.grocerio.errors.UpdateForIdDishError
+import com.egsdevelopment.grocerio.errors.database.InsertAllDishesError
+import com.egsdevelopment.grocerio.errors.database.SelectAllDishesError
+import com.egsdevelopment.grocerio.errors.database.SelectForIdDishError
+import com.egsdevelopment.grocerio.errors.database.UpdateForIdDishError
 import com.egsdevelopment.grocerio.helper.ExceptionMesssageFactory
 import javax.inject.Inject
 
