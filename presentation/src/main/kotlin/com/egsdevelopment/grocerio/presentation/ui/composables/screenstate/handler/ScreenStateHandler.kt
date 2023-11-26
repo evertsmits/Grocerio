@@ -13,6 +13,6 @@ fun <VD: Any> ScreenStateHandler(
     when (screenState) {
         is BaseViewModel.ScreenState.Error -> ErrorScreen()
         BaseViewModel.ScreenState.Loading -> LoadingScreen()
-        is BaseViewModel.ScreenState.Success -> content(screenState.viewData)
+        is BaseViewModel.ScreenState.Success -> content(screenState.model)
     }
 }

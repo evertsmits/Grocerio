@@ -8,15 +8,15 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-open class BaseViewModel<VD: Any, E: Any> : ViewModel() {
+open class BaseViewModel<M: Any, E: Any> : ViewModel() {
 
-    private val mutableScreenState = MutableStateFlow<ScreenState<VD>>(ScreenState.Loading)
+    private val mutableScreenState = MutableStateFlow<ScreenState<M>>(ScreenState.Loading)
     val screenState = mutableScreenState.asStateFlow()
 
     private val mutableEvents = MutableSharedFlow<E>()
     val events = mutableEvents.asSharedFlow()
 
-    protected fun updateScreenState(screenState: ScreenState<VD>) = runSuspended {
+    protected fun updateScreenState(screenState: ScreenState<M>) = runSuspended {
             mutableScreenState.emit(screenState)
         }
 
@@ -27,9 +27,9 @@ open class BaseViewModel<VD: Any, E: Any> : ViewModel() {
     protected fun runSuspended(block: suspend() -> Unit) =
         viewModelScope.launch { block() }
 
-    sealed class ScreenState<out VD: Any> {
+    sealed class ScreenState<out M: Any> {
         object Loading : ScreenState<Nothing>()
         data class Error(val throwable: Throwable) : ScreenState<Nothing>()
-        data class Success<out VD: Any>(val viewData: VD) : ScreenState<VD>()
+        data class Success<out M: Any>(val model: M) : ScreenState<M>()
     }
 }

@@ -13,12 +13,23 @@ import com.egsdevelopment.grocerio.dish.usecases.dishes.GetCurrentDishes
 import com.egsdevelopment.grocerio.dish.usecases.dishes.LockDish
 import com.egsdevelopment.grocerio.dish.usecases.dishes.UnlockDish
 import com.egsdevelopment.grocerio.presentation.R
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerState
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.amountselector.DishAmountSelectorEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.amountselector.DishAmountSelectorModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.amountselector.DishAmountSelectorState
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.list.DishesListEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.list.DishesListModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.list.DishesListState
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.overlay.DishListOverlayEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.overlay.DishListOverlayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.screens.HomeScreenModel
 import com.egsdevelopment.grocerio.presentation.ui.state.formatter.IngredientsClipboardFormatter
 import com.egsdevelopment.grocerio.presentation.ui.state.mapper.dish.DishWithIngredientsDisplayModelMapper
 import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishWithIngredientsDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient.IngredientDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.base.BaseViewModel
-import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.home.viewdata.HomePageDisplayModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -41,7 +52,7 @@ class HomeViewModel @Inject constructor(
     private val unlockDish: UnlockDish,
     private val fetchDishesFromDB: FetchDishesFromDB,
     private val generateDishes: GenerateDishes
-) : BaseViewModel<HomePageDisplayModel, HomeViewModel.Event>() {
+) : BaseViewModel<HomeScreenModel, HomeViewModel.Event>() {
 
     private var shouldShowLockedDishSnackbar = true
 
@@ -61,12 +72,16 @@ class HomeViewModel @Inject constructor(
     private fun goGenerateDishes() {
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
-            generateDishes(DishesGenerateOptions(amountOfDishes = currentState.viewData.amountOfDishes))
+            generateDishes(
+                DishesGenerateOptions(
+                    amountOfDishes = currentState.model.dishListOverlayModel.dishAmountSelectorModel.amountPickerModel.state.amount
+                )
+            )
             refreshDishesUI()
         }
     }
 
-    private fun onLockDish(dish: DishWithIngredientsDisplayModel, index: Int) {
+    private fun onLockDish(dish: DishWithIngredientsDisplayModel) {
         viewModelScope.launch {
             lockDish(dish.dishId)
                 .onSuccess {
@@ -83,7 +98,13 @@ class HomeViewModel @Inject constructor(
             val mappedDishes = dishWithIngredientsDisplayModelMapper.map(refreshedDishes)
             updateScreenState(
                 ScreenState.Success(
-                    currentState.viewData.copy(list = mappedDishes)
+                    currentState.model.copy(
+                        dishesListModel = currentState.model.dishesListModel.copy(
+                            state = currentState.model.dishesListModel.state.copy(
+                                dishesList = mappedDishes
+                            )
+                        )
+                    )
                 )
             )
         }
@@ -103,10 +124,22 @@ class HomeViewModel @Inject constructor(
     private fun increaseAmount() {
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
-            val newAmountOfDishes = currentState.viewData.amountOfDishes + 1
+            val dishListOverlayModel = currentState.model.dishListOverlayModel
+            val dishAmountSelectorModel = dishListOverlayModel.dishAmountSelectorModel
+            val amountPickerModel = dishAmountSelectorModel.amountPickerModel
             updateScreenState(
                 ScreenState.Success(
-                    currentState.viewData.copy(amountOfDishes = newAmountOfDishes)
+                    currentState.model.copy(
+                        dishListOverlayModel = dishListOverlayModel.copy(
+                            dishAmountSelectorModel = dishAmountSelectorModel.copy(
+                                amountPickerModel = amountPickerModel.copy(
+                                    state = amountPickerModel.state.copy(
+                                        amount = amountPickerModel.state.amount + 1
+                                    )
+                                )
+                            )
+                        ),
+                    )
                 )
             )
             checkIfGenerateButtonShouldBeLocked()
@@ -117,10 +150,19 @@ class HomeViewModel @Inject constructor(
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
             val lockedDishesSize = getCurrentDishes().filter { it.dish.isLocked }.size
+            val dishListOverlayModel = currentState.model.dishListOverlayModel
+            val dishAmountSelectorModel = dishListOverlayModel.dishAmountSelectorModel
+            val currentAmountOfDishes = dishAmountSelectorModel.amountPickerModel.state.amount
             updateScreenState(
                 ScreenState.Success(
-                    currentState.viewData.copy(
-                        isGenerateLocked = lockedDishesSize > 0 && lockedDishesSize == currentState.viewData.amountOfDishes
+                    currentState.model.copy(
+                        dishListOverlayModel = dishListOverlayModel.copy(
+                            dishAmountSelectorModel = dishAmountSelectorModel.copy(
+                                state = dishAmountSelectorModel.state.copy(
+                                    isGenerateButtonLocked = lockedDishesSize > 0 && lockedDishesSize == currentAmountOfDishes
+                                )
+                            ),
+                        ),
                     )
                 )
             )
@@ -130,8 +172,13 @@ class HomeViewModel @Inject constructor(
     private fun decreaseAmount() {
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
-            if (currentState.viewData.amountOfDishes != 0) {
-                val newAmountOfDishes = currentState.viewData.amountOfDishes - 1
+            val currentAmountOfDishes =
+                currentState.model.dishListOverlayModel.dishAmountSelectorModel.amountPickerModel.state.amount
+            val dishListOverlayModel = currentState.model.dishListOverlayModel
+            val dishAmountSelectorModel = dishListOverlayModel.dishAmountSelectorModel
+            val amountPickerModel = dishAmountSelectorModel.amountPickerModel
+            if (currentAmountOfDishes != 0) {
+                val newAmountOfDishes = currentAmountOfDishes - 1
                 val lockedDishesSize = getCurrentDishes().filter { it.dish.isLocked }.size
                 if (lockedDishesSize != 0 && newAmountOfDishes <= lockedDishesSize) {
                     if (shouldShowLockedDishSnackbar) {
@@ -144,7 +191,17 @@ class HomeViewModel @Inject constructor(
                 } else {
                     updateScreenState(
                         ScreenState.Success(
-                            currentState.viewData.copy(amountOfDishes = newAmountOfDishes)
+                            currentState.model.copy(
+                                dishListOverlayModel = dishListOverlayModel.copy(
+                                    dishAmountSelectorModel = dishAmountSelectorModel.copy(
+                                        amountPickerModel = amountPickerModel.copy(
+                                            state = amountPickerModel.state.copy(
+                                                amount = newAmountOfDishes
+                                            )
+                                        )
+                                    )
+                                )
+                            )
                         )
                     )
                 }
@@ -159,7 +216,7 @@ class HomeViewModel @Inject constructor(
             val clipData = ClipData.newPlainText(
                 "ingredienten",
                 ingredientsClipboardFormatter.formatListOfIngredients(
-                    convertDishesWithIngredientsToListOfIngredients(currentState.viewData.list)
+                    convertDishesWithIngredientsToListOfIngredients(currentState.model.dishesListModel.state.dishesList)
                 )
             )
             clipboard.setPrimaryClip(clipData)
@@ -191,16 +248,37 @@ class HomeViewModel @Inject constructor(
                 .onSuccess {
                     updateScreenState(
                         ScreenState.Success(
-                            HomePageDisplayModel(
-                                emptyList(),
-                                generateDishes = ::goGenerateDishes,
-                                onIncreaseAmount = ::increaseAmount,
-                                onDescreaseAmount = ::decreaseAmount,
-                                onLockDish = ::onLockDish,
-                                onUnlockDish = ::onUnlockDish,
-                                amountOfDishes = 0,
-                                copyDishes = ::copyDishes,
-                                isGenerateLocked = false
+                            HomeScreenModel(
+
+                                dishesListModel = DishesListModel(
+                                    state = DishesListState(
+                                        dishesList = emptyList()
+                                    ),
+                                    events = DishesListEvents(
+                                        onLockDish = ::onLockDish,
+                                        onUnlockDish = ::onUnlockDish
+                                    )
+                                ),
+                                dishListOverlayModel = DishListOverlayModel(
+                                    dishAmountSelectorModel = DishAmountSelectorModel(
+                                        amountPickerModel = AmountPickerModel(
+                                            state = AmountPickerState(
+                                                amount = 0
+                                            ),
+                                            events = AmountPickerEvents(
+                                                onIncreaseAmount = ::increaseAmount,
+                                                onDecreaseAmount = ::decreaseAmount
+                                            )
+                                        ), state = DishAmountSelectorState(
+                                            isGenerateButtonLocked = false
+                                        ), events = DishAmountSelectorEvents(
+                                            onGenerateClick = ::goGenerateDishes
+                                        )
+                                    ),
+                                    events = DishListOverlayEvents(
+                                        copyDishes = ::copyDishes
+                                    )
+                                )
                             )
                         )
                     )

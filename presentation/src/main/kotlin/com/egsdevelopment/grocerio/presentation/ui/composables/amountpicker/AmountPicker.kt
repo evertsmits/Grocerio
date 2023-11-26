@@ -1,11 +1,8 @@
 package com.egsdevelopment.grocerio.presentation.ui.composables.amountpicker
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,14 +16,17 @@ import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.button.CircleIconButton
 import com.egsdevelopment.grocerio.presentation.ui.composables.text.TextBig
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerState
 
 @Composable
 fun AmountPicker(
     modifier: Modifier = Modifier,
-    amount: String,
-    onIncreaseAmount: () -> Unit,
-    onDecreaseAmount: () -> Unit
+    model: AmountPickerModel,
 ) {
+    val state = model.state
+    val events = model.events
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically
@@ -36,7 +36,7 @@ fun AmountPicker(
             iconHeight = GrocerioTheme.dimensions.size_8,
             iconWidth = GrocerioTheme.dimensions.size_20,
             backgroundColor = GrocerioTheme.colors.dishAmountButtonBackground,
-            onClick = onDecreaseAmount
+            onClick = events.onDecreaseAmount
         )
         Spacer(modifier = Modifier.weight(1f))
         Box(
@@ -45,7 +45,7 @@ fun AmountPicker(
             contentAlignment = Alignment.Center
         ) {
             TextBig(
-                text = amount
+                text = state.amount.toString()
             )
         }
         Spacer(modifier = Modifier.weight(1f))
@@ -54,7 +54,7 @@ fun AmountPicker(
             iconHeight = GrocerioTheme.dimensions.size_18,
             iconWidth = GrocerioTheme.dimensions.size_18,
             backgroundColor = GrocerioTheme.colors.dishAmountButtonBackground,
-            onClick = onIncreaseAmount
+            onClick = events.onIncreaseAmount
         )
     }
 }
@@ -63,7 +63,20 @@ fun AmountPicker(
 @Composable
 fun AmountPickerPreview() {
     var amount by remember { mutableStateOf(4) }
-    AmountPicker(modifier = Modifier, amount = amount.toString(), {
-         amount = amount + 1
-    }, {})
+    AmountPicker(
+        modifier = Modifier,
+        model = AmountPickerModel(
+            state = AmountPickerState(
+                amount = amount
+            ),
+            events = AmountPickerEvents(
+                onIncreaseAmount = {
+                    amount += 1
+                },
+                onDecreaseAmount = {
+                    amount -= 1
+                }
+            )
+        )
+    )
 }

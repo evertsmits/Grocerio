@@ -4,13 +4,16 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -21,16 +24,20 @@ import com.egsdevelopment.grocerio.presentation.ui.composables.amountpicker.Amou
 import com.egsdevelopment.grocerio.presentation.ui.composables.button.GrocerioButton
 import com.egsdevelopment.grocerio.presentation.ui.composables.text.TextRegular
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerState
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.amountselector.DishAmountSelectorEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.amountselector.DishAmountSelectorModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.amountselector.DishAmountSelectorState
 import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonDisplayModel
 
 @Composable
 fun DishAmountSelector(
-    amount: String,
-    onDecreaseAmount: () -> Unit,
-    onIncreaseAmount: () -> Unit,
-    onGenerateClick: () -> Unit,
-    isGenerateButtonLocked: Boolean
+    model: DishAmountSelectorModel
 ) {
+    val state = model.state
+    val events = model.events
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -51,20 +58,18 @@ fun DishAmountSelector(
         ) {
             AmountPicker(
                 modifier = Modifier.fillMaxWidth(),
-                amount = amount,
-                onIncreaseAmount = onIncreaseAmount,
-                onDecreaseAmount = onDecreaseAmount
+                model = model.amountPickerModel
             )
             Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_16))
             GrocerioButton(
                 modifier = Modifier.fillMaxWidth(),
-                enabled = !isGenerateButtonLocked,
+                enabled = !state.isGenerateButtonLocked,
                 model = ButtonDisplayModel(
-                    backgroundColor = if (isGenerateButtonLocked) GrocerioTheme.colors.generateButtonDisabledBackground else GrocerioTheme.colors.generateButtonBackground,
+                    backgroundColor = if (state.isGenerateButtonLocked) GrocerioTheme.colors.generateButtonDisabledBackground else GrocerioTheme.colors.generateButtonBackground,
                     horizontalPadding = GrocerioTheme.dimensions.size_48,
                     textRes = R.string.dish_amount_segment_generate,
                     textStyle = GrocerioTheme.typography.button,
-                    onClick = onGenerateClick
+                    onClick = events.onGenerateClick
                 )
             )
         }
@@ -74,5 +79,27 @@ fun DishAmountSelector(
 @Preview
 @Composable
 fun PreviewDishAmountSelector() {
-    DishAmountSelector(amount = "4", {}, {}, {}, false)
+    var amount by remember { mutableStateOf(4) }
+    DishAmountSelector(model = DishAmountSelectorModel(
+        amountPickerModel = AmountPickerModel(
+            state = AmountPickerState(
+                amount = amount
+            ),
+            events = AmountPickerEvents(
+                onIncreaseAmount = {
+                    amount += 1
+                },
+                onDecreaseAmount = {
+                    amount -= 1
+                }
+            )
+        ),
+        state = DishAmountSelectorState(
+            isGenerateButtonLocked = false
+        ),
+        events = DishAmountSelectorEvents(
+            onGenerateClick = {}
+        )
+    )
+    )
 }
