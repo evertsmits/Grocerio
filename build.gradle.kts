@@ -12,6 +12,7 @@ buildscript {
         classpath(Projects.kotlinGradle)
         classpath(Projects.navigationSafeArgs)
         classpath(Projects.daggerHilt)
+        classpath(Projects.spotless)
     }
 }
 

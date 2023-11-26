@@ -1,15 +1,18 @@
-plugins { 
+plugins {
     id("com.android.application")
     kotlin("android")
     kotlin("kapt")
     id("com.google.dagger.hilt.android")
+    id("com.diffplug.spotless")
 }
+
+apply(from = "../spotless.gradle")
 
 kotlin {
     jvmToolchain(18)
 }
 
-//define android specific build options here
+// define android specific build options here
 
 android {
     signingConfigs {
@@ -43,7 +46,8 @@ android {
             isDebuggable = false
             isMinifyEnabled = true
             proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
             )
             signingConfig = signingConfigs.getByName("release")
         }
@@ -56,25 +60,25 @@ android {
 }
 
 dependencies {
-    //project
+    // project
     implementation(project(":presentation"))
     implementation(project(":domain"))
     implementation(project(":data"))
 
-    //kotlin
+    // kotlin
     implementation(Dependencies.kotlinStdlib)
 
-    //android framework
+    // android framework
     implementation(Dependencies.coreKtx)
     implementation(Dependencies.appCompat)
 
-    //testing
+    // testing
     testImplementation(Dependencies.junit)
 
-    //timber logging
+    // timber logging
     implementation(Dependencies.timber)
 
-    //dependency injection (hilt)
+    // dependency injection (hilt)
     implementation(Dependencies.daggerHilt)
     kapt(Dependencies.daggerHiltCompiler)
 }

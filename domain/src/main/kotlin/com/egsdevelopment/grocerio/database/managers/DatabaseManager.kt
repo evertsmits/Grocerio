@@ -8,12 +8,14 @@ package com.egsdevelopment.grocerio.database.managers
  * A database manager should provide the means to store/fetch data from a database
  */
 interface DatabaseManager<T> {
-
     suspend fun fetchAllData(): Result<List<T>>
 
     suspend fun fetchForId(id: Int): Result<T>
 
     suspend fun storeAllData(list: List<T>): Result<Unit>
 
-    suspend fun updateWithId(id: Int, data: T): Result<Unit>
+    suspend fun updateWithId(
+        id: Int,
+        data: T,
+    ): Result<Unit>
 }

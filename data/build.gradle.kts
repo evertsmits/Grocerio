@@ -3,7 +3,10 @@ plugins {
     kotlin("kapt")
     id("com.android.library")
     id("dagger.hilt.android.plugin")
+    id("com.diffplug.spotless")
 }
+
+apply(from = "../spotless.gradle")
 
 kotlin {
     jvmToolchain(18)
@@ -17,7 +20,6 @@ android {
     }
     buildTypes {
         debug {
-
         }
         release {
             consumerProguardFiles("proguard-rules.pro")
@@ -26,41 +28,41 @@ android {
 }
 
 dependencies {
-    //project
+    // project
     implementation(project(":domain"))
 
-    //kotlin
+    // kotlin
     implementation(Dependencies.kotlinStdlib)
 
-    //testing
+    // testing
     testImplementation(Dependencies.junit)
 
-    //coroutines
+    // coroutines
     implementation(Dependencies.coroutinesAndroid)
     implementation(Dependencies.coroutinesCore)
 
-    //retrofit
+    // retrofit
     api(Dependencies.retrofit)
 
-    //moshi
+    // moshi
     implementation(Dependencies.moshiRetrofitConverter)
     implementation(Dependencies.moshiAdapters)
     implementation(Dependencies.moshiKotlin)
 
-    //okhttp
+    // okhttp
     implementation(Dependencies.okhttp)
 
-    //dagger hilt
+    // dagger hilt
     implementation(Dependencies.daggerHilt)
     kapt(Dependencies.daggerHiltCompiler)
 
-    //Timber logging
+    // Timber logging
     implementation(Dependencies.timber)
 
-    //Androidx annotation
+    // Androidx annotation
     implementation(Dependencies.annotation)
 
-    //Room
+    // Room
     implementation(Dependencies.roomRuntime)
     annotationProcessor(Dependencies.roomCompiler)
     kapt(Dependencies.roomCompiler)

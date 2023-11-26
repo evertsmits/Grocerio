@@ -1,7 +1,10 @@
 plugins {
     id("kotlin")
     kotlin("kapt")
+    id("com.diffplug.spotless")
 }
+
+apply(from = "../spotless.gradle")
 
 kotlin {
     jvmToolchain(18)
@@ -9,17 +12,17 @@ kotlin {
 
 dependencies {
 
-    //hilt
+    // hilt
     kapt(Dependencies.daggerHiltCompiler)
     implementation(Dependencies.dagger)
 
-    //kotlin
+    // kotlin
     implementation(Dependencies.kotlinStdlib)
 
-    //coroutines
+    // coroutines
     implementation(Dependencies.coroutinesCore)
 
-    //testing
+    // testing
     testImplementation(Dependencies.junit)
 }
 repositories {

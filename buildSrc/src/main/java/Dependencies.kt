@@ -5,7 +5,7 @@
  */
 object Versions {
     const val kotlinVersion = "1.9.0"
-    const val gradleVersion = "8.3.0-alpha10"
+    const val gradleVersion = "8.3.0-alpha09"
     const val composeVersion = "1.5.2"
     const val composeBom = "2023.09.00"
     const val retrofitVersion = "2.9.0"
@@ -27,6 +27,7 @@ object Versions {
     const val navigationCompose = "2.7.2"
     const val lifecycleRuntimeCompose = "2.6.1"
     const val annotation = "1.7.0-alpha02"
+    const val spotless = "com.diffplug.spotless:spotless-plugin-gradle:6.22.0"
 }
 
 object Projects {
@@ -34,6 +35,7 @@ object Projects {
     const val gradle = "com.android.tools.build:gradle:${Versions.gradleVersion}"
     const val kotlinGradle = "org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlinVersion}"
     const val navigationSafeArgs = "androidx.navigation:navigation-safe-args-gradle-plugin:${Versions.navigation}"
+    const val spotless = "com.diffplug.spotless:spotless-plugin-gradle:6.22.0"
 }
 
 object Dependencies {

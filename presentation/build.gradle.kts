@@ -4,7 +4,10 @@ plugins {
     kotlin("kapt")
     id("androidx.navigation.safeargs.kotlin")
     id("com.google.dagger.hilt.android")
+    id("com.diffplug.spotless")
 }
+
+apply(from = "../spotless.gradle")
 
 kotlin {
     jvmToolchain(18)
@@ -25,36 +28,34 @@ android {
 
     buildTypes {
         debug {
-
         }
         release {
             consumerProguardFiles("proguard-rules.pro")
         }
     }
-
 }
 
 dependencies {
-    //project
+    // project
     implementation(project(":domain"))
 
-    //kotlin
+    // kotlin
     implementation(Dependencies.kotlinStdlib)
 
-    //android framework
+    // android framework
     implementation(Dependencies.coreKtx)
     implementation(Dependencies.constraintLayout)
     implementation(Dependencies.appCompat)
     implementation(Dependencies.navigationUi)
     implementation(Dependencies.navigationFragment)
 
-    //timber
+    // timber
     implementation(Dependencies.timber)
 
-    //testing
+    // testing
     testImplementation(Dependencies.junit)
 
-    //compose
+    // compose
     val composeBom = platform(Dependencies.composeBOM)
     implementation(composeBom)
     androidTestImplementation(composeBom)
@@ -71,7 +72,7 @@ dependencies {
     implementation(Dependencies.navigationCompose)
     implementation(Dependencies.lifecycleRuntimeCompose)
 
-    //hilt
+    // hilt
     implementation(Dependencies.daggerHilt)
     kapt(Dependencies.daggerHiltCompiler)
 }
@@ -79,4 +80,3 @@ dependencies {
 kapt {
     correctErrorTypes = true
 }
-
