@@ -4,11 +4,13 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.egsdevelopment.grocerio.presentation.ui.navigation.homeGraph
+import com.egsdevelopment.grocerio.presentation.ui.navigation.manageGraph
 import com.egsdevelopment.grocerio.presentation.ui.navigation.onboardingGraph
 import com.egsdevelopment.grocerio.presentation.ui.navigation.splashGraph
 
 private const val ROUTE_SPLASH = "splash"
 private const val ROUTE_HOME = "home"
+private const val ROUTE_MANAGE = "manage"
 private const val ROUTE_ONBOARDING = "onboarding"
 
 @Composable
@@ -21,12 +23,14 @@ fun App() {
         )
         onboardingGraph(
             onNavToNext = { navController.navigate(route = ROUTE_HOME) },
-            navController = navController,
+            onNavToManage = { navController.navigate(route = ROUTE_MANAGE) },
             route = ROUTE_ONBOARDING
         )
         homeGraph(
-            navController = navController,
             route = ROUTE_HOME
+        )
+        manageGraph(
+            route = ROUTE_MANAGE
         )
     }
 }

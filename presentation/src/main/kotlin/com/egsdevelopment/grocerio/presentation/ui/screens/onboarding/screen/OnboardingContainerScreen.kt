@@ -29,7 +29,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun OnboardingContainerScreen(
-    onNavToNext: () -> Unit
+    onNavToNext: () -> Unit,
+    onNavToManage: () -> Unit
 ) {
     val pageCount = 3
     val pagerState = rememberPagerState(pageCount = { pageCount })
@@ -89,7 +90,7 @@ fun OnboardingContainerScreen(
                                     horizontalPadding = GrocerioTheme.dimensions.size_48,
                                     onClick = {
                                         scope.launch {
-                                            //todo go to manage dishes
+                                            onNavToManage()
                                         }
                                     }
                                 ),

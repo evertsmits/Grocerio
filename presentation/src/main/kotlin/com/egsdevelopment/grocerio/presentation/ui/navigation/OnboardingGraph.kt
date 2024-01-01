@@ -1,6 +1,5 @@
 package com.egsdevelopment.grocerio.presentation.ui.navigation
 
-import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
@@ -10,7 +9,7 @@ private const val ROUTE_ONBOARDING_CONTAINER_SCREEN = "onboarding_container_scre
 
 fun NavGraphBuilder.onboardingGraph(
     onNavToNext: () -> Unit,
-    navController: NavController,
+    onNavToManage: () -> Unit,
     route: String
 ) {
     navigation(
@@ -21,7 +20,8 @@ fun NavGraphBuilder.onboardingGraph(
             route = ROUTE_ONBOARDING_CONTAINER_SCREEN
         ) {
             OnboardingContainerScreen(
-                onNavToNext = onNavToNext
+                onNavToNext = onNavToNext,
+                onNavToManage = onNavToManage,
             )
         }
     }
