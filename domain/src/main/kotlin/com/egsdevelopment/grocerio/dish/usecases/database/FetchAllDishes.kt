@@ -9,10 +9,12 @@ import javax.inject.Inject
  * @version 1
  * @since 01-03-2023
  */
-class FetchAllDishes @Inject constructor(
-    private val databaseManager: DatabaseManager<Dish>,
-) {
-    suspend operator fun invoke(): Result<List<Dish>> {
-        return databaseManager.fetchAllData()
+class FetchAllDishes
+    @Inject
+    constructor(
+        private val databaseManager: DatabaseManager<Dish>,
+    ) {
+        suspend operator fun invoke(): Result<List<Dish>> {
+            return databaseManager.fetchAllData()
+        }
     }
-}

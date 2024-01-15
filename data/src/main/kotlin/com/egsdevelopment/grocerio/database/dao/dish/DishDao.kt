@@ -23,8 +23,8 @@ interface DishDao {
     @Delete
     suspend fun delete(dish: DishDBEntity)
 
-    @Update
-    suspend fun update(dish: DishDBEntity)
+    @Query("UPDATE Dish SET isSelected = :isSelected WHERE dishId IS :dishId")
+    suspend fun updateSelectedById(dishId: Int, isSelected: Int)
 
     @Update
     suspend fun multiUpdate(dishes: List<DishDBEntity>)

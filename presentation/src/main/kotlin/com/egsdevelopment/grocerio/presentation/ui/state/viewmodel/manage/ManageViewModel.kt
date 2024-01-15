@@ -24,6 +24,9 @@ class ManageViewModel @Inject constructor(
     }
 
     private fun goFetchDishes() {
+        if (fetchedDishes.size > 0) {
+            fetchedDishes.clear()
+        }
         viewModelScope.launch {
             fetchAllDishes()
                 .onSuccess(::handleDishes)
@@ -54,12 +57,16 @@ class ManageViewModel @Inject constructor(
 
     }
 
-    private fun setDishSelected(model: DishDisplayModel, selected: Boolean) {
+    fun setDishSelected(model: DishDisplayModel, selected: Boolean) {
         matchDish(model)?.let { matchedDish ->
             viewModelScope.launch {
                 updateDish(
                     matchedDish.copy(isSelected = selected)
                 )
+                    .onSuccess {
+                        goFetchDishes()
+                    }
+                    .onFailure(::handleFailure)
             }
         } ?: run {
             //todo handle failure to match dish

@@ -2,6 +2,7 @@ package com.egsdevelopment.grocerio.database.manager.dish
 
 import android.database.sqlite.SQLiteException
 import com.egsdevelopment.grocerio.database.AppDatabase
+import com.egsdevelopment.grocerio.database.formatter.IntToBooleanFormatter
 import com.egsdevelopment.grocerio.database.managers.DatabaseManager
 import com.egsdevelopment.grocerio.database.mapper.dish.DishDBMapper
 import com.egsdevelopment.grocerio.dish.models.Dish
@@ -16,6 +17,7 @@ class DishDatabaseManager @Inject constructor(
     private val db: AppDatabase,
     private val dishDBMapper: DishDBMapper,
     private val exceptionMesssageFactory: ExceptionMesssageFactory,
+    private val intToBooleanFormatter: IntToBooleanFormatter
 ) : DatabaseManager<Dish> {
 
     private companion object {
@@ -44,8 +46,7 @@ class DishDatabaseManager @Inject constructor(
 
     override suspend fun updateWithId(id: Int, data: Dish): Result<Unit> {
         return try {
-            val dbEntity = dishDBMapper.mapDomain(data).getOrThrow()
-            Result.success(db.dishDao().update(dbEntity))
+            Result.success(db.dishDao().updateSelectedById(id, intToBooleanFormatter.convertBooleanToInt(data.isSelected)))
         } catch (exc: SQLiteException) {
             Result.failure(
                 UpdateForIdDishError(exceptionMesssageFactory.getSQLUpdateErrorMessageForTag(TAG, exc))
