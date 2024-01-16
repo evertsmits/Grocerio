@@ -24,6 +24,7 @@ data class ColorsDefinition(
     val minIconTint: Color,
     val searchBarBackgroundUnfocussed: Color,
     val searchBarBackgroundFocussed: Color,
+    val searchbarInput: Color,
     val dishBackgroundSelected: Color,
     val dishBackgroundUnselected: Color,
     val dishAmountSelectorBackground: Color,

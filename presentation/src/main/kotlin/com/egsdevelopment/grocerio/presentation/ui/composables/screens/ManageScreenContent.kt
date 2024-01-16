@@ -1,8 +1,15 @@
 package com.egsdevelopment.grocerio.presentation.ui.composables.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.rememberScrollableState
+import androidx.compose.foundation.gestures.scrollable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -10,16 +17,23 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.egsdevelopment.grocerio.presentation.ui.composables.chip.ChipFlowRow
 import com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.screen.ScreenWithState
+import com.egsdevelopment.grocerio.presentation.ui.composables.searchbar.Searchbar
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.chip.ChipEvents
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.chip.ChipFlowRowModel
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.chip.ChipModel
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.chip.ChipState
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.searchbar.SearchbarEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.searchbar.SearchbarModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.searchbar.SearchbarState
 import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.manage.ManageViewModel
 
 @Composable
@@ -27,17 +41,52 @@ fun ManageScreenContent(
     viewModel: ManageViewModel = hiltViewModel()
 ) {
     val state by viewModel.screenState.collectAsStateWithLifecycle()
+    var isSearchBarFocussed by remember {
+        mutableStateOf(false)
+    }
     val scrollState = rememberScrollState()
+    if (scrollState.isScrollInProgress) {
+        isSearchBarFocussed = false
+    }
     ScreenWithState(modifier = Modifier.background(GrocerioTheme.colors.background), state = state) { model ->
         Column(
             modifier = Modifier
+                .clickable(
+                    interactionSource = MutableInteractionSource(),
+                    indication = null,
+                    onClick = {
+                        isSearchBarFocussed = false
+                    }
+                )
                 .windowInsetsPadding(WindowInsets.safeDrawing)
                 .padding(horizontal = GrocerioTheme.dimensions.size_16)
                 .verticalScroll(scrollState)
+
         ) {
+            Searchbar(
+                isFocussed = isSearchBarFocussed,
+                model = SearchbarModel(
+                    state = SearchbarState(
+                        query = model.query,
+                        backgroundColor = if (isSearchBarFocussed) GrocerioTheme.colors.searchBarBackgroundFocussed else GrocerioTheme.colors.searchBarBackgroundUnfocussed,
+                        textStyle = GrocerioTheme.typography.h1,
+                        textColor = GrocerioTheme.colors.searchbarInput
+                    ),
+                    events = SearchbarEvents(
+                        onSearch = { newQuery ->
+                            viewModel.updateQuery(newQuery = newQuery)
+                        },
+                        onFocus = { focusState ->
+                            isSearchBarFocussed = focusState
+                        }
+                    )
+                )
+            )
+            Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_24))
             ChipFlowRow(
+                modifier = Modifier,
                 model = ChipFlowRowModel(
-                    list = model.dishes.map { dishDisplayModel ->
+                    list = model.dishes.dishes.map { dishDisplayModel ->
                         ChipModel(
                             state = ChipState(
                                 text = dishDisplayModel.dishName,
@@ -48,6 +97,7 @@ fun ManageScreenContent(
                             ),
                             events = ChipEvents(
                                 onClick = {
+                                    isSearchBarFocussed = false
                                     viewModel.setDishSelected(
                                         dishDisplayModel, !dishDisplayModel.isSelected
                                     )
