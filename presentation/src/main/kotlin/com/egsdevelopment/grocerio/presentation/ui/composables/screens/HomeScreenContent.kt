@@ -41,7 +41,8 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun HomeScreenContent(
-    viewModel: HomeViewModel = hiltViewModel()
+    viewModel: HomeViewModel = hiltViewModel(),
+    onNavToManageDishes: () -> Unit
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val state by viewModel.screenState.collectAsStateWithLifecycle()
@@ -102,7 +103,8 @@ fun HomeScreenContent(
                 DishListOverlay(
                     modifier = Modifier
                         .fillMaxWidth(),
-                    model = model.dishListOverlayModel
+                    model = model.dishListOverlayModel,
+                    onNavToManageDishes = onNavToManageDishes
                 )
             } else {
                 DishesList(
@@ -112,7 +114,8 @@ fun HomeScreenContent(
                 DishListOverlay(
                     modifier = Modifier
                         .fillMaxWidth(),
-                    model = model.dishListOverlayModel
+                    model = model.dishListOverlayModel,
+                    onNavToManageDishes = onNavToManageDishes
                 )
                 SnackbarHost(
                     hostState = snackbarHostState
@@ -125,7 +128,8 @@ fun HomeScreenContent(
 @Composable
 private fun DishListOverlay(
     modifier: Modifier = Modifier,
-    model: DishListOverlayModel
+    model: DishListOverlayModel,
+    onNavToManageDishes: () -> Unit
 ) {
     Column(
         modifier = modifier,
@@ -149,7 +153,9 @@ private fun DishListOverlay(
                     textRes = R.string.home_screen_button_row_manage,
                     textStyle = GrocerioTheme.typography.buttonSmall,
                     horizontalPadding = GrocerioTheme.dimensions.size_12,
-                    onClick = {}
+                    onClick = {
+                        onNavToManageDishes()
+                    }
                 )
             )
         ))

@@ -12,7 +12,8 @@ import com.egsdevelopment.grocerio.presentation.ui.screens.home.screen.HomeScree
 private const val ROUTE_HOME_PAGE = "home_page"
 
 fun NavGraphBuilder.homeGraph(
-    route: String
+    route: String,
+    onNavToManageDishes: () -> Unit
 ) {
     navigation(
         route = route,
@@ -33,7 +34,9 @@ fun NavGraphBuilder.homeGraph(
                 scaleOutOfContainer()
             }
         ) {
-            HomeScreen()
+            HomeScreen(
+                onNavToManageDishes = onNavToManageDishes
+            )
         }
     }
 }

@@ -249,7 +249,6 @@ class HomeViewModel @Inject constructor(
                     updateScreenState(
                         ScreenState.Success(
                             HomeScreenModel(
-
                                 dishesListModel = DishesListModel(
                                     state = DishesListState(
                                         dishesList = emptyList()
@@ -276,7 +275,7 @@ class HomeViewModel @Inject constructor(
                                         )
                                     ),
                                     events = DishListOverlayEvents(
-                                        copyDishes = ::copyDishes
+                                        copyDishes = ::copyDishes,
                                     )
                                 )
                             )

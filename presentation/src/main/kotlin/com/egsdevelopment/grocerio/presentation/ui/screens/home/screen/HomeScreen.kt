@@ -4,6 +4,10 @@ import androidx.compose.runtime.Composable
 import com.egsdevelopment.grocerio.presentation.ui.composables.screens.HomeScreenContent
 
 @Composable
-fun HomeScreen() {
-    HomeScreenContent()
+fun HomeScreen(
+    onNavToManageDishes: () -> Unit
+) {
+    HomeScreenContent(
+        onNavToManageDishes = onNavToManageDishes
+    )
 }

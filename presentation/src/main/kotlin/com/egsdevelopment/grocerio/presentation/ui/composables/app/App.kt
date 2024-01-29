@@ -27,7 +27,8 @@ fun App() {
             route = ROUTE_ONBOARDING
         )
         homeGraph(
-            route = ROUTE_HOME
+            route = ROUTE_HOME,
+            onNavToManageDishes = { navController.navigate(route = ROUTE_MANAGE) }
         )
         manageGraph(
             route = ROUTE_MANAGE
