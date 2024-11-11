@@ -31,6 +31,7 @@ import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishWithIngr
 import com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient.IngredientDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -44,7 +45,7 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val resources: Resources,
-    private val context: Context,
+    @ApplicationContext private val context: Context,
     private val dishWithIngredientsDisplayModelMapper: DishWithIngredientsDisplayModelMapper,
     private val ingredientsClipboardFormatter: IngredientsClipboardFormatter,
     private val getCurrentDishes: GetCurrentDishes,
@@ -70,15 +71,19 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun goGenerateDishes() {
-        val currentState = screenState.value
-        if (currentState is ScreenState.Success) {
-            generateDishes(
-                DishesGenerateOptions(
-                    amountOfDishes = currentState.model.dishListOverlayModel.dishAmountSelectorModel.amountPickerModel.state.amount
-                )
+        generateDishes(
+            DishesGenerateOptions(
+                amountOfDishes = getCurrentSetDishAmount()
             )
-            refreshDishesUI()
-        }
+        )
+        refreshDishesUI()
+    }
+
+    private fun getCurrentSetDishAmount(): Int {
+        val currentState = screenState.value
+        return  if (currentState is ScreenState.Success) {
+            currentState.model.dishListOverlayModel.dishAmountSelectorModel.amountPickerModel.state.amount
+        } else 0
     }
 
     private fun onLockDish(dish: DishWithIngredientsDisplayModel) {

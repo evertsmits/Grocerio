@@ -2,17 +2,14 @@ package com.egsdevelopment.grocerio.presentation.ui.composables.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.rememberScrollableState
-import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -24,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.egsdevelopment.grocerio.presentation.ui.composables.chip.ChipFlowRow
-import com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.screen.ScreenWithState
 import com.egsdevelopment.grocerio.presentation.ui.composables.searchbar.Searchbar
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.chip.ChipEvents
@@ -58,12 +54,14 @@ fun ManageScreenContent(
                         isSearchBarFocussed = false
                     }
                 )
-                .windowInsetsPadding(WindowInsets.safeDrawing)
                 .padding(horizontal = GrocerioTheme.dimensions.size_16)
                 .verticalScroll(scrollState)
-
         ) {
             Searchbar(
+                modifier = Modifier
+                    .statusBarsPadding()
+                    .padding(top = GrocerioTheme.dimensions.size_16)
+                ,
                 isFocussed = isSearchBarFocussed,
                 model = SearchbarModel(
                     state = SearchbarState(
@@ -84,7 +82,9 @@ fun ManageScreenContent(
             )
             Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_24))
             ChipFlowRow(
-                modifier = Modifier,
+                modifier = Modifier
+                    .navigationBarsPadding()
+                    .padding(bottom = GrocerioTheme.dimensions.size_16),
                 model = ChipFlowRowModel(
                     list = model.dishes.dishes.map { dishDisplayModel ->
                         ChipModel(

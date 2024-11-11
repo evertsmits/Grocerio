@@ -1,4 +1,4 @@
-package com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.screen
+package com.egsdevelopment.grocerio.presentation.ui.composables.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier

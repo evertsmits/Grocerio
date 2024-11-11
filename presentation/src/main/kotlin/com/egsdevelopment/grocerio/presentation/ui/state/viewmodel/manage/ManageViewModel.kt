@@ -10,6 +10,7 @@ import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishesDispla
 import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import javax.inject.Inject
 
 @HiltViewModel
@@ -18,8 +19,11 @@ class ManageViewModel @Inject constructor(
     private val updateDish: UpdateDish
 ) : BaseViewModel<ManageScreenModel, ManageViewModel.Event>() {
 
-    private val fetchedDishes = mutableListOf<Dish>()
+    private companion object {
+        const val TAG = "ManageViewModel"
+    }
 
+    private val fetchedDishes = mutableListOf<Dish>()
     private var query: String = ""
 
     init {
@@ -37,10 +41,8 @@ class ManageViewModel @Inject constructor(
     private fun handleDishes(
         dishes: List<Dish>
     ) {
-        if (fetchedDishes.isNotEmpty()) {
-            fetchedDishes.clear()
-        }
-        val filteredDishes = filterDishesOnQuery(dishes = dishes)
+        if (fetchedDishes.isNotEmpty()) fetchedDishes.clear()
+        val filteredDishes = filterDishesOnQuery(dishes)
         fetchedDishes.addAll(filteredDishes)
         updateScreenState(
             ScreenState.Success(
@@ -67,7 +69,7 @@ class ManageViewModel @Inject constructor(
     }
 
     private fun handleFailure(throwable: Throwable) {
-
+        Timber.e("$TAG: A failure occured: ${throwable.message}")
     }
 
     fun setDishSelected(model: DishDisplayModel, selected: Boolean) {

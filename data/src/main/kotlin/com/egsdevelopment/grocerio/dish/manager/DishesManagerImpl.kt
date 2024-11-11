@@ -14,7 +14,7 @@ class DishesManagerImpl @Inject constructor(
 ) : DishesManager {
 
     private companion object {
-        const val TAG = "DishesKeeper"
+        const val TAG = "DishesManagerImpl"
         const val MATCH_DISH_ERROR = "$TAG: Could not match a dish with dishid in current dishes list"
         const val INDEX_OF_DISH_ERROR = "$TAG: Could not find index for the given dishentry"
     }
@@ -134,7 +134,9 @@ class DishesManagerImpl @Inject constructor(
             if (currentDishes[index].isLocked) {
                 newDishEntryList.add(currentDishes[index])
             } else {
-                newDishEntryList.add(filteredDishEntryList[index])
+                filteredDishEntryList.getOrNull(index)?.let {
+                    newDishEntryList.add(it)
+                }
             }
         }
         updateCurrentDishes(newDishEntryList)
@@ -146,8 +148,9 @@ class DishesManagerImpl @Inject constructor(
             .shuffled()
             .filter { dishWithIngredients ->
                 if (currentDishes.size > 0) {
-                    currentDishes.firstOrNull { it.dishId == dishWithIngredients.dish.id } == null
-                } else true
+                    (currentDishes.firstOrNull { it.dishId == dishWithIngredients.dish.id } == null) &&
+                        dishWithIngredients.dish.isSelected
+                } else dishWithIngredients.dish.isSelected
             }
             .take(options.amountOfDishes)
             .toList()

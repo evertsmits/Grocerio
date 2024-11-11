@@ -8,10 +8,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -30,7 +30,6 @@ import com.egsdevelopment.grocerio.presentation.ui.composables.button.SpreadButt
 import com.egsdevelopment.grocerio.presentation.ui.composables.dish.DishAmountSelector
 import com.egsdevelopment.grocerio.presentation.ui.composables.dish.DishesList
 import com.egsdevelopment.grocerio.presentation.ui.composables.info.TitleSubtitleCombinedOnLight
-import com.egsdevelopment.grocerio.presentation.ui.composables.screenstate.screen.ScreenWithState
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.overlay.DishListOverlayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonDisplayModel
@@ -70,7 +69,6 @@ fun HomeScreenContent(
         }
         Column(
             modifier = Modifier
-                .windowInsetsPadding(WindowInsets.safeDrawing)
                 .padding(horizontal = GrocerioTheme.dimensions.size_16)
         ) {
             if (model.dishesListModel.state.dishesList.isEmpty()) {
@@ -102,18 +100,26 @@ fun HomeScreenContent(
                 Spacer(modifier = Modifier.weight(1f))
                 DishListOverlay(
                     modifier = Modifier
-                        .fillMaxWidth(),
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .padding(bottom = GrocerioTheme.dimensions.size_16),
                     model = model.dishListOverlayModel,
                     onNavToManageDishes = onNavToManageDishes
                 )
             } else {
                 DishesList(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .statusBarsPadding()
+                        .padding(top = GrocerioTheme.dimensions.size_16)
+                    ,
                     model = model.dishesListModel,
                 )
                 DishListOverlay(
                     modifier = Modifier
-                        .fillMaxWidth(),
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .padding(bottom = GrocerioTheme.dimensions.size_16),
                     model = model.dishListOverlayModel,
                     onNavToManageDishes = onNavToManageDishes
                 )
