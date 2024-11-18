@@ -5,11 +5,12 @@ import com.egsdevelopment.grocerio.dishwithingredients.models.DishWithIngredient
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
-class ObserveCurrentDishes @Inject constructor(
-    private val dishesManager: DishesManager
-) {
-
-    operator fun invoke(): Flow<List<DishWithIngredients>> {
-        return dishesManager.observeCurrentDishes()
+class ObserveCurrentDishes
+    @Inject
+    constructor(
+        private val dishesManager: DishesManager,
+    ) {
+        operator fun invoke(): Flow<List<DishWithIngredients>> {
+            return dishesManager.observeCurrentDishes()
+        }
     }
-}
