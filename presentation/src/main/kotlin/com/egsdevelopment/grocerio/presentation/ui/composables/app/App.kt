@@ -1,6 +1,7 @@
 package com.egsdevelopment.grocerio.presentation.ui.composables.app
 
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavOptions
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.egsdevelopment.grocerio.presentation.ui.navigation.homeGraph
@@ -18,11 +19,27 @@ fun App() {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = ROUTE_SPLASH) {
         splashGraph(
-            onNavToNext = { navController.navigate(route = ROUTE_ONBOARDING) },
+            onNavToNext = {
+                navController.navigate(
+                    route = ROUTE_ONBOARDING,
+                    navOptions = NavOptions.Builder().setPopUpTo(
+                        route = ROUTE_SPLASH,
+                        inclusive = true
+                    ).build()
+                )
+            },
             route = ROUTE_SPLASH
         )
         onboardingGraph(
-            onNavToNext = { navController.navigate(route = ROUTE_HOME) },
+            onNavToNext = {
+                navController.navigate(
+                    route = ROUTE_HOME,
+                    navOptions = NavOptions.Builder().setPopUpTo(
+                        route = ROUTE_ONBOARDING,
+                        inclusive = true
+                    ).build()
+                )
+            },
             onNavToManage = { navController.navigate(route = ROUTE_MANAGE) },
             route = ROUTE_ONBOARDING
         )
