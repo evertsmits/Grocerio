@@ -18,6 +18,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.screens.Screen
+import com.egsdevelopment.grocerio.presentation.ui.composables.screens.SplashScreenContent
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
 import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.splash.SplashViewModel
 import kotlinx.coroutines.cancel
@@ -29,33 +30,9 @@ fun SplashScreen(
     onNavToNext: (Boolean) -> Unit,
     viewModel: SplashViewModel = hiltViewModel()
 ) {
-    val scope = rememberCoroutineScope()
     val state = viewModel.hasCompletedOnboardingState.collectAsStateWithLifecycle()
-    val hasCompletedOnboarding = state.value
-    Screen(
-        modifier = Modifier.background(GrocerioTheme.colors.splashBackground)
-    ) {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Image(
-                modifier = Modifier.size(GrocerioTheme.dimensions.size_164),
-                painter = painterResource(R.drawable.ic_launcher_foreground),
-                contentDescription = stringResource(id = R.string.cd_splash_icon)
-            )
-        }
-    }
-    if (hasCompletedOnboarding != null) {
-        DisposableEffect(key1 = Unit) {
-            scope.launch {
-                delay(1000L)
-                onNavToNext(hasCompletedOnboarding)
-            }
-            onDispose {
-                scope.cancel()
-            }
-        }
-    }
+    SplashScreenContent(
+        onNavToNext = onNavToNext,
+        hasCompletedOnboarding = state.value
+    )
 }

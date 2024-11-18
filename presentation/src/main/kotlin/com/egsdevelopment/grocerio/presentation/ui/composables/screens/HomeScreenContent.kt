@@ -108,11 +108,7 @@ fun HomeScreenContent(
                 )
             } else {
                 DishesList(
-                    modifier = Modifier
-                        .weight(1f)
-                        .statusBarsPadding()
-                        .padding(top = GrocerioTheme.dimensions.size_16)
-                    ,
+                    modifier = Modifier.weight(1f),
                     model = model.dishesListModel,
                 )
                 DishListOverlay(

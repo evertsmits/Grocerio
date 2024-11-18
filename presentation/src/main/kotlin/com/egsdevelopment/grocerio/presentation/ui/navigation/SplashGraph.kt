@@ -19,19 +19,7 @@ fun NavGraphBuilder.splashGraph(
         startDestination = ROUTE_SPLASH_PAGE
     ) {
         composable(
-            route = ROUTE_SPLASH_PAGE,
-            enterTransition = {
-                scaleIntoContainer()
-            },
-            exitTransition = {
-                scaleOutOfContainer(direction = ScaleTransitionDirection.INWARDS)
-            },
-            popEnterTransition = {
-                scaleIntoContainer(direction = ScaleTransitionDirection.OUTWARDS)
-            },
-            popExitTransition = {
-                scaleOutOfContainer()
-            }
+            route = ROUTE_SPLASH_PAGE
         ) {
             SplashScreen(
                 onNavToNext = onNavToNext
