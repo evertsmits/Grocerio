@@ -50,7 +50,7 @@ fun SplashScreen(
     if (hasCompletedOnboarding != null) {
         DisposableEffect(key1 = Unit) {
             scope.launch {
-                delay(2000L)
+                delay(1000L)
                 onNavToNext(hasCompletedOnboarding)
             }
             onDispose {
