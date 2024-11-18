@@ -10,8 +10,11 @@ import com.egsdevelopment.grocerio.dish.models.DishesGenerateOptions
 import com.egsdevelopment.grocerio.dish.usecases.dishes.FetchDishesFromDB
 import com.egsdevelopment.grocerio.dish.usecases.dishes.GenerateDishes
 import com.egsdevelopment.grocerio.dish.usecases.dishes.GetCurrentDishes
+import com.egsdevelopment.grocerio.dish.usecases.dishes.GetSelectedDishCount
 import com.egsdevelopment.grocerio.dish.usecases.dishes.LockDish
+import com.egsdevelopment.grocerio.dish.usecases.dishes.ObserveCurrentDishes
 import com.egsdevelopment.grocerio.dish.usecases.dishes.UnlockDish
+import com.egsdevelopment.grocerio.dishwithingredients.models.DishWithIngredients
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerEvents
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerModel
@@ -49,16 +52,33 @@ class HomeViewModel @Inject constructor(
     private val dishWithIngredientsDisplayModelMapper: DishWithIngredientsDisplayModelMapper,
     private val ingredientsClipboardFormatter: IngredientsClipboardFormatter,
     private val getCurrentDishes: GetCurrentDishes,
+    private val observeCurrentDishes: ObserveCurrentDishes,
     private val lockDish: LockDish,
     private val unlockDish: UnlockDish,
     private val fetchDishesFromDB: FetchDishesFromDB,
-    private val generateDishes: GenerateDishes
+    private val generateDishes: GenerateDishes,
+    private val getSelectedDishCount: GetSelectedDishCount
 ) : BaseViewModel<HomeScreenModel, HomeViewModel.Event>() {
+
+    /**
+     * TODO: IF USER UPDATES A DISH IN MANAGE DISHES (KEEP TRACK OF THAT IN A FLAG IN DISHMANAGERIMPL) RESET THIS SCREEN STATE.
+     * I think a flow might be useful here this listens to updates of the flag and resets the screen state.
+     * Also show the user a warning that this will happen onDish click in manage screen using a popup
+     * also reset flag in dishmanagerimpl when this screen has been reset.
+     * Check increase button behaviour if it is still okay.
+     */
 
     private var shouldShowLockedDishSnackbar = true
 
     init {
         fetchDBData()
+        startObservingDishes()
+    }
+
+    private fun startObservingDishes() {
+        runSuspended {
+            observeCurrentDishes().collect(::onObserveDishes)
+        }
     }
 
     private fun sendSnackbarEvent(message: String, label: String?) {
@@ -76,7 +96,6 @@ class HomeViewModel @Inject constructor(
                 amountOfDishes = getCurrentSetDishAmount()
             )
         )
-        refreshDishesUI()
     }
 
     private fun getCurrentSetDishAmount(): Int {
@@ -89,18 +108,16 @@ class HomeViewModel @Inject constructor(
     private fun onLockDish(dish: DishWithIngredientsDisplayModel) {
         viewModelScope.launch {
             lockDish(dish.dishId)
-                .onSuccess {
-                    refreshDishesUI()
-                }
         }
         checkIfGenerateButtonShouldBeLocked()
     }
 
-    private fun refreshDishesUI() {
+    private fun onObserveDishes(
+        observedDishes: List<DishWithIngredients>
+    ) {
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
-            val refreshedDishes = getCurrentDishes()
-            val mappedDishes = dishWithIngredientsDisplayModelMapper.map(refreshedDishes)
+            val mappedDishes = dishWithIngredientsDisplayModelMapper.map(observedDishes)
             updateScreenState(
                 ScreenState.Success(
                     currentState.model.copy(
@@ -119,9 +136,6 @@ class HomeViewModel @Inject constructor(
         shouldShowLockedDishSnackbar = true
         viewModelScope.launch {
             unlockDish(dishId)
-                .onSuccess {
-                    refreshDishesUI()
-                }
         }
         checkIfGenerateButtonShouldBeLocked()
     }
@@ -132,6 +146,7 @@ class HomeViewModel @Inject constructor(
             val dishListOverlayModel = currentState.model.dishListOverlayModel
             val dishAmountSelectorModel = dishListOverlayModel.dishAmountSelectorModel
             val amountPickerModel = dishAmountSelectorModel.amountPickerModel
+            val newAmountOfDishes = amountPickerModel.state.amount + 1
             updateScreenState(
                 ScreenState.Success(
                     currentState.model.copy(
@@ -139,7 +154,8 @@ class HomeViewModel @Inject constructor(
                             dishAmountSelectorModel = dishAmountSelectorModel.copy(
                                 amountPickerModel = amountPickerModel.copy(
                                     state = amountPickerModel.state.copy(
-                                        amount = amountPickerModel.state.amount + 1
+                                        isIncreaseButtonLocked = getSelectedDishCount() == newAmountOfDishes,
+                                        amount = newAmountOfDishes
                                     )
                                 )
                             )
@@ -177,10 +193,9 @@ class HomeViewModel @Inject constructor(
     private fun decreaseAmount() {
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
-            val currentAmountOfDishes =
-                currentState.model.dishListOverlayModel.dishAmountSelectorModel.amountPickerModel.state.amount
             val dishListOverlayModel = currentState.model.dishListOverlayModel
             val dishAmountSelectorModel = dishListOverlayModel.dishAmountSelectorModel
+            val currentAmountOfDishes = dishAmountSelectorModel.amountPickerModel.state.amount
             val amountPickerModel = dishAmountSelectorModel.amountPickerModel
             if (currentAmountOfDishes != 0) {
                 val newAmountOfDishes = currentAmountOfDishes - 1
@@ -201,6 +216,7 @@ class HomeViewModel @Inject constructor(
                                     dishAmountSelectorModel = dishAmountSelectorModel.copy(
                                         amountPickerModel = amountPickerModel.copy(
                                             state = amountPickerModel.state.copy(
+                                                isIncreaseButtonLocked = getSelectedDishCount() == newAmountOfDishes,
                                                 amount = newAmountOfDishes
                                             )
                                         )
@@ -267,6 +283,7 @@ class HomeViewModel @Inject constructor(
                                     dishAmountSelectorModel = DishAmountSelectorModel(
                                         amountPickerModel = AmountPickerModel(
                                             state = AmountPickerState(
+                                                isIncreaseButtonLocked = getSelectedDishCount() == 0,
                                                 amount = 0
                                             ),
                                             events = AmountPickerEvents(

@@ -36,7 +36,8 @@ fun AmountPicker(
             iconHeight = GrocerioTheme.dimensions.size_8,
             iconWidth = GrocerioTheme.dimensions.size_20,
             backgroundColor = GrocerioTheme.colors.dishAmountButtonBackground,
-            onClick = events.onDecreaseAmount
+            onClick = events.onDecreaseAmount,
+            enabled = true
         )
         Spacer(modifier = Modifier.weight(1f))
         Box(
@@ -54,7 +55,8 @@ fun AmountPicker(
             iconHeight = GrocerioTheme.dimensions.size_18,
             iconWidth = GrocerioTheme.dimensions.size_18,
             backgroundColor = GrocerioTheme.colors.dishAmountButtonBackground,
-            onClick = events.onIncreaseAmount
+            enabled = !state.isIncreaseButtonLocked,
+            onClick = events.onIncreaseAmount,
         )
     }
 }
@@ -67,6 +69,7 @@ fun AmountPickerPreview() {
         modifier = Modifier,
         model = AmountPickerModel(
             state = AmountPickerState(
+                isIncreaseButtonLocked = false,
                 amount = amount
             ),
             events = AmountPickerEvents(

@@ -2,6 +2,7 @@ package com.egsdevelopment.grocerio.dish.manager
 
 import com.egsdevelopment.grocerio.dish.models.DishesGenerateOptions
 import com.egsdevelopment.grocerio.dishwithingredients.models.DishWithIngredients
+import kotlinx.coroutines.flow.Flow
 
 interface DishesManager {
     suspend fun fetchDishesFromDB(): Result<Unit>
@@ -11,7 +12,14 @@ interface DishesManager {
         lockedState: Boolean,
     ): Result<Unit>
 
+    fun observeCurrentDishes(): Flow<List<DishWithIngredients>>
+
+    /**
+     * Legacy
+     */
     fun getCurrentDishes(): List<DishWithIngredients>
 
     fun generateDishes(options: DishesGenerateOptions)
+
+    fun getSelectedDishCount(): Int
 }

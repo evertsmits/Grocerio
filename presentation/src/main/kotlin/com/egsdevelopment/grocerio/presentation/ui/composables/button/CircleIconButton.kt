@@ -24,6 +24,7 @@ import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTh
 @Composable
 fun CircleIconButton(
     @DrawableRes icon: Int,
+    enabled: Boolean,
     iconHeight: Dp,
     iconWidth: Dp,
     backgroundColor: Color,
@@ -33,11 +34,14 @@ fun CircleIconButton(
         modifier = Modifier
             .size(GrocerioTheme.dimensions.size_48)
             .background(
-                color = backgroundColor,
+                color = if (!enabled) GrocerioTheme.colors.buttonDisabledColor else backgroundColor,
                 shape = CircleShape
             )
             .clip(CircleShape)
-            .clickable(onClick = onClick)
+            .clickable(
+                enabled = enabled,
+                onClick = onClick
+            )
         ,
         contentAlignment = Alignment.Center
     ) {
@@ -60,6 +64,7 @@ fun CircleIconButtonPreview() {
         iconHeight = GrocerioTheme.dimensions.size_8,
         iconWidth = GrocerioTheme.dimensions.size_20,
         backgroundColor = GrocerioTheme.colors.dishAmountButtonBackground,
-        {}
+        enabled = true,
+        onClick = {}
     )
 }

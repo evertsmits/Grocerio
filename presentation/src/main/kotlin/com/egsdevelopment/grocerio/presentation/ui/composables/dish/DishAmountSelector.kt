@@ -83,6 +83,7 @@ fun PreviewDishAmountSelector() {
     DishAmountSelector(model = DishAmountSelectorModel(
         amountPickerModel = AmountPickerModel(
             state = AmountPickerState(
+                isIncreaseButtonLocked = false,
                 amount = amount
             ),
             events = AmountPickerEvents(

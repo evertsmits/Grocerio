@@ -6,6 +6,17 @@ import com.egsdevelopment.grocerio.dish.models.DishEntry
 import com.egsdevelopment.grocerio.dish.models.DishesGenerateOptions
 import com.egsdevelopment.grocerio.dishwithingredients.models.DishWithIngredients
 import com.egsdevelopment.grocerio.errors.keeper.DishKeeperError
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class DishesManagerImpl @Inject constructor(
@@ -20,7 +31,9 @@ class DishesManagerImpl @Inject constructor(
     }
 
     private val dbDishes: MutableList<DishWithIngredients> = mutableListOf()
-    private val currentDishes: MutableList<DishEntry> = mutableListOf()
+
+    private val _currentDishes = MutableStateFlow<List<DishEntry>>(emptyList())
+    val currentDishes: StateFlow<List<DishEntry>> = _currentDishes.asStateFlow()
 
     override suspend fun fetchDishesFromDB(): Result<Unit> = runCatching {
         dbDishes.clear()
@@ -36,11 +49,26 @@ class DishesManagerImpl @Inject constructor(
         return Result.success(Unit)
     }
 
+    override fun observeCurrentDishes(): Flow<List<DishWithIngredients>> {
+        return currentDishes.map { dishes ->
+            dishes.mapNotNull { currentDishEntry ->
+                val matchedDBDish = dbDishes.firstOrNull { dbDish ->
+                    dbDish.dish.id == currentDishEntry.dishId
+                }
+                matchedDBDish?.let {
+                    it.copy(dish = it.dish.copy(isLocked = currentDishEntry.isLocked))
+                }
+            }
+        }
+    }
+
     override fun getCurrentDishes(): List<DishWithIngredients> {
-        return currentDishes.mapNotNull { dishEntry ->
-            val matched = dbDishes.firstOrNull { it.dish.id == dishEntry.dishId }
-            matched?.let {
-                it.copy(dish = it.dish.copy(isLocked = dishEntry.isLocked))
+        return _currentDishes.value.mapNotNull { currentDishEntry ->
+            val matchedDBDish = dbDishes.firstOrNull { dbDish ->
+                dbDish.dish.id == currentDishEntry.dishId
+            }
+            matchedDBDish?.let {
+                it.copy(dish = it.dish.copy(isLocked = currentDishEntry.isLocked))
             }
         }
     }
@@ -48,16 +76,16 @@ class DishesManagerImpl @Inject constructor(
     override fun generateDishes(options: DishesGenerateOptions) {
         val filteredDishList = filterDbDishesBasedOnOptions(options)
         val filteredDishEntryList = dishEntryMapper.mapDomainList(filteredDishList)
-        return if (currentDishes.size == 0) {
+        return if (_currentDishes.value.isEmpty()) {
             generateDishesHandleCurrentListEmpty(
                 filteredDishEntryList = filteredDishEntryList
             )
-        } else if (options.amountOfDishes < currentDishes.size) {
+        } else if (options.amountOfDishes < _currentDishes.value.size) {
             generateDishesHandleCurrentListLarger(
                 chosenAmount = options.amountOfDishes,
                 filteredDishEntryList = filteredDishEntryList
             )
-        } else if (options.amountOfDishes > currentDishes.size) {
+        } else if (options.amountOfDishes > _currentDishes.value.size) {
             generateDishesHandleCurrentListSmaller(
                 chosenAmount = options.amountOfDishes,
                 filteredDishList = filteredDishList,
@@ -71,9 +99,12 @@ class DishesManagerImpl @Inject constructor(
         }
     }
 
+    override fun getSelectedDishCount(): Int {
+        return dbDishes.count { it.dish.isSelected }
+    }
+
     private fun updateCurrentDishes(dishes: List<DishEntry>) {
-        currentDishes.clear()
-        currentDishes.addAll(dishes)
+        _currentDishes.value = dishes
     }
 
     private fun generateDishesHandleCurrentListEmpty(
@@ -91,13 +122,13 @@ class DishesManagerImpl @Inject constructor(
         val newDishEntryList = mutableListOf<DishEntry>()
         val splitIndex = chosenAmount - 1
         val upperSplitLockedDishEntries =
-            currentDishes.filterIndexed { index, dishEntry -> index >= splitIndex && dishEntry.isLocked }
+            _currentDishes.value.filterIndexed { index, dishEntry -> index >= splitIndex && dishEntry.isLocked }
         newDishEntryList.addAll(upperSplitLockedDishEntries)
         repeat(chosenAmount - upperSplitLockedDishEntries.size) { index ->
-            if (!currentDishes[index].isLocked) {
-                newDishEntryList.add(index, filteredDishEntryList[index])
+            if (_currentDishes.value[index].isLocked) {
+                newDishEntryList.add(index, _currentDishes.value[index])
             } else {
-                newDishEntryList.add(index, currentDishes[index])
+                newDishEntryList.add(index, filteredDishEntryList[index])
             }
         }
         updateCurrentDishes(newDishEntryList)
@@ -109,15 +140,15 @@ class DishesManagerImpl @Inject constructor(
         filteredDishList: List<DishWithIngredients>
     ) {
         val newDishEntryList = mutableListOf<DishEntry>()
-        repeat(chosenAmount - (chosenAmount - currentDishes.size)) { index ->
-            if (currentDishes[index].isLocked) {
-                newDishEntryList.add(currentDishes[index])
+        repeat(chosenAmount - (chosenAmount - _currentDishes.value.size)) { index ->
+            if (_currentDishes.value[index].isLocked) {
+                newDishEntryList.add(_currentDishes.value[index])
             } else {
                 newDishEntryList.add(filteredDishEntryList[index])
             }
         }
         filteredDishEntryList.subList(
-            chosenAmount - (chosenAmount - (currentDishes.size - 1)),
+            chosenAmount - (chosenAmount - (_currentDishes.value.size - 1)),
             filteredDishList.lastIndex
         ).forEach { dishEntry ->
             newDishEntryList.add(dishEntry)
@@ -131,8 +162,8 @@ class DishesManagerImpl @Inject constructor(
     ) {
         val newDishEntryList = mutableListOf<DishEntry>()
         repeat(chosenAmount) { index ->
-            if (currentDishes[index].isLocked) {
-                newDishEntryList.add(currentDishes[index])
+            if (_currentDishes.value[index].isLocked) {
+                newDishEntryList.add(_currentDishes.value[index])
             } else {
                 filteredDishEntryList.getOrNull(index)?.let {
                     newDishEntryList.add(it)
@@ -147,13 +178,21 @@ class DishesManagerImpl @Inject constructor(
             .asSequence()
             .shuffled()
             .filter { dishWithIngredients ->
-                if (currentDishes.size > 0) {
-                    (currentDishes.firstOrNull { it.dishId == dishWithIngredients.dish.id } == null) &&
-                        dishWithIngredients.dish.isSelected
-                } else dishWithIngredients.dish.isSelected
+                dishWithIngredients.dish.isSelected && !dishWithIngredients.dish.isLocked
             }
+            .distinct()
             .take(options.amountOfDishes)
-            .toList()
+            .toMutableList()
+            .also { list ->
+                if (list.size != options.amountOfDishes) {
+                    do {
+                        val potentialFillerDish: DishWithIngredients = dbDishes.random()
+                        if (!list.contains(potentialFillerDish)) {
+                            list.add(potentialFillerDish)
+                        }
+                    } while (list.size != options.amountOfDishes)
+                }
+            }
     }
 
     private fun removeDishEntry(dishId: Int) = runCatching {
@@ -167,21 +206,25 @@ class DishesManagerImpl @Inject constructor(
     }
 
     private fun removeDishEntryAtIndex(index: Int) {
-        currentDishes.removeAt(index)
+        val mutableDishes = _currentDishes.value.toMutableList()
+        mutableDishes.removeAt(index)
+        _currentDishes.value = mutableDishes
     }
 
     private fun addDishEntryAtIndex(index: Int, dishEntry: DishEntry) {
-        currentDishes.add(index, dishEntry)
+        val mutableDishes = _currentDishes.value.toMutableList()
+        mutableDishes.add(index, dishEntry)
+        _currentDishes.value = mutableDishes
     }
 
     private fun getDishEntryForId(dishId: Int): Result<DishEntry> {
         val matchedDish =
-            currentDishes.find { it.dishId == dishId } ?: return Result.failure(DishKeeperError(MATCH_DISH_ERROR))
+            _currentDishes.value.find { it.dishId == dishId } ?: return Result.failure(DishKeeperError(MATCH_DISH_ERROR))
         return Result.success(matchedDish)
     }
 
     private fun getDishEntryIndex(dishEntry: DishEntry): Result<Int> {
-        val index = currentDishes.indexOf(dishEntry)
+        val index = _currentDishes.value.indexOf(dishEntry)
         if (index == -1) return Result.failure(DishKeeperError(INDEX_OF_DISH_ERROR))
         return Result.success(index)
     }
