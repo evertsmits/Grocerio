@@ -19,9 +19,9 @@ fun App() {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = ROUTE_SPLASH) {
         splashGraph(
-            onNavToNext = {
+            onNavToNext = { hasCompletedOnboarding ->
                 navController.navigate(
-                    route = ROUTE_ONBOARDING,
+                    route = if (hasCompletedOnboarding) ROUTE_HOME else ROUTE_ONBOARDING,
                     navOptions = NavOptions.Builder().setPopUpTo(
                         route = ROUTE_SPLASH,
                         inclusive = true

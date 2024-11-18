@@ -26,6 +26,7 @@ object Versions {
     const val okHttpVersion = "4.10.0"
     const val retrofitVersion = "2.9.0"
     const val roomVersion = "2.6.0-beta01"
+    const val dataStoreVersion = "1.1.1"
     const val spotless = "com.diffplug.spotless:spotless-plugin-gradle:6.22.0"
     const val timberVersion = "5.0.1"
 }
@@ -94,6 +95,9 @@ object Dependencies {
     const val roomKtx = "androidx.room:room-ktx:${Versions.roomVersion}"
     const val roomRuntime = "androidx.room:room-runtime:${Versions.roomVersion}"
     const val roomCompiler = "androidx.room:room-compiler:${Versions.roomVersion}"
+
+    //DataStore
+    const val dataStorePreferences = "androidx.datastore:datastore-preferences:${Versions.dataStoreVersion}"
 
     //testing
     const val junit = "junit:junit:${Versions.junit}"

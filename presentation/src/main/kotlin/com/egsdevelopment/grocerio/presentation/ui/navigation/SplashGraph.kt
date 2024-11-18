@@ -11,7 +11,7 @@ import com.egsdevelopment.grocerio.presentation.ui.screens.splash.screen.SplashS
 private const val ROUTE_SPLASH_PAGE = "splash_page"
 
 fun NavGraphBuilder.splashGraph(
-    onNavToNext: () -> Unit,
+    onNavToNext: (Boolean) -> Unit,
     route: String
 ) {
     navigation(

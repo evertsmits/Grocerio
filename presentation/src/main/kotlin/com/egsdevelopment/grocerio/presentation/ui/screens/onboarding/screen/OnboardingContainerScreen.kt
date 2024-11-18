@@ -19,6 +19,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.circleindicator.CircleIndicator
 import com.egsdevelopment.grocerio.presentation.ui.composables.screens.Screen
@@ -26,11 +27,13 @@ import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTh
 import com.egsdevelopment.grocerio.presentation.ui.screens.onboarding.screen.page.OnboardingPage
 import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonsDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.onboarding.OnboardingViewModel
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun OnboardingContainerScreen(
+    viewModel: OnboardingViewModel = hiltViewModel(),
     onNavToNext: () -> Unit,
     onNavToManage: () -> Unit
 ) {
@@ -126,6 +129,7 @@ fun OnboardingContainerScreen(
                                     horizontalPadding = GrocerioTheme.dimensions.size_48,
                                     onClick = {
                                         scope.launch {
+                                            viewModel.completed()
                                             onNavToNext()
                                         }
                                     }

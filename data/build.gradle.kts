@@ -67,6 +67,9 @@ dependencies {
     annotationProcessor(Dependencies.roomCompiler)
     kapt(Dependencies.roomCompiler)
     implementation(Dependencies.roomKtx)
+
+    // DataStore
+    implementation(Dependencies.dataStorePreferences)
 }
 repositories {
     mavenCentral()
