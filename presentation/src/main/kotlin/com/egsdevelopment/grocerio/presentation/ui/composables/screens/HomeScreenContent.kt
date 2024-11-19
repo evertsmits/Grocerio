@@ -146,13 +146,14 @@ private fun DishListOverlay(
         SpreadButtonRow(buttonsDisplayModel = ButtonsDisplayModel(
             listOf(
                 ButtonDisplayModel(
-                    backgroundColor = GrocerioTheme.colors.copyIngredientsButton,
+                    backgroundColor = if (model.copyButtonModel.isEnabled) GrocerioTheme.colors.copyIngredientsButton else GrocerioTheme.colors.buttonDisabledColor,
                     textRes = R.string.home_screen_button_row_copy,
                     textStyle = GrocerioTheme.typography.buttonSmall,
                     horizontalPadding = GrocerioTheme.dimensions.size_12,
                     onClick = {
                         model.events.copyDishes()
-                    }
+                    },
+                    isEnabled = model.copyButtonModel.isEnabled
                 ),
                 ButtonDisplayModel(
                     backgroundColor = GrocerioTheme.colors.manageDishesButton,
@@ -161,7 +162,8 @@ private fun DishListOverlay(
                     horizontalPadding = GrocerioTheme.dimensions.size_12,
                     onClick = {
                         onNavToManageDishes()
-                    }
+                    },
+                    isEnabled = true
                 )
             )
         ))

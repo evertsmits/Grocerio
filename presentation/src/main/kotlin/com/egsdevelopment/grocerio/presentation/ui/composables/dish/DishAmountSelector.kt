@@ -63,13 +63,13 @@ fun DishAmountSelector(
             Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_16))
             GrocerioButton(
                 modifier = Modifier.fillMaxWidth(),
-                enabled = !state.isGenerateButtonLocked,
                 model = ButtonDisplayModel(
                     backgroundColor = if (state.isGenerateButtonLocked) GrocerioTheme.colors.generateButtonDisabledBackground else GrocerioTheme.colors.generateButtonBackground,
                     horizontalPadding = GrocerioTheme.dimensions.size_48,
                     textRes = R.string.dish_amount_segment_generate,
                     textStyle = GrocerioTheme.typography.button,
-                    onClick = events.onGenerateClick
+                    onClick = events.onGenerateClick,
+                    isEnabled = !state.isGenerateButtonLocked
                 )
             )
         }

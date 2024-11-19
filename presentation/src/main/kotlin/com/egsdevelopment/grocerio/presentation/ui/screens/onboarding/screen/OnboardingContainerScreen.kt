@@ -75,7 +75,8 @@ fun OnboardingContainerScreen(
                                         scope.launch {
                                             pagerState.animateScrollToPage(page = 1)
                                         }
-                                    }
+                                    },
+                                    isEnabled = true
                                 )
                             )
                         )
@@ -98,7 +99,8 @@ fun OnboardingContainerScreen(
                                         scope.launch {
                                             onNavToManage()
                                         }
-                                    }
+                                    },
+                                    isEnabled = true
                                 ),
                                 ButtonDisplayModel(
                                     backgroundColor = GrocerioTheme.colors.onboardingNextButton,
@@ -109,7 +111,8 @@ fun OnboardingContainerScreen(
                                         scope.launch {
                                             pagerState.animateScrollToPage(page = 2)
                                         }
-                                    }
+                                    },
+                                    isEnabled = true
                                 )
                             )
                         )
@@ -132,7 +135,8 @@ fun OnboardingContainerScreen(
                                             viewModel.completed()
                                             onNavToNext()
                                         }
-                                    }
+                                    },
+                                    isEnabled = true
                                 )
                             )
                         )

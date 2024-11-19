@@ -19,6 +19,7 @@ import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerEvents
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerModel
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerState
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.button.CopyButtonModel
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.amountselector.DishAmountSelectorEvents
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.amountselector.DishAmountSelectorModel
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.amountselector.DishAmountSelectorState
@@ -124,6 +125,11 @@ class HomeViewModel @Inject constructor(
                         dishesListModel = currentState.model.dishesListModel.copy(
                             state = currentState.model.dishesListModel.state.copy(
                                 dishesList = mappedDishes
+                            )
+                        ),
+                        dishListOverlayModel = currentState.model.dishListOverlayModel.copy(
+                            copyButtonModel = currentState.model.dishListOverlayModel.copyButtonModel.copy(
+                                isEnabled = mappedDishes.isNotEmpty()
                             )
                         )
                     )
@@ -295,6 +301,9 @@ class HomeViewModel @Inject constructor(
                                         ), events = DishAmountSelectorEvents(
                                             onGenerateClick = ::goGenerateDishes
                                         )
+                                    ),
+                                    copyButtonModel = CopyButtonModel(
+                                        isEnabled = false
                                     ),
                                     events = DishListOverlayEvents(
                                         copyDishes = ::copyDishes,
