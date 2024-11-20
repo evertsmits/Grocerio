@@ -179,7 +179,8 @@ class DishesManagerImpl @Inject constructor(
             .asSequence()
             .shuffled()
             .filter { dishWithIngredients ->
-                dishWithIngredients.dish.isSelected && !dishWithIngredients.dish.isLocked
+                dishWithIngredients.dish.isSelected &&
+                        _currentDishes.value.find { it.dishId == dishWithIngredients.dish.id}?.isLocked != true
             }
             .distinct()
             .take(options.amountOfDishes)
