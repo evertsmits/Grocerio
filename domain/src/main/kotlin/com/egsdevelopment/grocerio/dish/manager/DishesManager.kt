@@ -7,12 +7,16 @@ import kotlinx.coroutines.flow.Flow
 interface DishesManager {
     suspend fun fetchDishesFromDB(): Result<Unit>
 
+    suspend fun onUpdatedDish()
+
     fun setLockedStateDishEntry(
         dishId: Int,
         lockedState: Boolean,
     ): Result<Unit>
 
     fun observeCurrentDishes(): Flow<List<DishWithIngredients>>
+
+    fun observeChangeSelectedStateDish(): Flow<Unit>
 
     /**
      * Legacy

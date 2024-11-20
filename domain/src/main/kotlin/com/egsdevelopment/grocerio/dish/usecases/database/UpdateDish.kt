@@ -13,6 +13,6 @@ class UpdateDish
     ) {
         suspend operator fun invoke(dish: Dish): Result<Unit> {
             return databaseManager.updateWithId(dish.id, dish)
-                .onSuccess { dishesManager.fetchDishesFromDB() }
+                .onSuccess { dishesManager.onUpdatedDish() }
         }
     }

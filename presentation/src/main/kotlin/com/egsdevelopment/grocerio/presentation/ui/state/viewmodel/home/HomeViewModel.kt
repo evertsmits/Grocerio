@@ -12,6 +12,7 @@ import com.egsdevelopment.grocerio.dish.usecases.dishes.GenerateDishes
 import com.egsdevelopment.grocerio.dish.usecases.dishes.GetCurrentDishes
 import com.egsdevelopment.grocerio.dish.usecases.dishes.GetSelectedDishCount
 import com.egsdevelopment.grocerio.dish.usecases.dishes.LockDish
+import com.egsdevelopment.grocerio.dish.usecases.dishes.ObserveChangeSelectedStateDish
 import com.egsdevelopment.grocerio.dish.usecases.dishes.ObserveCurrentDishes
 import com.egsdevelopment.grocerio.dish.usecases.dishes.UnlockDish
 import com.egsdevelopment.grocerio.dishwithingredients.models.DishWithIngredients
@@ -54,6 +55,7 @@ class HomeViewModel @Inject constructor(
     private val ingredientsClipboardFormatter: IngredientsClipboardFormatter,
     private val getCurrentDishes: GetCurrentDishes,
     private val observeCurrentDishes: ObserveCurrentDishes,
+    private val observeChangeSelectedStateDish: ObserveChangeSelectedStateDish,
     private val lockDish: LockDish,
     private val unlockDish: UnlockDish,
     private val fetchDishesFromDB: FetchDishesFromDB,
@@ -69,6 +71,9 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun startObservingDishes() {
+        runSuspended {
+            observeChangeSelectedStateDish().collect(::onObserveUpdatedDish)
+        }
         runSuspended {
             observeCurrentDishes().collect(::onObserveDishes)
         }
@@ -105,6 +110,28 @@ class HomeViewModel @Inject constructor(
         checkIfGenerateButtonShouldBeLocked()
     }
 
+    private fun onObserveUpdatedDish(unit: Unit) {
+        val currentState = screenState.value
+        if (currentState is ScreenState.Success) {
+            updateScreenState(
+                ScreenState.Success(
+                    currentState.model.copy(
+                        dishListOverlayModel = currentState.model.dishListOverlayModel.copy(
+                            dishAmountSelectorModel = currentState.model.dishListOverlayModel.dishAmountSelectorModel.copy(
+                                amountPickerModel = currentState.model.dishListOverlayModel.dishAmountSelectorModel.amountPickerModel.copy(
+                                    state = currentState.model.dishListOverlayModel.dishAmountSelectorModel.amountPickerModel.state.copy(
+                                        amount = 0,
+                                        isIncreaseButtonLocked = getSelectedDishCount() == currentState.model.dishesListModel.state.dishesList.size
+                                    )
+                                )
+                            )
+                        )
+                    )
+                )
+            )
+        }
+    }
+
     private fun onObserveDishes(
         observedDishes: List<DishWithIngredients>
     ) {
@@ -127,7 +154,6 @@ class HomeViewModel @Inject constructor(
                                 amountPickerModel = currentState.model.dishListOverlayModel.dishAmountSelectorModel.amountPickerModel.copy(
                                     state = currentState.model.dishListOverlayModel.dishAmountSelectorModel.amountPickerModel.state.copy(
                                         amount = mappedDishes.size,
-                                        isIncreaseButtonLocked = getSelectedDishCount() == mappedDishes.size
                                     )
                                 )
                             )
