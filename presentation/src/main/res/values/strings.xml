@@ -55,4 +55,8 @@
     <string name="cd_empty_state_home">Icon representing the empty state, no dishes have been generated.</string>
     <string name="cd_amount_picker_minus">Icon for minus button</string>
     <string name="cd_amount_picker_plus">Icon for plus button</string>
+
+    <!-- Manage screen -->
+    <string name="manage_screen_empty_state_title">NO DISHES FOUND!</string>
+    <string name="manage_screen_empty_state_description">This dish is not found. Perhaps it was eaten by the dog?</string>
 </resources>

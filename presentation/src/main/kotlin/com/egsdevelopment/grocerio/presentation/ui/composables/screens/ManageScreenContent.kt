@@ -20,7 +20,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.chip.ChipFlowRow
+import com.egsdevelopment.grocerio.presentation.ui.composables.info.IconTitleSubtitleCombinedOnLight
 import com.egsdevelopment.grocerio.presentation.ui.composables.searchbar.Searchbar
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.chip.ChipEvents
@@ -81,32 +83,39 @@ fun ManageScreenContent(
                 )
             )
             Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_24))
-            ChipFlowRow(
-                modifier = Modifier
-                    .navigationBarsPadding()
-                    .padding(bottom = GrocerioTheme.dimensions.size_16),
-                model = ChipFlowRowModel(
-                    list = model.dishes.dishes.map { dishDisplayModel ->
-                        ChipModel(
-                            state = ChipState(
-                                text = dishDisplayModel.dishName,
-                                textStyle = GrocerioTheme.typography.chip,
-                                backgroundColor = if (dishDisplayModel.isSelected) GrocerioTheme.colors.dishBackgroundSelected else GrocerioTheme.colors.dishBackgroundUnselected,
-                                horizontalPadding = GrocerioTheme.dimensions.size_8,
-                                verticalPadding = GrocerioTheme.dimensions.size_8
-                            ),
-                            events = ChipEvents(
-                                onClick = {
-                                    isSearchBarFocussed = false
-                                    viewModel.setDishSelected(
-                                        dishDisplayModel, !dishDisplayModel.isSelected
-                                    )
-                                }
-                            )
-                        )
-                    }
+            if (model.dishes.dishes.isEmpty()) {
+                IconTitleSubtitleCombinedOnLight(
+                    title = R.string.manage_screen_empty_state_title,
+                    subTitle = R.string.manage_screen_empty_state_description
                 )
-            )
+            } else {
+                ChipFlowRow(
+                    modifier = Modifier
+                        .navigationBarsPadding()
+                        .padding(bottom = GrocerioTheme.dimensions.size_16),
+                    model = ChipFlowRowModel(
+                        list = model.dishes.dishes.map { dishDisplayModel ->
+                            ChipModel(
+                                state = ChipState(
+                                    text = dishDisplayModel.dishName,
+                                    textStyle = GrocerioTheme.typography.chip,
+                                    backgroundColor = if (dishDisplayModel.isSelected) GrocerioTheme.colors.dishBackgroundSelected else GrocerioTheme.colors.dishBackgroundUnselected,
+                                    horizontalPadding = GrocerioTheme.dimensions.size_8,
+                                    verticalPadding = GrocerioTheme.dimensions.size_8
+                                ),
+                                events = ChipEvents(
+                                    onClick = {
+                                        isSearchBarFocussed = false
+                                        viewModel.setDishSelected(
+                                            dishDisplayModel, !dishDisplayModel.isSelected
+                                        )
+                                    }
+                                )
+                            )
+                        }
+                    )
+                )
+            }
         }
     }
 }

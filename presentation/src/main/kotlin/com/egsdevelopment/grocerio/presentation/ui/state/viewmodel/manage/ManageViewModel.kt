@@ -103,10 +103,6 @@ class ManageViewModel @Inject constructor(
         }
     }
 
-    fun clearQuery() {
-        updateQuery(newQuery = "")
-    }
-
     private fun matchDish(model: DishDisplayModel): Dish? = fetchedDishes.firstOrNull { dish -> model.dishId == dish.id }
 
     sealed class Event
