@@ -9,6 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.text.TextH1
 import com.egsdevelopment.grocerio.presentation.ui.composables.text.TextRegular
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
@@ -29,6 +31,17 @@ fun TitleSubtitleCombined(
         TextRegular(
             textId = subtitle,
             align = TextAlign.Center
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun Preview() {
+    GrocerioTheme {
+        TitleSubtitleCombined(
+            title = R.string.app_name,
+            subtitle = R.string.subtitle
         )
     }
 }

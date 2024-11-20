@@ -10,7 +10,7 @@ object Versions {
     const val annotation = "1.7.0-alpha02"
     const val coreKtx = "1.12.0"
     const val composeVersion = "1.5.2"
-    const val composeBom = "2023.09.00"
+    const val composeBom = "2024.10.01"
     const val coroutinesVersion = "1.6.4"
     const val constraintLayout = "2.2.0-alpha10"
     const val daggerHilt = "2.48"

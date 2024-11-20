@@ -17,7 +17,6 @@ import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonDisp
 @Composable
 fun GrocerioButton(
     modifier: Modifier = Modifier,
-    enabled: Boolean,
     model: ButtonDisplayModel
 ) {
     Box(
@@ -28,7 +27,7 @@ fun GrocerioButton(
             )
             .clip(CircleShape)
             .clickable(
-                enabled = enabled,
+                enabled = model.isEnabled,
                 onClick = model.onClick
             )
             .padding(

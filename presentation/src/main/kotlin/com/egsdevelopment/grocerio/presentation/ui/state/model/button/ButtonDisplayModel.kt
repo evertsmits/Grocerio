@@ -10,5 +10,6 @@ data class ButtonDisplayModel(
     @StringRes val textRes: Int,
     val horizontalPadding: Dp,
     val textStyle: TextStyle,
-    val onClick: () -> Unit
+    val onClick: () -> Unit,
+    val isEnabled: Boolean
 )

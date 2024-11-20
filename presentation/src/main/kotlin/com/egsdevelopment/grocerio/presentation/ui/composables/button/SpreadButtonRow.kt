@@ -19,7 +19,6 @@ fun SpreadButtonRow(
         buttonsDisplayModel.buttonList.forEach { buttonDisplayModel ->
             GrocerioButton(
                 model = buttonDisplayModel,
-                enabled = true
             )
         }
     }

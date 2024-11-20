@@ -1,17 +1,14 @@
 package com.egsdevelopment.grocerio.presentation.ui.composables.screens
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -21,15 +18,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.button.SpreadButtonRow
 import com.egsdevelopment.grocerio.presentation.ui.composables.dish.DishAmountSelector
 import com.egsdevelopment.grocerio.presentation.ui.composables.dish.DishesList
-import com.egsdevelopment.grocerio.presentation.ui.composables.info.TitleSubtitleCombinedOnLight
+import com.egsdevelopment.grocerio.presentation.ui.composables.info.IconTitleSubtitleCombinedOnLight
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.overlay.DishListOverlayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonDisplayModel
@@ -73,29 +68,9 @@ fun HomeScreenContent(
         ) {
             if (model.dishesListModel.state.dishesList.isEmpty()) {
                 Spacer(modifier = Modifier.weight(1f))
-                Column(
-                    modifier = Modifier
-                        .height(GrocerioTheme.dimensions.size_200)
-                        .fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Bottom
-                ) {
-                    Image(
-                        modifier = Modifier
-                            .width(GrocerioTheme.dimensions.size_150)
-                            .height(GrocerioTheme.dimensions.size_200),
-                        painter = painterResource(id = R.drawable.ic_empty_state),
-                        contentDescription = stringResource(id = R.string.cd_empty_state_home),
-                    )
-                }
-                Spacer(modifier = Modifier.weight(1f))
-                TitleSubtitleCombinedOnLight(
-                    modifier = Modifier
-                        .fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
+                IconTitleSubtitleCombinedOnLight(
                     title = R.string.home_screen_empty_state_title,
-                    subtitle = R.string.home_screen_empty_state_description
+                    subTitle = R.string.home_screen_empty_state_description
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 DishListOverlay(
@@ -142,13 +117,14 @@ private fun DishListOverlay(
         SpreadButtonRow(buttonsDisplayModel = ButtonsDisplayModel(
             listOf(
                 ButtonDisplayModel(
-                    backgroundColor = GrocerioTheme.colors.copyIngredientsButton,
+                    backgroundColor = if (model.copyButtonModel.isEnabled) GrocerioTheme.colors.copyIngredientsButton else GrocerioTheme.colors.buttonDisabledColor,
                     textRes = R.string.home_screen_button_row_copy,
                     textStyle = GrocerioTheme.typography.buttonSmall,
                     horizontalPadding = GrocerioTheme.dimensions.size_12,
                     onClick = {
                         model.events.copyDishes()
-                    }
+                    },
+                    isEnabled = model.copyButtonModel.isEnabled
                 ),
                 ButtonDisplayModel(
                     backgroundColor = GrocerioTheme.colors.manageDishesButton,
@@ -157,7 +133,8 @@ private fun DishListOverlay(
                     horizontalPadding = GrocerioTheme.dimensions.size_12,
                     onClick = {
                         onNavToManageDishes()
-                    }
+                    },
+                    isEnabled = true
                 )
             )
         ))
