@@ -38,6 +38,7 @@ class DishesManagerImpl @Inject constructor(
     override suspend fun fetchDishesFromDB(): Result<Unit> = runCatching {
         dbDishes.clear()
         dbDishes.addAll(dishesFetcher.fetchDBData().getOrThrow())
+        updateCurrentDishes(emptyList())
     }
 
     override fun setLockedStateDishEntry(dishId: Int, lockedState: Boolean): Result<Unit> {

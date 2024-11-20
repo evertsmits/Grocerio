@@ -61,14 +61,6 @@ class HomeViewModel @Inject constructor(
     private val getSelectedDishCount: GetSelectedDishCount
 ) : BaseViewModel<HomeScreenModel, HomeViewModel.Event>() {
 
-    /**
-     * TODO: IF USER UPDATES A DISH IN MANAGE DISHES (KEEP TRACK OF THAT IN A FLAG IN DISHMANAGERIMPL) RESET THIS SCREEN STATE.
-     * I think a flow might be useful here this listens to updates of the flag and resets the screen state.
-     * Also show the user a warning that this will happen onDish click in manage screen using a popup
-     * also reset flag in dishmanagerimpl when this screen has been reset.
-     * Check increase button behaviour if it is still okay.
-     */
-
     private var shouldShowLockedDishSnackbar = true
 
     init {
@@ -130,6 +122,14 @@ class HomeViewModel @Inject constructor(
                         dishListOverlayModel = currentState.model.dishListOverlayModel.copy(
                             copyButtonModel = currentState.model.dishListOverlayModel.copyButtonModel.copy(
                                 isEnabled = mappedDishes.isNotEmpty()
+                            ),
+                            dishAmountSelectorModel = currentState.model.dishListOverlayModel.dishAmountSelectorModel.copy(
+                                amountPickerModel = currentState.model.dishListOverlayModel.dishAmountSelectorModel.amountPickerModel.copy(
+                                    state = currentState.model.dishListOverlayModel.dishAmountSelectorModel.amountPickerModel.state.copy(
+                                        amount = mappedDishes.size,
+                                        isIncreaseButtonLocked = getSelectedDishCount() == mappedDishes.size
+                                    )
+                                )
                             )
                         )
                     )
