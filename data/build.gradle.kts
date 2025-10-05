@@ -4,6 +4,7 @@ plugins {
     id("com.android.library")
     id("dagger.hilt.android.plugin")
     id("com.diffplug.spotless")
+    kotlin("plugin.serialization") version Versions.kotlinVersion
 }
 
 apply(from = "../spotless.gradle")
@@ -43,11 +44,7 @@ dependencies {
 
     // retrofit
     api(Dependencies.retrofit)
-
-    // moshi
-    implementation(Dependencies.moshiRetrofitConverter)
-    implementation(Dependencies.moshiAdapters)
-    implementation(Dependencies.moshiKotlin)
+    implementation(Dependencies.jsonConverterExtension)
 
     // okhttp
     implementation(Dependencies.okhttp)
@@ -70,6 +67,9 @@ dependencies {
 
     // DataStore
     implementation(Dependencies.dataStorePreferences)
+
+    // Serialization
+    implementation(Dependencies.kotlinSerialization)
 }
 repositories {
     mavenCentral()

@@ -1,17 +1,14 @@
 package com.egsdevelopment.grocerio.net.factories
 
+import retrofit2.Retrofit
 import javax.inject.Inject
 import kotlin.reflect.KClass
 
 class ApiFactory @Inject constructor(
-    private val retrofitFactory: RetrofitFactory
+    private val retrofit: Retrofit
 ) {
 
-    inline fun <reified T: Any> createApi(baseUrl: String): T {
-        return createApi(baseUrl, T::class)
-    }
-
-    fun<T: Any> createApi(baseUrl: String, kClass: KClass<T>): T {
-        return retrofitFactory.build(baseUrl).create(kClass.java)
+    fun<T: Any> createApi(kClass: KClass<T>): T {
+        return retrofit.create(kClass.java)
     }
 }

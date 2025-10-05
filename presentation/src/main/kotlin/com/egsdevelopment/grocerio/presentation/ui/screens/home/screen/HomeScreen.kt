@@ -5,9 +5,11 @@ import com.egsdevelopment.grocerio.presentation.ui.composables.screens.HomeScree
 
 @Composable
 fun HomeScreen(
-    onNavToManageDishes: () -> Unit
+    onNavToManageDishes: () -> Unit,
+    onNavToRandomRecipe: () -> Unit
 ) {
     HomeScreenContent(
+        onNavToRandomRecipe = onNavToRandomRecipe,
         onNavToManageDishes = onNavToManageDishes
     )
 }

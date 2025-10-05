@@ -9,7 +9,8 @@ private const val ROUTE_HOME_PAGE = "home_page"
 
 fun NavGraphBuilder.homeGraph(
     route: String,
-    onNavToManageDishes: () -> Unit
+    onNavToManageDishes: () -> Unit,
+    onNavToRandomRecipe: () -> Unit
 ) {
     navigation(
         route = route,
@@ -19,6 +20,7 @@ fun NavGraphBuilder.homeGraph(
             route = ROUTE_HOME_PAGE
         ) {
             HomeScreen(
+                onNavToRandomRecipe = onNavToRandomRecipe,
                 onNavToManageDishes = onNavToManageDishes
             )
         }

@@ -29,7 +29,7 @@ import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.list.D
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.list.DishesListState
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.overlay.DishListOverlayEvents
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.overlay.DishListOverlayModel
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.screens.HomeScreenModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.screens.HomeScreenState
 import com.egsdevelopment.grocerio.presentation.ui.state.formatter.IngredientsClipboardFormatter
 import com.egsdevelopment.grocerio.presentation.ui.state.mapper.dish.DishWithIngredientsDisplayModelMapper
 import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishWithIngredientsDisplayModel
@@ -61,7 +61,7 @@ class HomeViewModel @Inject constructor(
     private val fetchDishesFromDB: FetchDishesFromDB,
     private val generateDishes: GenerateDishes,
     private val getSelectedDishCount: GetSelectedDishCount
-) : BaseViewModel<HomeScreenModel, HomeViewModel.Event>() {
+) : BaseViewModel<HomeScreenState.Model, HomeScreenState.Event>() {
 
     private var shouldShowLockedDishSnackbar = true
 
@@ -81,7 +81,7 @@ class HomeViewModel @Inject constructor(
 
     private fun sendSnackbarEvent(message: String, label: String?) {
         sendEvent(
-            Event.Inform.Snackbar(
+            HomeScreenState.Event.Inform.Snackbar(
                 message = message,
                 label = label
             )
@@ -301,7 +301,7 @@ class HomeViewModel @Inject constructor(
                 .onSuccess {
                     updateScreenState(
                         ScreenState.Success(
-                            HomeScreenModel(
+                            HomeScreenState.Model(
                                 dishesListModel = DishesListModel(
                                     state = DishesListState(
                                         dishesList = emptyList()
@@ -342,16 +342,6 @@ class HomeViewModel @Inject constructor(
                 .onFailure {
                     val exception = it
                 }
-        }
-    }
-
-    sealed class Event {
-
-        sealed class Inform : Event() {
-            data class Snackbar(
-                val message: String,
-                val label: String?
-            ) : Inform()
         }
     }
 }

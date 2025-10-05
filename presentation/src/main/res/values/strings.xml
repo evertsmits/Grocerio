@@ -22,19 +22,20 @@
 
     <!-- home screen -->
     <!-- empty state -->
-    <string name="home_screen_empty_state_title">NO DISHES!</string>
+    <string name="home_screen_empty_state_title">No dishes!</string>
     <string name="home_screen_empty_state_description">You have not generated any dishes yet! Choose the number of dishes below. Press generate to get a list of dishes."</string>
     <!-- Button row -->
-    <string name="home_screen_button_row_copy">COPY INGREDIENTS</string>
-    <string name="home_screen_button_row_manage">MANAGE DISHES</string>
+    <string name="home_screen_button_row_copy">Copy</string>
+    <string name="home_screen_button_row_manage">Manage</string>
+    <string name="home_screen_button_row_random_recipe">Random recipe</string>
     <!-- Dish amount segment -->
     <string name="dish_amount_segment_title">How many dishes do you want?</string>
-    <string name="dish_amount_segment_generate">GENERATE</string>
+    <string name="dish_amount_segment_generate">Generate</string>
 
     <!-- Snackbar messages -->
     <string name="snackbar_message_copied_dishes">Ingredients copied to clipboard!</string>
     <string name="snackbar_message_copied_dishes_action_label">Ok</string>
-    <string name="copy">Copy ingredients</string>
+    <string name="copy">Copy</string>
     <string name="snackbar_message_too_many_locked_dishes">Decrease locked dishes!</string>
 
     <!-- Buttons -->
@@ -44,8 +45,8 @@
     <string name="generate_4_days">Generate 4 days</string>
     <string name="generate_10_days">Generate 10 days</string>
     <string name="onboarding_next_button">NEXT</string>
-    <string name="onboarding_finish_button">LETS GENERATE!</string>
-    <string name="onboarding_manage_dishes_button">MANAGE DISHES</string>
+    <string name="onboarding_finish_button">Let\'s generate!</string>
+    <string name="onboarding_manage_dishes_button">Manage</string>
 
     <!-- content descriptions -->
     <string name="cd_onboarding_page_1_icon">App icon as an introduction to the app on this first onboarding page</string>
@@ -57,6 +58,6 @@
     <string name="cd_amount_picker_plus">Icon for plus button</string>
 
     <!-- Manage screen -->
-    <string name="manage_screen_empty_state_title">NO DISHES FOUND!</string>
+    <string name="manage_screen_empty_state_title">No dishes found!</string>
     <string name="manage_screen_empty_state_description">This dish is not found. Perhaps it was eaten by the dog?</string>
 </resources>

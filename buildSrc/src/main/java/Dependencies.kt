@@ -18,9 +18,9 @@ object Versions {
     const val hiltNavigationCompose = "1.1.0-alpha01"
     const val junit = "4.13.2"
     const val kotlinVersion = "1.9.0"
+    const val serialization = "1.6.0"
     const val lifecycleViewModelCompose = "2.5.1"
     const val lifecycleRuntimeCompose = "2.6.1"
-    const val moshiVersion = "1.13.0"
     const val navigationCompose = "2.7.2"
     const val navigation = "2.7.0-beta02"
     const val okHttpVersion = "4.10.0"
@@ -82,11 +82,7 @@ object Dependencies {
 
     //retrofit
     const val retrofit = "com.squareup.retrofit2:retrofit:${Versions.retrofitVersion}"
-
-    //moshi
-    const val moshiRetrofitConverter = "com.squareup.retrofit2:converter-moshi:${Versions.retrofitVersion}"
-    const val moshiAdapters = "com.squareup.moshi:moshi-adapters:${Versions.moshiVersion}"
-    const val moshiKotlin = "com.squareup.moshi:moshi-kotlin:${Versions.moshiVersion}"
+    const val jsonConverterExtension = "com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter:1.0.0"
 
     //okhttp
     const val okhttp = "com.squareup.okhttp3:okhttp:${Versions.okHttpVersion}"
@@ -95,6 +91,9 @@ object Dependencies {
     const val roomKtx = "androidx.room:room-ktx:${Versions.roomVersion}"
     const val roomRuntime = "androidx.room:room-runtime:${Versions.roomVersion}"
     const val roomCompiler = "androidx.room:room-compiler:${Versions.roomVersion}"
+
+    //serialization
+    const val kotlinSerialization = "org.jetbrains.kotlinx:kotlinx-serialization-json:${Versions.serialization}"
 
     //DataStore
     const val dataStorePreferences = "androidx.datastore:datastore-preferences:${Versions.dataStoreVersion}"

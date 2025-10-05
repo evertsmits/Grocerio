@@ -27,16 +27,19 @@ import com.egsdevelopment.grocerio.presentation.ui.composables.dish.DishesList
 import com.egsdevelopment.grocerio.presentation.ui.composables.info.IconTitleSubtitleCombinedOnLight
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
 import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.overlay.DishListOverlayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composables.screens.HomeScreenState
 import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonsDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.home.HomeViewModel
+import com.egsdevelopment.grocerio.recipes.models.Recipe
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 @Composable
 fun HomeScreenContent(
     viewModel: HomeViewModel = hiltViewModel(),
-    onNavToManageDishes: () -> Unit
+    onNavToManageDishes: () -> Unit,
+    onNavToRandomRecipe: () -> Unit,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val state by viewModel.screenState.collectAsStateWithLifecycle()
@@ -49,7 +52,7 @@ fun HomeScreenContent(
             scope.launch {
                 viewModel.events.collect { event ->
                     when (event) {
-                        is HomeViewModel.Event.Inform.Snackbar -> {
+                        is HomeScreenState.Event.Inform.Snackbar -> {
                             snackbarHostState.showSnackbar(
                                 message = event.message,
                                 actionLabel = event.label
@@ -79,6 +82,7 @@ fun HomeScreenContent(
                         .navigationBarsPadding()
                         .padding(bottom = GrocerioTheme.dimensions.size_16),
                     model = model.dishListOverlayModel,
+                    onNavToRandomRecipe = onNavToRandomRecipe,
                     onNavToManageDishes = onNavToManageDishes
                 )
             } else {
@@ -92,6 +96,7 @@ fun HomeScreenContent(
                         .navigationBarsPadding()
                         .padding(bottom = GrocerioTheme.dimensions.size_16),
                     model = model.dishListOverlayModel,
+                    onNavToRandomRecipe = onNavToRandomRecipe,
                     onNavToManageDishes = onNavToManageDishes
                 )
                 SnackbarHost(
@@ -106,7 +111,8 @@ fun HomeScreenContent(
 private fun DishListOverlay(
     modifier: Modifier = Modifier,
     model: DishListOverlayModel,
-    onNavToManageDishes: () -> Unit
+    onNavToManageDishes: () -> Unit,
+    onNavToRandomRecipe: () -> Unit
 ) {
     Column(
         modifier = modifier,
@@ -125,6 +131,16 @@ private fun DishListOverlay(
                         model.events.copyDishes()
                     },
                     isEnabled = model.copyButtonModel.isEnabled
+                ),
+                ButtonDisplayModel(
+                    backgroundColor = GrocerioTheme.colors.manageDishesButton,
+                    textRes = R.string.home_screen_button_row_random_recipe,
+                    textStyle = GrocerioTheme.typography.buttonSmall,
+                    horizontalPadding = GrocerioTheme.dimensions.size_12,
+                    onClick = {
+                        onNavToRandomRecipe()
+                    },
+                    isEnabled = true
                 ),
                 ButtonDisplayModel(
                     backgroundColor = GrocerioTheme.colors.manageDishesButton,
