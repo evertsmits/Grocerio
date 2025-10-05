@@ -1,13 +1,12 @@
 plugins {
-    id("com.android.library")
-    kotlin("android")
-    kotlin("kapt")
-    id("androidx.navigation.safeargs.kotlin")
-    id("com.google.dagger.hilt.android")
-    id("com.diffplug.spotless")
+    alias(libs.plugins.android.library.plugin)
+    alias(libs.plugins.kotlin.android.plugin)
+    alias(libs.plugins.kotlin.kapt.plugin)
+    alias(libs.plugins.navigation.safe.args.plugin)
+    alias(libs.plugins.dagger.hilt.plugin)
+    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.google.devtools.ksp)
 }
-
-apply(from = "../spotless.gradle")
 
 kotlin {
     jvmToolchain(18)
@@ -21,9 +20,6 @@ android {
     }
     buildFeatures {
         compose = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = Versions.composeVersion
     }
 
     buildTypes {
@@ -40,43 +36,37 @@ dependencies {
     implementation(project(":domain"))
 
     // kotlin
-    implementation(Dependencies.kotlinStdlib)
+    implementation(libs.kotlin.std.lib)
 
     // android framework
-    implementation(Dependencies.coreKtx)
-    implementation(Dependencies.constraintLayout)
-    implementation(Dependencies.appCompat)
-    implementation(Dependencies.navigationUi)
-    implementation(Dependencies.navigationFragment)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.app.compat)
+    implementation(libs.androidx.navigation.ui.ktx)
 
     // timber
-    implementation(Dependencies.timber)
+    implementation(libs.timber)
 
     // testing
-    testImplementation(Dependencies.junit)
+    testImplementation(libs.junit)
 
     // compose
-    val composeBom = platform(Dependencies.composeBOM)
+    val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)
     androidTestImplementation(composeBom)
-    implementation(Dependencies.composeMaterial3)
-    implementation(Dependencies.composeFoundation)
-    implementation(Dependencies.activityCompose)
-    implementation(Dependencies.composeUiToolingPreview)
-    debugImplementation(Dependencies.composeUiTooling)
-    implementation(Dependencies.composeLifecycleViewModel)
-    implementation(Dependencies.composeRuntimeLivedata)
-    implementation(Dependencies.accompanistGlide)
-    implementation(Dependencies.accompanistCoil)
-    implementation(Dependencies.hiltNavigationCompose)
-    implementation(Dependencies.navigationCompose)
-    implementation(Dependencies.lifecycleRuntimeCompose)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation(libs.androidx.compose.lifecycle.view.model)
+    implementation(libs.androidx.compose.runtime.livedata)
+    implementation(libs.accompanist.glide)
+    implementation(libs.accompanist.coil)
+    implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.navigation.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
 
     // hilt
-    implementation(Dependencies.daggerHilt)
-    kapt(Dependencies.daggerHiltCompiler)
-}
-
-kapt {
-    correctErrorTypes = true
+    implementation(libs.dagger.hilt.android)
+    ksp(libs.dagger.hilt.android.compiler)
 }

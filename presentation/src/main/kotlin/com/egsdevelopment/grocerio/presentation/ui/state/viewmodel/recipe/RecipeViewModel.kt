@@ -24,11 +24,11 @@ class RecipeViewModel @Inject constructor(
                 .onSuccess { recipe ->
                     updateScreenState(
                         ScreenState.Success(
-                                RecipeScreenState.Model(
-                                    recipeDisplayModelMapper.mapDomain(
-                                        recipe
-                                    )
+                            RecipeScreenState.Model(
+                                recipeDisplayModelMapper.mapDomain(
+                                    recipe
                                 )
+                            )
                         )
                     )
                 }

@@ -29,7 +29,14 @@ class DishDatabaseManager @Inject constructor(
             val dbResult = db.dishDao().selectAll()
             dishDBMapper.mapDBEntityList(dbResult)
         } catch (exc: SQLiteException) {
-            Result.failure(SelectAllDishesError(exceptionMesssageFactory.getSQLSelectErrorMessageForTag(TAG, exc)))
+            Result.failure(
+                SelectAllDishesError(
+                    exceptionMesssageFactory.getSQLSelectErrorMessageForTag(
+                        TAG,
+                        exc
+                    )
+                )
+            )
         }
     }
 
@@ -39,17 +46,32 @@ class DishDatabaseManager @Inject constructor(
             dishDBMapper.mapDBEntity(dbResult)
         } catch (exc: SQLiteException) {
             Result.failure(
-                SelectForIdDishError(exceptionMesssageFactory.getSQLSelectErrorMessageForTag(TAG, exc))
+                SelectForIdDishError(
+                    exceptionMesssageFactory.getSQLSelectErrorMessageForTag(
+                        TAG,
+                        exc
+                    )
+                )
             )
         }
     }
 
     override suspend fun updateWithId(id: Int, data: Dish): Result<Unit> {
         return try {
-            Result.success(db.dishDao().updateSelectedById(id, intToBooleanFormatter.convertBooleanToInt(data.isSelected)))
+            Result.success(
+                db.dishDao().updateSelectedById(
+                    id,
+                    intToBooleanFormatter.convertBooleanToInt(data.isSelected)
+                )
+            )
         } catch (exc: SQLiteException) {
             Result.failure(
-                UpdateForIdDishError(exceptionMesssageFactory.getSQLUpdateErrorMessageForTag(TAG, exc))
+                UpdateForIdDishError(
+                    exceptionMesssageFactory.getSQLUpdateErrorMessageForTag(
+                        TAG,
+                        exc
+                    )
+                )
             )
         }
     }
@@ -59,7 +81,14 @@ class DishDatabaseManager @Inject constructor(
             val mapped = dishDBMapper.mapDomainList(list).getOrThrow()
             Result.success(db.dishDao().insertAll(mapped))
         } catch (exc: SQLiteException) {
-            Result.failure(InsertAllDishesError(exceptionMesssageFactory.getSQLInsertAllErrorMessageForTag(TAG, exc)))
+            Result.failure(
+                InsertAllDishesError(
+                    exceptionMesssageFactory.getSQLInsertAllErrorMessageForTag(
+                        TAG,
+                        exc
+                    )
+                )
+            )
         }
     }
 }

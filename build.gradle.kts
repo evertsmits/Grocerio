@@ -7,13 +7,6 @@ buildscript {
             url = uri("https://plugins.gradle.org/m2/")
         }
     }
-    dependencies {
-        classpath(Projects.gradle)
-        classpath(Projects.kotlinGradle)
-        classpath(Projects.navigationSafeArgs)
-        classpath(Projects.daggerHilt)
-        classpath(Projects.spotless)
-    }
 }
 
 allprojects {

@@ -20,18 +20,24 @@ class IngredientsDatabaseManager @Inject constructor(
     private val db: AppDatabase,
     private val ingredientDBMapper: IngredientDBMapper,
     private val exceptionMesssageFactory: ExceptionMesssageFactory,
-): DatabaseManager<Ingredient> {
+) : DatabaseManager<Ingredient> {
 
     private companion object {
         const val TAG = "IngredientsDatabaseManager"
     }
+
     override suspend fun fetchAllData(): Result<List<Ingredient>> {
         return try {
             val dbResult = db.ingredientDao().selectAll()
             ingredientDBMapper.mapDBEntityList(dbResult)
         } catch (exc: SQLiteException) {
             Result.failure(
-                SelectAllIngredientsError(exceptionMesssageFactory.getSQLSelectErrorMessageForTag(TAG, exc))
+                SelectAllIngredientsError(
+                    exceptionMesssageFactory.getSQLSelectErrorMessageForTag(
+                        TAG,
+                        exc
+                    )
+                )
             )
         }
     }
@@ -42,7 +48,12 @@ class IngredientsDatabaseManager @Inject constructor(
             ingredientDBMapper.mapDBEntity(dbResult)
         } catch (exc: SQLiteException) {
             Result.failure(
-                SelectForIdIngredientError(exceptionMesssageFactory.getSQLSelectErrorMessageForTag(TAG, exc))
+                SelectForIdIngredientError(
+                    exceptionMesssageFactory.getSQLSelectErrorMessageForTag(
+                        TAG,
+                        exc
+                    )
+                )
             )
         }
     }
@@ -58,7 +69,12 @@ class IngredientsDatabaseManager @Inject constructor(
             Result.success(db.ingredientDao().insertAll(mapped))
         } catch (exc: SQLiteException) {
             Result.failure(
-                InsertAllIngredientsError(exceptionMesssageFactory.getSQLInsertAllErrorMessageForTag(TAG, exc))
+                InsertAllIngredientsError(
+                    exceptionMesssageFactory.getSQLInsertAllErrorMessageForTag(
+                        TAG,
+                        exc
+                    )
+                )
             )
         }
     }

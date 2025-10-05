@@ -16,7 +16,7 @@ class RecipesMapper @Inject constructor() {
     }
 
     private fun mapEntityItem(recipe: RecipeEntity): Recipe? {
-        with (recipe) {
+        with(recipe) {
             return Recipe(
                 id = id ?: return null,
                 name = name ?: return null,

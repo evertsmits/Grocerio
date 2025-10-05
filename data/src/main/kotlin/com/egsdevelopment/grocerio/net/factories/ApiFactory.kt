@@ -8,7 +8,7 @@ class ApiFactory @Inject constructor(
     private val retrofit: Retrofit
 ) {
 
-    fun<T: Any> createApi(kClass: KClass<T>): T {
+    fun <T : Any> createApi(kClass: KClass<T>): T {
         return retrofit.create(kClass.java)
     }
 }

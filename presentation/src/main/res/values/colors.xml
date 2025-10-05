@@ -4,7 +4,7 @@
     <color name="colorPrimaryDark">#616161</color>
     <color name="colorAccent">#DAA403</color>
 
-    <!-- SplashFragment -->
+    <!-- Splash -->
     <color name="splashTitle">#000000</color>
     <color name="splashSubTitle">#1C1C1C</color>
 </resources>

@@ -8,7 +8,7 @@ class DishesFetcher @Inject constructor(
     private val fetchAllDishesWithIngredients: FetchAllDishesWithIngredients,
 ) {
 
-    suspend fun fetchDBData() : Result<List<DishWithIngredients>> {
+    suspend fun fetchDBData(): Result<List<DishWithIngredients>> {
         return fetchAllDishesWithIngredients()
     }
 }

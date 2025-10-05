@@ -36,8 +36,8 @@ fun DishesList(
             items(state.dishesList.size) { index ->
                 DishListItem(
                     modifier = Modifier
-                        .animateItemPlacement(
-                            spring(
+                        .animateItem(
+                            placementSpec = spring(
                                 dampingRatio = Spring.DampingRatioMediumBouncy
                             )
                         ),

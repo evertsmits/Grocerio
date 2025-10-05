@@ -1,13 +1,11 @@
 plugins {
-    kotlin("android")
-    kotlin("kapt")
-    id("com.android.library")
-    id("dagger.hilt.android.plugin")
-    id("com.diffplug.spotless")
-    kotlin("plugin.serialization") version Versions.kotlinVersion
+    alias(libs.plugins.kotlin.android.plugin)
+    alias(libs.plugins.kotlin.kapt.plugin)
+    alias(libs.plugins.android.library.plugin)
+    alias(libs.plugins.dagger.hilt.plugin)
+    alias(libs.plugins.kotlin.serialization.plugin)
+    alias(libs.plugins.google.devtools.ksp)
 }
-
-apply(from = "../spotless.gradle")
 
 kotlin {
     jvmToolchain(18)
@@ -33,48 +31,44 @@ dependencies {
     implementation(project(":domain"))
 
     // kotlin
-    implementation(Dependencies.kotlinStdlib)
+    implementation(libs.kotlin.std.lib)
 
     // testing
-    testImplementation(Dependencies.junit)
+    testImplementation(libs.junit)
 
     // coroutines
-    implementation(Dependencies.coroutinesAndroid)
-    implementation(Dependencies.coroutinesCore)
+    implementation(libs.coroutines.android)
+    implementation(libs.coroutines.core)
 
     // retrofit
-    api(Dependencies.retrofit)
-    implementation(Dependencies.jsonConverterExtension)
+    api(libs.retrofit)
+    implementation(libs.retrofit.json.converter.extension)
 
     // okhttp
-    implementation(Dependencies.okhttp)
+    implementation(libs.okhttp)
 
     // dagger hilt
-    implementation(Dependencies.daggerHilt)
-    kapt(Dependencies.daggerHiltCompiler)
+    implementation(libs.dagger.hilt.android)
+    ksp(libs.dagger.hilt.android.compiler)
 
     // Timber logging
-    implementation(Dependencies.timber)
+    implementation(libs.timber)
 
     // Androidx annotation
-    implementation(Dependencies.annotation)
+    implementation(libs.androidx.annotation)
 
     // Room
-    implementation(Dependencies.roomRuntime)
-    annotationProcessor(Dependencies.roomCompiler)
-    kapt(Dependencies.roomCompiler)
-    implementation(Dependencies.roomKtx)
+    implementation(libs.androidx.room.runtime)
+    annotationProcessor(libs.androidx.room.compiler)
+    ksp(libs.androidx.room.compiler)
+    implementation(libs.androidx.room.ktx)
 
     // DataStore
-    implementation(Dependencies.dataStorePreferences)
+    implementation(libs.androidx.datastore.preferences)
 
     // Serialization
-    implementation(Dependencies.kotlinSerialization)
+    implementation(libs.kotlinx.serialization)
 }
 repositories {
     mavenCentral()
-}
-
-kapt {
-    correctErrorTypes = true
 }

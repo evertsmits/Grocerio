@@ -6,7 +6,6 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import com.egsdevelopment.grocerio.database.models.dish.DishDBEntity
-import com.egsdevelopment.grocerio.database.models.relations.DishWithIngredientsDBEntity
 
 @Dao
 interface DishDao {

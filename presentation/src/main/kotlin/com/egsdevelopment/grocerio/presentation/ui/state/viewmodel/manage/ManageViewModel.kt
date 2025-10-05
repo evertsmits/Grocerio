@@ -49,13 +49,13 @@ class ManageViewModel @Inject constructor(
                 ManageScreenModel(
                     dishes = DishesDisplayModel(
                         dishes = filteredDishes.map { dish ->
-                        DishDisplayModel(
-                            dishId = dish.id,
-                            dishName = dish.name,
-                            isSelected = dish.isSelected
-                        )
-                    }
-                ),
+                            DishDisplayModel(
+                                dishId = dish.id,
+                                dishName = dish.name,
+                                isSelected = dish.isSelected
+                            )
+                        }
+                    ),
                     query = query
                 )
             )
@@ -103,7 +103,8 @@ class ManageViewModel @Inject constructor(
         }
     }
 
-    private fun matchDish(model: DishDisplayModel): Dish? = fetchedDishes.firstOrNull { dish -> model.dishId == dish.id }
+    private fun matchDish(model: DishDisplayModel): Dish? =
+        fetchedDishes.firstOrNull { dish -> model.dishId == dish.id }
 
     sealed class Event
 }

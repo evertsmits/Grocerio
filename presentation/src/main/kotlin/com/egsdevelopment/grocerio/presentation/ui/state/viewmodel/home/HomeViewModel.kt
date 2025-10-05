@@ -2,9 +2,7 @@ package com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.home
 
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.Context
 import android.content.res.Resources
-import androidx.core.content.ContextCompat.getSystemService
 import androidx.lifecycle.viewModelScope
 import com.egsdevelopment.grocerio.dish.models.DishesGenerateOptions
 import com.egsdevelopment.grocerio.dish.usecases.dishes.FetchDishesFromDB
@@ -36,7 +34,6 @@ import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishWithIngr
 import com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient.IngredientDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -50,7 +47,7 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val resources: Resources,
-    @ApplicationContext private val context: Context,
+    private val clipBoardManager: ClipboardManager,
     private val dishWithIngredientsDisplayModelMapper: DishWithIngredientsDisplayModelMapper,
     private val ingredientsClipboardFormatter: IngredientsClipboardFormatter,
     private val getCurrentDishes: GetCurrentDishes,
@@ -98,7 +95,7 @@ class HomeViewModel @Inject constructor(
 
     private fun getCurrentSetDishAmount(): Int {
         val currentState = screenState.value
-        return  if (currentState is ScreenState.Success) {
+        return if (currentState is ScreenState.Success) {
             currentState.model.dishListOverlayModel.dishAmountSelectorModel.amountPickerModel.state.amount
         } else 0
     }
@@ -265,14 +262,13 @@ class HomeViewModel @Inject constructor(
     private fun copyDishes() {
         val currentState = screenState.value
         if (currentState is ScreenState.Success) {
-            val clipboard = getSystemService(context, ClipboardManager::class.java) as ClipboardManager
             val clipData = ClipData.newPlainText(
                 "ingredienten",
                 ingredientsClipboardFormatter.formatListOfIngredients(
                     convertDishesWithIngredientsToListOfIngredients(currentState.model.dishesListModel.state.dishesList)
                 )
             )
-            clipboard.setPrimaryClip(clipData)
+            clipBoardManager.setPrimaryClip(clipData)
             if (android.os.Build.VERSION.SDK_INT <= android.os.Build.VERSION_CODES.S_V2) {
                 sendSnackbarEvent(
                     message = resources.getString(R.string.snackbar_message_copied_dishes),

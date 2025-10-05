@@ -14,10 +14,11 @@ import javax.inject.Inject
 @HiltViewModel
 class SplashViewModel @Inject constructor(
     private val getHasCompletedOnboarding: GetHasCompletedOnboarding
-): ViewModel() {
+) : ViewModel() {
 
     private val _hasCompletedOnboardingState: MutableStateFlow<Boolean?> = MutableStateFlow(null)
-    val hasCompletedOnboardingState: StateFlow<Boolean?> = _hasCompletedOnboardingState.asStateFlow()
+    val hasCompletedOnboardingState: StateFlow<Boolean?> =
+        _hasCompletedOnboardingState.asStateFlow()
 
     init {
         getHasCompletedOnboardingState()

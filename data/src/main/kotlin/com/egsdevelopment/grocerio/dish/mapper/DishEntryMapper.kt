@@ -14,7 +14,7 @@ class DishEntryMapper @Inject constructor() {
         }
     }
 
-    private fun mapDomainItem(dish: DishWithIngredients) : DishEntry {
+    private fun mapDomainItem(dish: DishWithIngredients): DishEntry {
         return DishEntry(
             dishId = dish.dish.id,
             isLocked = false

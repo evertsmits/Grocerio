@@ -9,26 +9,29 @@ import javax.inject.Inject
 class DishWithIngredientsMapper @Inject constructor(
     private val dishDBMapper: DishDBMapper,
     private val ingredientDBMapper: IngredientDBMapper,
-){
+) {
 
-    fun mapDBEntityList(list: List<DishWithIngredientsDBEntity>): Result<List<DishWithIngredients>> = runCatching {
-        list.map { entity ->
-            mapDBEntity(entity).getOrThrow()
+    fun mapDBEntityList(list: List<DishWithIngredientsDBEntity>): Result<List<DishWithIngredients>> =
+        runCatching {
+            list.map { entity ->
+                mapDBEntity(entity).getOrThrow()
+            }
         }
-    }
 
-    fun mapDBEntity(entity: DishWithIngredientsDBEntity): Result<DishWithIngredients> = runCatching {
-        DishWithIngredients(
-            dish = dishDBMapper.mapDBEntity(entity.dishDBEntity).getOrThrow(),
-            ingredients = ingredientDBMapper.mapDBEntityList(entity.ingredients).getOrThrow()
-        )
-    }
-
-    fun mapDomainList(list: List<DishWithIngredients>): Result<List<DishWithIngredientsDBEntity>> = runCatching {
-        list.map { domain ->
-            mapDomain(domain).getOrThrow()
+    fun mapDBEntity(entity: DishWithIngredientsDBEntity): Result<DishWithIngredients> =
+        runCatching {
+            DishWithIngredients(
+                dish = dishDBMapper.mapDBEntity(entity.dishDBEntity).getOrThrow(),
+                ingredients = ingredientDBMapper.mapDBEntityList(entity.ingredients).getOrThrow()
+            )
         }
-    }
+
+    fun mapDomainList(list: List<DishWithIngredients>): Result<List<DishWithIngredientsDBEntity>> =
+        runCatching {
+            list.map { domain ->
+                mapDomain(domain).getOrThrow()
+            }
+        }
 
     fun mapDomain(domain: DishWithIngredients): Result<DishWithIngredientsDBEntity> = runCatching {
         DishWithIngredientsDBEntity(

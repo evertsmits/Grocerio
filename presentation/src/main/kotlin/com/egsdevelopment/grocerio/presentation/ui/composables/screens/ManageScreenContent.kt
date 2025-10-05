@@ -18,7 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.chip.ChipFlowRow
@@ -43,6 +43,7 @@ fun ManageScreenContent(
         mutableStateOf(false)
     }
     val scrollState = rememberScrollState()
+    val interactionSource = remember { MutableInteractionSource() }
     if (scrollState.isScrollInProgress) {
         isSearchBarFocussed = false
     }
@@ -50,7 +51,7 @@ fun ManageScreenContent(
         Column(
             modifier = Modifier
                 .clickable(
-                    interactionSource = MutableInteractionSource(),
+                    interactionSource = interactionSource,
                     indication = null,
                     onClick = {
                         isSearchBarFocussed = false

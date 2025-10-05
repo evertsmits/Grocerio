@@ -19,13 +19,19 @@ class DishWithIngredientsDatabaseManager @Inject constructor(
     private companion object {
         const val TAG = "DishWithIngredientsDatabaseManager"
     }
+
     override suspend fun fetchAllData(): Result<List<DishWithIngredients>> {
         return try {
             val dbResult = db.dishIngredientDao().getDishesWithIngredients()
             dishWithIngredientsMapper.mapDBEntityList(dbResult)
         } catch (exc: SQLiteException) {
             Result.failure(
-                SelectAllDishesWithIngredientsError(exceptionMesssageFactory.getSQLSelectErrorMessageForTag(TAG, exc))
+                SelectAllDishesWithIngredientsError(
+                    exceptionMesssageFactory.getSQLSelectErrorMessageForTag(
+                        TAG,
+                        exc
+                    )
+                )
             )
         }
     }
@@ -36,7 +42,12 @@ class DishWithIngredientsDatabaseManager @Inject constructor(
             dishWithIngredientsMapper.mapDBEntity(dbResult)
         } catch (exc: SQLiteException) {
             Result.failure(
-                SelectForIdDishWithIngredientsError(exceptionMesssageFactory.getSQLSelectErrorMessageForTag(TAG, exc))
+                SelectForIdDishWithIngredientsError(
+                    exceptionMesssageFactory.getSQLSelectErrorMessageForTag(
+                        TAG,
+                        exc
+                    )
+                )
             )
         }
     }

@@ -25,7 +25,8 @@ class RecipesDataRepository @Inject constructor(
             }
             entity ?: return Result.failure(IllegalStateException("$TAG data was null"))
             val mapped = recipesMapper.mapEntity(entity) ?: return Result.failure(
-                IllegalStateException("$TAG recipe could not be mapped"))
+                IllegalStateException("$TAG recipe could not be mapped")
+            )
             Result.success(mapped)
         } catch (exc: Exception) {
             Result.failure(exc)

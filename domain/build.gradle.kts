@@ -1,10 +1,8 @@
 plugins {
-    id("kotlin")
-    kotlin("kapt")
-    id("com.diffplug.spotless")
+    alias(libs.plugins.kotlin.jvm.plugin)
+    alias(libs.plugins.kotlin.kapt.plugin)
+    alias(libs.plugins.google.devtools.ksp)
 }
-
-apply(from = "../spotless.gradle")
 
 kotlin {
     jvmToolchain(18)
@@ -13,22 +11,18 @@ kotlin {
 dependencies {
 
     // hilt
-    kapt(Dependencies.daggerHiltCompiler)
-    implementation(Dependencies.dagger)
+    ksp(libs.dagger.hilt.android.compiler)
+    implementation(libs.dagger)
 
     // kotlin
-    implementation(Dependencies.kotlinStdlib)
+    implementation(libs.kotlin.std.lib)
 
     // coroutines
-    implementation(Dependencies.coroutinesCore)
+    implementation(libs.coroutines.core)
 
     // testing
-    testImplementation(Dependencies.junit)
+    testImplementation(libs.junit)
 }
 repositories {
     mavenCentral()
-}
-
-kapt {
-    correctErrorTypes = true
 }

@@ -1,12 +1,10 @@
 plugins {
-    id("com.android.application")
-    kotlin("android")
-    kotlin("kapt")
-    id("com.google.dagger.hilt.android")
-    id("com.diffplug.spotless")
+    alias(libs.plugins.android.application.plugin)
+    alias(libs.plugins.kotlin.android.plugin)
+    alias(libs.plugins.kotlin.kapt.plugin)
+    alias(libs.plugins.dagger.hilt.plugin)
+    alias(libs.plugins.google.devtools.ksp)
 }
-
-apply(from = "../spotless.gradle")
 
 kotlin {
     jvmToolchain(18)
@@ -53,9 +51,9 @@ android {
         }
     }
 
-    packagingOptions {
-        exclude("META-INF/AL2.0")
-        exclude("META-INF/LGPL2.1")
+    packaging {
+        resources.excludes.add("META-INF/AL2.0")
+        resources.excludes.add("META-INF/LGPL2.1")
     }
 }
 
@@ -66,23 +64,19 @@ dependencies {
     implementation(project(":data"))
 
     // kotlin
-    implementation(Dependencies.kotlinStdlib)
+    implementation(libs.kotlin.std.lib)
 
     // android framework
-    implementation(Dependencies.coreKtx)
-    implementation(Dependencies.appCompat)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.app.compat)
 
     // testing
-    testImplementation(Dependencies.junit)
+    testImplementation(libs.junit)
 
     // timber logging
-    implementation(Dependencies.timber)
+    implementation(libs.timber)
 
     // dependency injection (hilt)
-    implementation(Dependencies.daggerHilt)
-    kapt(Dependencies.daggerHiltCompiler)
-}
-
-kapt {
-    correctErrorTypes = true
+    implementation(libs.dagger.hilt.android)
+    ksp(libs.dagger.hilt.android.compiler)
 }

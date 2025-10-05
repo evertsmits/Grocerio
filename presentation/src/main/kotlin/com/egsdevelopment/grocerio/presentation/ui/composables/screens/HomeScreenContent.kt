@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -18,7 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.button.SpreadButtonRow
@@ -31,7 +30,6 @@ import com.egsdevelopment.grocerio.presentation.ui.state.composables.screens.Hom
 import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonsDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.home.HomeViewModel
-import com.egsdevelopment.grocerio.recipes.models.Recipe
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
