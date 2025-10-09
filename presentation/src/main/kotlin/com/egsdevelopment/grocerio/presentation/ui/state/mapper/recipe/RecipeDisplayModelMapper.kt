@@ -1,6 +1,6 @@
 package com.egsdevelopment.grocerio.presentation.ui.state.mapper.recipe
 
-import com.egsdevelopment.grocerio.presentation.ui.state.model.recipe.RecipeDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.display.recipe.RecipeDisplayModel
 import com.egsdevelopment.grocerio.recipes.models.Recipe
 import com.egsdevelopment.grocerio.recipes.models.Recipes
 import javax.inject.Inject

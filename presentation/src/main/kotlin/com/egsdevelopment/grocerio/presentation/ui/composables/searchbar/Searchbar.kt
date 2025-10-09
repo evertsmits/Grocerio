@@ -2,9 +2,7 @@ package com.egsdevelopment.grocerio.presentation.ui.composables.searchbar
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -12,10 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,9 +28,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.searchbar.SearchbarEvents
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.searchbar.SearchbarModel
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.searchbar.SearchbarState
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.searchbar.SearchbarEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.searchbar.SearchbarModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.searchbar.SearchbarState
 
 @Composable
 fun Searchbar(

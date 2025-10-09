@@ -16,9 +16,9 @@ import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.button.CircleIconButton
 import com.egsdevelopment.grocerio.presentation.ui.composables.text.TextBig
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerEvents
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerModel
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerState
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.amountpicker.AmountPickerEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.amountpicker.AmountPickerModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.amountpicker.AmountPickerState
 
 @Composable
 fun AmountPicker(

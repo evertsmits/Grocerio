@@ -4,9 +4,9 @@ import androidx.lifecycle.viewModelScope
 import com.egsdevelopment.grocerio.dish.models.Dish
 import com.egsdevelopment.grocerio.dish.usecases.database.FetchAllDishes
 import com.egsdevelopment.grocerio.dish.usecases.database.UpdateDish
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.screens.ManageScreenModel
-import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishDisplayModel
-import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishesDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.screens.ManageScreenModel
+import com.egsdevelopment.grocerio.presentation.ui.state.display.dish.DishDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.display.dish.DishesDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch

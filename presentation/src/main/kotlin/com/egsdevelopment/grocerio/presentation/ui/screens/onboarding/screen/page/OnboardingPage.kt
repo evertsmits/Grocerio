@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.Dp
 import com.egsdevelopment.grocerio.presentation.ui.composables.button.GrocerioButton
 import com.egsdevelopment.grocerio.presentation.ui.composables.info.TitleSubtitleCombined
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
-import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonsDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.display.button.ButtonsDisplayModel
 
 @Composable
 fun OnboardingPage(

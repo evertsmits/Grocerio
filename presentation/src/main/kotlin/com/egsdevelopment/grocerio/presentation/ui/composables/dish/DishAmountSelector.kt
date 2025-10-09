@@ -24,13 +24,13 @@ import com.egsdevelopment.grocerio.presentation.ui.composables.amountpicker.Amou
 import com.egsdevelopment.grocerio.presentation.ui.composables.button.GrocerioButton
 import com.egsdevelopment.grocerio.presentation.ui.composables.text.TextRegular
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerEvents
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerModel
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.amountpicker.AmountPickerState
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.amountselector.DishAmountSelectorEvents
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.amountselector.DishAmountSelectorModel
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.dish.amountselector.DishAmountSelectorState
-import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.amountpicker.AmountPickerEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.amountpicker.AmountPickerModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.amountpicker.AmountPickerState
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.dish.amountselector.DishAmountSelectorEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.dish.amountselector.DishAmountSelectorModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.dish.amountselector.DishAmountSelectorState
+import com.egsdevelopment.grocerio.presentation.ui.state.display.button.ButtonDisplayModel
 
 @Composable
 fun DishAmountSelector(
@@ -52,7 +52,7 @@ fun DishAmountSelector(
             align = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(GrocerioTheme.dimensions.size_16))
-        Column (
+        Column(
             modifier = Modifier.width(GrocerioTheme.dimensions.size_200),
             verticalArrangement = Arrangement.Center
         ) {
@@ -80,9 +80,10 @@ fun DishAmountSelector(
 @Composable
 fun PreviewDishAmountSelector() {
     var amount by remember { mutableStateOf(4) }
-    DishAmountSelector(model = DishAmountSelectorModel(
-        amountPickerModel = AmountPickerModel(
-            state = AmountPickerState(
+    DishAmountSelector(
+        model = DishAmountSelectorModel(
+            amountPickerModel = AmountPickerModel(
+                state = AmountPickerState(
                 isIncreaseButtonLocked = false,
                 amount = amount
             ),

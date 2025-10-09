@@ -14,10 +14,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,8 +24,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.egsdevelopment.grocerio.presentation.R
 import com.egsdevelopment.grocerio.presentation.ui.composables.text.TextRegular
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
-import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishWithIngredientsDisplayModel
-import com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient.IngredientDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.display.dish.DishWithIngredientsDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.display.ingredient.IngredientDisplayModel
 
 /**
  * @author e.smits

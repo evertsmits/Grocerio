@@ -14,7 +14,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
-import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.display.button.ButtonDisplayModel
 
 @Composable
 fun GrocerioButton(

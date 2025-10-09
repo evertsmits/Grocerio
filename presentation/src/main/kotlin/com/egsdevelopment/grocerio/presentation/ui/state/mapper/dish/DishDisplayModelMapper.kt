@@ -1,7 +1,7 @@
 package com.egsdevelopment.grocerio.presentation.ui.state.mapper.dish
 
 import com.egsdevelopment.grocerio.dish.models.Dish
-import com.egsdevelopment.grocerio.presentation.ui.state.model.dish.DishDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.display.dish.DishDisplayModel
 import javax.inject.Inject
 
 class DishDisplayModelMapper @Inject constructor() {

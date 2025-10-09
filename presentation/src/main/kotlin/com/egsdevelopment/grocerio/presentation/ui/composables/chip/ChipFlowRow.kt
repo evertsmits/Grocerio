@@ -11,10 +11,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.chip.ChipEvents
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.chip.ChipFlowRowModel
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.chip.ChipModel
-import com.egsdevelopment.grocerio.presentation.ui.state.composables.chip.ChipState
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.chip.ChipEvents
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.chip.ChipFlowRowModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.chip.ChipModel
+import com.egsdevelopment.grocerio.presentation.ui.state.composablestate.chip.ChipState
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

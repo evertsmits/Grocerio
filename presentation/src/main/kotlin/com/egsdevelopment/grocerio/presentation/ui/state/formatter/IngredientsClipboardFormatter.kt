@@ -1,6 +1,6 @@
 package com.egsdevelopment.grocerio.presentation.ui.state.formatter
 
-import com.egsdevelopment.grocerio.presentation.ui.state.model.ingredient.IngredientDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.display.ingredient.IngredientDisplayModel
 import javax.inject.Inject
 
 /**

@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
-import com.egsdevelopment.grocerio.presentation.ui.state.model.recipe.RecipeDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.display.recipe.RecipeDisplayModel
 import com.egsdevelopment.grocerio.recipes.models.RecipeCategory
 
 @Composable

@@ -24,8 +24,8 @@ import com.egsdevelopment.grocerio.presentation.ui.composables.circleindicator.C
 import com.egsdevelopment.grocerio.presentation.ui.composables.screens.Screen
 import com.egsdevelopment.grocerio.presentation.ui.designsystem.theme.GrocerioTheme
 import com.egsdevelopment.grocerio.presentation.ui.screens.onboarding.screen.page.OnboardingPage
-import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonDisplayModel
-import com.egsdevelopment.grocerio.presentation.ui.state.model.button.ButtonsDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.display.button.ButtonDisplayModel
+import com.egsdevelopment.grocerio.presentation.ui.state.display.button.ButtonsDisplayModel
 import com.egsdevelopment.grocerio.presentation.ui.state.viewmodel.onboarding.OnboardingViewModel
 import kotlinx.coroutines.launch
 
