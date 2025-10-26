@@ -16,16 +16,16 @@ android {
     signingConfigs {
         create("release") {
             storePassword = "SnowBall888!"
-            keyAlias = "grocerio-release"
+            keyAlias = "template-release"
             keyPassword = "SnowBall888!"
             storeFile =
-                file("/Users/evertsmits/Documents/egsdevelopment/Android/keystores/grocerio-release")
+                file("/Users/evertsmits/Documents/egsdevelopment/Android/keystores/template-release")
         }
     }
-    namespace = "com.egsdevelopment.grocerio.app"
+    namespace = "com.egsdevelopment.template.app"
 
     defaultConfig {
-        applicationId = "com.egsdevelopment.grocerio"
+        applicationId = "com.egsdevelopment.template"
         minSdk = AppConfig.minSdkVersion
         compileSdk = AppConfig.compileSdkVersion
         targetSdk = AppConfig.targetSdkVersion

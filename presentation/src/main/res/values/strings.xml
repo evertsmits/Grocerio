@@ -1,63 +1,8 @@
 <resources>
     <!-- app info -->
-    <string name="app_name">Grocerio</string>
-
-    <!-- splash screen -->
-    <string name="subtitle">Generate a random list of dishes for the coming x days!</string>
-
-    <!-- onboarding screen -->
-    <string name="onboarding_page_1_title">WELCOME TO GROCERIO</string>
-    <string name="onboarding_page_1_subtitle">Do you lack inspiration for what to eat?\n\n
-    With this app, you can generate a list of dishes for as many days as you like!</string>
-
-    <string name="onboarding_page_2_title">CHOOSE YOUR DISHES</string>
-    <string name="onboarding_page_2_subtitle">
-        Choose MANAGE DISHES in order to choose dishes you like.\n\nYou can always adjust this again from the overview page!
-    </string>
-
-    <string name="onboarding_page_3_title">GENERATING A DISH LIST</string>
-    <string name="onboarding_page_3_subtitle">
-        Pick a quantity of dishes and press generate!\n\nDishes are selected from the recipe database which you set up in the previous step.\n
-    </string>
-
-    <!-- home screen -->
-    <!-- empty state -->
-    <string name="home_screen_empty_state_title">No dishes!</string>
-    <string name="home_screen_empty_state_description">You have not generated any dishes yet! Choose the number of dishes below. Press generate to get a list of dishes."</string>
-    <!-- Button row -->
-    <string name="home_screen_button_row_copy">Copy</string>
-    <string name="home_screen_button_row_manage">Manage</string>
-    <string name="home_screen_button_row_random_recipe">Random recipe</string>
-    <!-- Dish amount segment -->
-    <string name="dish_amount_segment_title">How many dishes do you want?</string>
-    <string name="dish_amount_segment_generate">Generate</string>
-
-    <!-- Snackbar messages -->
-    <string name="snackbar_message_copied_dishes">Ingredients copied to clipboard!</string>
-    <string name="snackbar_message_copied_dishes_action_label">Ok</string>
-    <string name="copy">Copy</string>
-    <string name="snackbar_message_too_many_locked_dishes">Decrease locked dishes!</string>
-
-    <!-- Buttons -->
-    <string name="show_snackbar">Show snackbar</string>
-    <string name="generate_1_day">Generate 1 day</string>
-    <string name="generate_3_days">Generate 3 days</string>
-    <string name="generate_4_days">Generate 4 days</string>
-    <string name="generate_10_days">Generate 10 days</string>
-    <string name="onboarding_next_button">NEXT</string>
-    <string name="onboarding_finish_button">Let\'s generate!</string>
-    <string name="onboarding_manage_dishes_button">Manage</string>
+    <string name="app_name">Template</string>
+    <string name="example_text">Example text</string>
 
     <!-- content descriptions -->
-    <string name="cd_onboarding_page_1_icon">App icon as an introduction to the app on this first onboarding page</string>
-    <string name="cd_onboarding_page_2_icon">Choose dishes icon on the second page of the onboarding flow depicting the UI for picking a dish.</string>
-    <string name="cd_onboarding_page_3_icon">Generate dishes icon on the third page of the onboarding flow depicting the ability to choose an amount of dishes.</string>
-    <string name="cd_splash_icon">App icon on splash screen</string>
-    <string name="cd_empty_state_home">Icon representing the empty state, no dishes have been generated.</string>
-    <string name="cd_amount_picker_minus">Icon for minus button</string>
-    <string name="cd_amount_picker_plus">Icon for plus button</string>
-
-    <!-- Manage screen -->
-    <string name="manage_screen_empty_state_title">No dishes found!</string>
-    <string name="manage_screen_empty_state_description">This dish is not found. Perhaps it was eaten by the dog?</string>
+    <string name="cd_splash_icon">Splash icon</string>
 </resources>

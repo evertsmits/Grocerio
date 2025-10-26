@@ -12,7 +12,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.egsdevelopment.grocerio.data"
+    namespace = "com.egsdevelopment.template.data"
     defaultConfig {
         compileSdk = AppConfig.compileSdkVersion
         minSdk = AppConfig.minSdkVersion

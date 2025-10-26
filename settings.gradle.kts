@@ -1,5 +1,5 @@
 include(":app", ":presentation", ":domain", ":data")
-rootProject.name = "Grocerio"
+rootProject.name = "Template"
 pluginManagement {
     repositories {
         google()
